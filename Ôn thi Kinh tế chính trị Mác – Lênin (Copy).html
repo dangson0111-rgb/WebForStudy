@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn thi Kinh tế chính trị Mác – Lênin (Copy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2ec;--card:#fff;--ink:#1c2230;--mut:#5d6575;--line:#e4dfd5;--acc:#a3191f;--acc2:#7d1217;--accs:#fbeceb;--gold:#b7802a;--golds:#f8efdf;--ok:#1d7a4c;--oks:#e5f4ec;--bad:#c23a2e;--bads:#fbe9e7;--sh:0 1px 2px rgba(28,34,48,.06),0 4px 16px rgba(28,34,48,.06);--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:30;background:rgba(245,242,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;cursor:pointer;white-space:nowrap}
+.brand .lg{width:34px;height:34px;border-radius:9px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:15px}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:12px;line-height:1.1}
+nav.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.tabs button{border:0;background:transparent;padding:8px 14px;border-radius:999px;color:var(--mut);font-weight:600}
+nav.tabs button:hover{background:#ebe6dc;color:var(--ink)}
+nav.tabs button.on{background:var(--ink);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h1,h2,h3{letter-spacing:-.015em;line-height:1.25}
+h1{font-size:clamp(28px,4vw,42px);margin:0 0 10px;font-weight:800}
+h2{font-size:24px;margin:0 0 14px}
+.lead{color:var(--mut);font-size:17px;max-width:680px;margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 18px;border-radius:10px;font-weight:600;transition:.15s}
+.btn:hover{border-color:#cfc7b8;background:#faf8f4}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.pri:hover{background:var(--acc2)}
+.btn.dk{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:8px}
+.chip{border:1px solid var(--line);background:#fff;padding:6px 13px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mut)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* home */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;margin-bottom:28px}
+.hero .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{padding:18px}.stat b{font-size:30px;display:block;line-height:1.1}.stat span{color:var(--mut);font-size:14px}
+.stat.r b{color:var(--acc)}.stat.g b{color:var(--gold)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat .card{padding:22px;cursor:pointer;transition:.15s}.feat .card:hover{transform:translateY(-2px);border-color:#cfc7b8}
+.feat .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:20px;margin-bottom:10px;background:var(--accs);color:var(--acc)}
+.feat h3{margin:0 0 6px;font-size:18px}.feat p{margin:0;color:var(--mut);font-size:15px}
+.tips{margin-top:22px;padding:18px 22px}
+.tips ol{margin:6px 0 0;padding-left:20px;color:var(--mut)}
+/* knowledge */
+.kn{display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
+.side{position:sticky;top:76px;padding:10px}
+.side button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:transparent;padding:10px 10px;border-radius:10px;color:var(--ink);font-size:14.5px;line-height:1.35}
+.side button:hover{background:#f3efe7}.side button.on{background:var(--accs);color:var(--acc2);font-weight:600}
+.side .n{flex:none;width:26px;height:26px;border-radius:7px;background:#efe9de;display:grid;place-items:center;font-weight:700;font-size:13px}
+.side button.on .n{background:var(--acc);color:#fff}
+.side hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+.doc{padding:30px 34px}
+.doc .eyebrow{color:var(--acc);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.doc h2{font-size:27px;margin:4px 0 18px}
+.doc h3{font-size:18px;margin:26px 0 10px;padding-top:4px;color:var(--acc2)}
+.doc ul,.doc ol{padding-left:22px}.doc li{margin:4px 0}
+.key{background:var(--golds);border-left:4px solid var(--gold);padding:14px 18px;border-radius:0 10px 10px 0;margin:12px 0}
+.note{background:var(--accs);padding:10px 16px;border-radius:10px;font-size:15px}
+.tl>div{border-left:2px solid var(--line);padding:4px 0 10px 16px;position:relative}
+.tl>div:before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.grid4,.grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+.grid3{grid-template-columns:repeat(3,1fr)}
+.grid4>div,.grid3>div{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fcfbf8}
+.grid4 b,.grid3 b{display:block;margin-bottom:4px;color:var(--acc2)}.grid4 span,.grid3 span{font-size:14.5px;color:#3c4352}
+.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tb th{background:#f3efe7;font-weight:700}.tb.tc td:not(:first-child),.tb.tc th:not(:first-child){text-align:center}
+.tb td.y{color:var(--ok);font-weight:700}
+.tbw{overflow-x:auto}
+.dg{width:100%;max-width:560px;display:block;margin:16px auto}
+.dg-box rect{fill:#fff;stroke:#d9d2c4;stroke-width:1.5}.dg-box rect.dg-hi{fill:var(--accs);stroke:var(--acc)}
+.dg-t text{font:600 14px 'Be Vietnam Pro',sans-serif;fill:var(--ink);text-anchor:middle}
+.dg-s,.dg-s text{font:400 12px 'Be Vietnam Pro',sans-serif;fill:var(--mut);text-anchor:middle}
+.dg-acc{fill:var(--acc)!important;font-weight:600!important}
+.dg-l,.dg-l line{stroke:#9a917f;stroke-width:1.6;fill:none}.dg-dash{stroke-dasharray:5 4}
+.dg-ar{fill:#9a917f}.dg-curve{fill:none;stroke:var(--acc);stroke-width:3}.dg-dot{fill:var(--gold)}.dg-dotg circle{fill:var(--acc)}
+.fx{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.fx div{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fcfbf8}
+.fx b{display:block;font-size:13px;color:var(--mut);font-weight:600}.fx code{font-family:inherit;font-weight:700;font-size:15.5px;color:var(--ink)}
+/* practice */
+.ptabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.ptabs button{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:12px;font-weight:600;color:var(--mut)}
+.ptabs button.on{border-color:var(--acc);color:var(--acc);background:var(--accs)}
+.flashwrap{max-width:720px;margin:0 auto}
+.flash{perspective:1400px;height:300px;cursor:pointer;margin:16px 0}
+.flash .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .f,.flash .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;border:1px solid var(--line);box-shadow:var(--sh)}
+.flash .f{background:#fff}.flash .f h3{font-size:26px;margin:8px 0 0}
+.flash .b{background:var(--ink);color:#fff;transform:rotateY(180deg);font-size:18px}
+.flash .tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.flash .b .tag{color:#e7b66a}
+.hint{color:var(--mut);font-size:13.5px}
+.qbox{padding:26px 28px;max-width:820px;margin:0 auto}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
+.pill{padding:3px 10px;border-radius:999px;background:#f0ebe2;color:#4b5262;font-weight:600}
+.pill.c{background:var(--golds);color:#8a5d16}.pill.l1{background:var(--oks);color:var(--ok)}.pill.l2{background:var(--golds);color:#8a5d16}.pill.l3{background:var(--bads);color:var(--bad)}
+.qtext{font-size:18.5px;font-weight:600;margin:4px 0 18px;line-height:1.5}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45;transition:.12s;width:100%;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:#bfb6a5;background:#fcfbf8}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;background:#f0ebe2;display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt.sel{border-color:var(--ink);background:#f6f4f0}.opt.sel .k{background:var(--ink);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--oks)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bads)}.opt.bad .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.expl{margin-top:14px;padding:14px 16px;border-radius:12px;background:#f7f4ee;border:1px solid var(--line);font-size:15px}
+.expl b.okt{color:var(--ok)}.expl b.badt{color:var(--bad)}
+.pbar{height:6px;background:#ebe5da;border-radius:99px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.setup{padding:22px 26px;max-width:820px;margin:0 auto 16px}
+.setup label{font-weight:600;font-size:14px;color:var(--mut);display:block;margin:12px 0 6px}
+/* exams */
+.lvsec{margin-bottom:26px}
+.lvhead{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.lvhead h3{margin:0;font-size:20px}.lvhead span{color:var(--mut);font-size:14px}
+.egrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ecard{padding:18px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--ok)}
+.ecard.l2{border-top-color:var(--gold)}.ecard.l3{border-top-color:var(--bad)}
+.ecard h4{margin:0;font-size:17px}.ecard .m{color:var(--mut);font-size:14px}
+.ecard .best{font-size:13.5px;font-weight:600}.ecard .btn{margin-top:auto}
+.exbar{position:sticky;top:59px;z-index:20;background:var(--bg);padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.exbar .in{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.exbar h3{margin:0;font-size:17px}
+.timer{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;padding:4px 14px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.timer.warn{color:#fff;background:var(--bad);border-color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.75}}
+.exlay{display:grid;grid-template-columns:1fr 270px;gap:20px;align-items:start}
+.pal{padding:16px;position:sticky;top:130px}
+.pal .g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.pal .g button{aspect-ratio:1;border:1.5px solid var(--line);background:#fff;border-radius:8px;font-weight:700;font-size:13px;color:var(--mut);position:relative;padding:0}
+.pal .g button.ans{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pal .g button.cur{outline:2.5px solid var(--acc);outline-offset:1px}
+.pal .g button.fl:after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid #fff}
+.pal .g button.ok{background:var(--ok);border-color:var(--ok);color:#fff}.pal .g button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--mut)}.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.flagbtn.on{background:var(--golds);border-color:var(--gold);color:#8a5d16}
+.res{padding:28px;display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;margin-bottom:18px}
+.ring{width:190px;height:190px;position:relative;margin:0 auto}
+.ring svg{transform:rotate(-90deg)}.ring .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .t b{font-size:46px;line-height:1}.ring .t span{color:var(--mut);font-size:14px}
+.rstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.rstats div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.rstats b{font-size:22px;display:block}.rstats span{font-size:13px;color:var(--mut)}
+.chbars{display:grid;gap:6px;margin-top:8px}
+.chbars .r{display:grid;grid-template-columns:72px 1fr 56px;gap:10px;align-items:center;font-size:13.5px}
+.chbars .bar{height:9px;background:#ece6dc;border-radius:99px;overflow:hidden}.chbars .bar i{display:block;height:100%;background:var(--ok)}
+.rv{padding:20px 24px;margin-bottom:12px;border-left:5px solid var(--line)}
+.rv.ok{border-left-color:var(--ok)}.rv.bad{border-left-color:var(--bad)}.rv.skip{border-left-color:#b4ab9a}
+.rv .qtext{font-size:16.5px;margin-bottom:12px}
+.rv .opt{padding:9px 12px;font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(20,24,34,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;padding:26px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h3{margin:0 0 8px}.modal p{color:var(--mut);margin:0 0 18px}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
+.kbd{font-size:12px;color:var(--mut)}
+@media (max-width:900px){.hero,.kn,.exlay,.res{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.egrid{grid-template-columns:repeat(2,1fr)}.side{position:static;display:flex;overflow-x:auto;gap:4px}.side button{min-width:200px}.side hr{display:none}.pal{position:static}.pal .g{grid-template-columns:repeat(10,1fr)}.grid3,.grid4,.fx{grid-template-columns:1fr}.doc{padding:22px 18px}.rstats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){header.top{position:static}.exbar{top:0}.exbar h3{font-size:15px}.timer{font-size:19px}.egrid{grid-template-columns:1fr}.top .in{flex-wrap:wrap;gap:8px}nav.tabs{margin-left:0;width:100%;justify-content:space-between}nav.tabs button{padding:7px 10px;font-size:14px}.qbox{padding:20px 16px}.pal .g{grid-template-columns:repeat(8,1fr)}.hero .stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<div class="brand" data-go="home"><div class="lg">KT</div><div>Ôn thi KTCT Mác – Lênin<small>7 chương · Ôn tập · 12 đề luyện</small></div></div>
+<nav class="tabs" id="tabs">
+<button data-go="home">Trang chủ</button><button data-go="kien-thuc">Kiến thức</button><button data-go="on-tap">Ôn tập</button><button data-go="de-thi">Đề thi</button>
+</nav></div></header>
+<main>
+<section class="view" id="v-home"></section>
+<section class="view" id="v-kien-thuc"></section>
+<section class="view" id="v-on-tap"></section>
+<section class="view" id="v-de-thi"></section>
+<div class="foot">Nội dung tóm tắt từ bài giảng Kinh tế chính trị Mác – Lênin (Chương 1 – 7). Câu tính toán được máy tính kiểm tra đáp án.</div>
+</main>
+<div class="modal" id="modal"><div class="box"><h3 id="mT"></h3><p id="mP"></p><div class="row" style="justify-content:flex-end" id="mB"></div></div></div>
+<script>
+// Ngân hàng câu hỏi khái niệm. Định dạng: [chương, mức(1 dễ,2 vừa,3 khó), câu hỏi, [ĐÚNG, sai, sai, sai], giải thích]
+// Đáp án đúng luôn ở vị trí đầu trong dữ liệu; khi hiển thị các phương án được xáo trộn.
+const CONCEPTS = [
+// ===================== MỨC DỄ =====================
+[1,1,"Đối tượng nghiên cứu của Kinh tế chính trị Mác – Lênin là gì?",["Các quan hệ xã hội của sản xuất và trao đổi, đặt trong mối liên hệ biện chứng với trình độ phát triển của LLSX và kiến trúc thượng tầng tương ứng","Quan hệ giữa con người với tự nhiên trong quá trình sản xuất","Các hoạt động quản trị doanh nghiệp và quản trị quốc gia","Toàn bộ lực lượng sản xuất của xã hội"],"Đối tượng của KTCT Mác – Lênin là các quan hệ xã hội của sản xuất và trao đổi, đặt trong mối liên hệ biện chứng với trình độ LLSX và kiến trúc thượng tầng tương ứng."],
+[1,1,"Mục đích nghiên cứu của Kinh tế chính trị Mác – Lênin là:",["Tìm ra các quy luật kinh tế khách quan chi phối sự vận động của sản xuất và trao đổi","Điều chỉnh hành vi của từng chủ thể kinh tế","Xây dựng kế hoạch kinh doanh cho doanh nghiệp","Mô tả các hiện tượng kinh tế bề ngoài"],"Mục đích nghiên cứu: tìm ra các quy luật kinh tế khách quan chi phối sự vận động của sản xuất và trao đổi."],
+[1,1,"Kinh tế chính trị Mác – Lênin có những chức năng nào?",["Nhận thức, thực tiễn, tư tưởng, phương pháp luận","Nhận thức, thực tiễn, tư tưởng","Nhận thức, vận dụng, thực tiễn, phương pháp luận","Nhận thức, tư tưởng, thực tiễn, tư duy"],"KTCT Mác – Lênin có 4 chức năng: nhận thức, thực tiễn, tư tưởng và phương pháp luận."],
+[1,1,"Các khâu của quá trình tái sản xuất xã hội gồm:",["Sản xuất – Phân phối – Trao đổi – Tiêu dùng","Sản xuất – Lưu thông – Tích lũy – Tiêu dùng","Đầu tư – Sản xuất – Bán hàng – Thu lợi nhuận","Sản xuất – Phân phối – Tích lũy – Đầu tư"],"Bốn khâu của tái sản xuất: Sản xuất – Phân phối – Trao đổi – Tiêu dùng."],
+[1,1,"Ai là người đầu tiên đề xuất tên gọi “Kinh tế chính trị” (năm 1615)?",["A. Montchretien","Adam Smith","William Petty","David Ricardo"],"Năm 1615, A. Montchretien đề xuất tên gọi Kinh tế chính trị."],
+[1,1,"Học thuyết nào sau đây là học thuyết kinh tế chính trị đầu tiên?",["Chủ nghĩa trọng thương","Chủ nghĩa trọng nông","Kinh tế chính trị tư sản cổ điển","Kinh tế chính trị Mác"],"Chủ nghĩa trọng thương là học thuyết KTCT đầu tiên (đối tượng là lĩnh vực lưu thông)."],
+[1,1,"Ai là người đưa Kinh tế chính trị trở thành một môn khoa học độc lập với hệ thống phạm trù, khái niệm, quy luật?",["Adam Smith","William Petty","A. Montchretien","J.M. Keynes"],"Thế kỷ XVIII, A. Smith đã đưa KTCT trở thành một môn khoa học độc lập."],
+[1,1,"Câu nói “Lao động là cha, còn đất đai là mẹ của mọi của cải” là của ai?",["William Petty","Adam Smith","David Ricardo","C. Mác"],"Đây là quan điểm nổi tiếng của William Petty – người mở đầu KTCT tư sản cổ điển."],
+[1,1,"Phương pháp nghiên cứu đặc thù, chủ yếu của Kinh tế chính trị Mác – Lênin là:",["Trừu tượng hóa khoa học","Thí nghiệm trong phòng thí nghiệm","Thống kê mô tả","Mô hình hóa toán học"],"Phương pháp nghiên cứu: trừu tượng hóa khoa học, kết hợp logic với lịch sử và các phương pháp khác."],
+[1,1,"Hai mặt của nền sản xuất xã hội là:",["Lực lượng sản xuất và quan hệ sản xuất","Cung và cầu","Sản xuất và tiêu dùng","Giá trị và giá trị sử dụng"],"Nền sản xuất xã hội có hai mặt: lực lượng sản xuất và quan hệ sản xuất."],
+[1,1,"Lý thuyết “Bàn tay vô hình” gắn với tên tuổi của ai?",["Adam Smith","David Ricardo","William Petty","Paul Samuelson"],"“Bàn tay vô hình” là lý thuyết của Adam Smith."],
+[2,1,"Sản xuất hàng hóa là gì?",["Kiểu tổ chức kinh tế trong đó sản phẩm sản xuất ra dùng để trao đổi, mua bán trên thị trường","Kiểu tổ chức kinh tế trong đó sản phẩm làm ra để tự tiêu dùng","Quá trình tạo ra của cải vật chất nói chung","Hoạt động sản xuất của nhà nước theo kế hoạch"],"Sản xuất hàng hóa là kiểu tổ chức kinh tế trong đó sản phẩm làm ra để trao đổi, mua bán."],
+[2,1,"Điều kiện ra đời của sản xuất hàng hóa là:",["Phân công lao động xã hội và sự tách biệt tương đối về mặt kinh tế giữa những người sản xuất","Có tiền tệ và có thị trường","Có nhà nước và pháp luật","Có máy móc và khoa học kỹ thuật"],"Hai điều kiện: (1) phân công lao động xã hội; (2) sự tách biệt tương đối về mặt kinh tế của những người sản xuất."],
+[2,1,"Hai thuộc tính của hàng hóa là:",["Giá trị sử dụng và giá trị","Giá trị và giá cả","Giá trị trao đổi và giá cả","Công dụng và chất lượng"],"Hàng hóa có hai thuộc tính: giá trị sử dụng và giá trị."],
+[2,1,"Lao động cụ thể tạo ra:",["Giá trị sử dụng của hàng hóa","Giá trị của hàng hóa","Giá trị thặng dư","Giá trị trao đổi"],"Lao động cụ thể tạo ra giá trị sử dụng; lao động trừu tượng tạo ra giá trị."],
+[2,1,"Lao động trừu tượng tạo ra:",["Giá trị của hàng hóa","Giá trị sử dụng của hàng hóa","Công dụng của sản phẩm","Hình thức cụ thể của sản phẩm"],"Giá trị hàng hóa là lao động trừu tượng kết tinh."],
+[2,1,"Thước đo lượng giá trị của hàng hóa là:",["Thời gian lao động xã hội cần thiết","Thời gian lao động cá biệt","Giá cả thị trường","Số lượng sản phẩm làm ra"],"Lượng giá trị được đo bằng thời gian lao động xã hội cần thiết."],
+[2,1,"Đâu KHÔNG phải là chức năng của tiền tệ?",["Phương tiện sản xuất","Thước đo giá trị","Phương tiện cất trữ","Tiền tệ thế giới"],"Tiền có 5 chức năng: thước đo giá trị, phương tiện lưu thông, phương tiện cất trữ, phương tiện thanh toán, tiền tệ thế giới."],
+[2,1,"Hình thái phát triển cao nhất của giá trị là:",["Hình thái tiền tệ","Hình thái chung của giá trị","Hình thái đầy đủ hay mở rộng","Hình thái giản đơn hay ngẫu nhiên"],"Thứ tự: giản đơn → mở rộng → chung → tiền tệ."],
+[2,1,"Quy luật kinh tế cơ bản của sản xuất và trao đổi hàng hóa là:",["Quy luật giá trị","Quy luật cung cầu","Quy luật cạnh tranh","Quy luật lưu thông tiền tệ"],"Quy luật giá trị là quy luật cơ bản của sản xuất và trao đổi hàng hóa."],
+[2,1,"Theo quy luật cung cầu, khi cung lớn hơn cầu thì:",["Giá cả nhỏ hơn giá trị","Giá cả lớn hơn giá trị","Giá cả bằng giá trị","Giá trị tăng lên"],"Cung > Cầu → giá cả < giá trị; Cung < Cầu → giá cả > giá trị."],
+[2,1,"Thứ tự 4 giai đoạn của chu kỳ kinh tế là:",["Khủng hoảng → Tiêu điều → Phục hồi → Hưng thịnh","Phục hồi → Khủng hoảng → Hưng thịnh → Tiêu điều","Hưng thịnh → Phục hồi → Tiêu điều → Khủng hoảng","Tiêu điều → Khủng hoảng → Hưng thịnh → Phục hồi"],"Chu kỳ: Khủng hoảng (Recession) → Tiêu điều (Trough) → Phục hồi (Recovery) → Hưng thịnh (Peak)."],
+[2,1,"Theo nghĩa hẹp, thị trường là:",["Nơi diễn ra sự trao đổi, mua bán hàng hóa như chợ, quầy hàng, siêu thị","Tổng hòa các quan hệ cung – cầu, giá cả, cạnh tranh","Toàn bộ nền kinh tế quốc dân","Hệ thống pháp luật về kinh tế"],"Nghĩa hẹp: nơi diễn ra trao đổi, mua bán (chợ, siêu thị…); nghĩa rộng: tổng hòa các quan hệ trao đổi mua bán."],
+[3,1,"Công thức chung của tư bản là:",["T – H – T'","H – T – H","T – T'","H – T – H'"],"Công thức chung của tư bản: T – H – T' với T' = T + Δt."],
+[3,1,"Công thức lưu thông hàng hóa giản đơn là:",["H – T – H","T – H – T'","T – T'","T – H … SX … H' – T'"],"Lưu thông hàng hóa giản đơn: H – T – H (bán để mua)."],
+[3,1,"Tư bản bất biến (c) là:",["Bộ phận tư bản tồn tại dưới hình thái TLSX, giá trị được bảo toàn và chuyển vào sản phẩm, không thay đổi về lượng","Bộ phận tư bản dùng để mua sức lao động","Bộ phận tư bản chuyển dần giá trị vào sản phẩm qua khấu hao","Bộ phận giá trị thặng dư được tích lũy"],"c là bộ phận tư bản dưới hình thái TLSX, giá trị được bảo toàn và chuyển nguyên vẹn vào sản phẩm."],
+[3,1,"Tư bản khả biến (v) là bộ phận tư bản tồn tại dưới hình thái:",["Sức lao động","Máy móc, thiết bị","Nguyên, nhiên vật liệu","Tiền gửi ngân hàng"],"v tồn tại dưới hình thái sức lao động, thông qua lao động trừu tượng của công nhân mà tăng lên về lượng."],
+[3,1,"Công thức tính tỷ suất giá trị thặng dư là:",["m' = m/v × 100%","m' = m/(c+v) × 100%","m' = p/(c+v) × 100%","m' = v/m × 100%"],"m' = m/v × 100% = t'/t × 100%."],
+[3,1,"Điều kiện để sức lao động trở thành hàng hóa là:",["Người lao động được tự do về thân thể và không có đủ TLSX để tự tổ chức sản xuất","Người lao động có trình độ chuyên môn cao","Có thị trường lao động và nhà nước quản lý","Người lao động có đủ TLSX nhưng muốn làm thuê"],"Hai điều kiện: (1) tự do về thân thể; (2) không có đủ TLSX cần thiết."],
+[3,1,"Tiền công trong chủ nghĩa tư bản là:",["Biểu hiện bằng tiền của giá trị hàng hóa sức lao động","Giá cả của lao động","Toàn bộ giá trị mới do công nhân tạo ra","Phần lợi nhuận chia cho công nhân"],"Tiền công là biểu hiện bằng tiền của giá trị hàng hóa sức lao động."],
+[3,1,"Thời gian chu chuyển của tư bản bằng:",["Thời gian sản xuất + Thời gian lưu thông","Thời gian lao động tất yếu + Thời gian lao động thặng dư","Thời gian sản xuất − Thời gian lưu thông","Thời gian khấu hao máy móc"],"Thời gian chu chuyển = thời gian sản xuất + thời gian lưu thông."],
+[3,1,"Chi phí sản xuất tư bản chủ nghĩa (k) bằng:",["c + v","c + v + m","v + m","c + m"],"k = c + v, do đó G = k + m."],
+[3,1,"Lợi tức (z) là:",["Một phần lợi nhuận bình quân mà người đi vay trả cho người cho vay","Toàn bộ lợi nhuận của nhà tư bản đi vay","Phần giá trị thặng dư trả cho địa chủ","Tiền công trả cho nhân viên ngân hàng"],"Lợi tức là một phần lợi nhuận bình quân người đi vay trả cho người cho vay vì đã sử dụng tiền nhàn rỗi."],
+[3,1,"Công thức tính giá cả đất đai là:",["Địa tô / Tỷ suất lợi tức nhận gửi của ngân hàng","Địa tô × Tỷ suất lợi tức","Lợi nhuận bình quân / Địa tô","Địa tô + Lợi tức"],"Giá cả đất đai = Địa tô / Tỷ suất lợi tức nhận gửi ngân hàng."],
+[3,1,"Tích lũy tư bản là:",["Quá trình chuyển hóa một phần giá trị thặng dư trở lại thành tư bản (tư bản hóa giá trị thặng dư)","Quá trình hợp nhất nhiều tư bản cá biệt","Quá trình nhà tư bản tiết kiệm tiêu dùng cá nhân","Quá trình tăng tiền công cho công nhân"],"Tích lũy tư bản là tư bản hóa giá trị thặng dư."],
+[3,1,"Bộ phận nào sau đây thuộc tư bản cố định?",["Máy móc, thiết bị, nhà xưởng","Nguyên liệu, nhiên liệu","Tiền công","Bán thành phẩm"],"Tư bản cố định (c1): máy móc, thiết bị, nhà xưởng – chuyển dần giá trị qua khấu hao."],
+[4,1,"Các tổ chức độc quyền xuất hiện vào thời gian nào?",["Cuối thế kỷ XIX, đầu thế kỷ XX","Giữa thế kỷ XVIII","Đầu thế kỷ XVII","Sau Chiến tranh thế giới thứ hai"],"Tiến trình: tự do cạnh tranh → tập trung sản xuất → độc quyền (cuối XIX, đầu XX)."],
+[4,1,"Hình thức tổ chức độc quyền mà các thành viên vẫn độc lập cả về sản xuất và lưu thông là:",["Cartel","Syndicate","Trust","Concern"],"Cartel: các thành viên độc lập cả về sản xuất và lưu thông."],
+[4,1,"Hình thức tổ chức độc quyền mà các thành viên mất độc lập cả về sản xuất và lưu thông là:",["Trust","Cartel","Syndicate","Không có hình thức nào"],"Trust: các thành viên mất độc lập cả sản xuất lẫn lưu thông."],
+[4,1,"Tư bản tài chính hình thành do:",["Sự dung hợp giữa tư bản ngân hàng độc quyền và tư bản công nghiệp độc quyền","Sự hợp nhất các ngân hàng nhỏ","Nhà nước phát hành tiền","Các công ty xuất khẩu hàng hóa"],"Ngân hàng nắm tư bản tiền tệ, cử đại diện vào doanh nghiệp; độc quyền công nghiệp mua cổ phần ngân hàng → tư bản tài chính."],
+[4,1,"Đầu tư trực tiếp nước ngoài (FDI) là hình thức:",["Xuất khẩu tư bản hoạt động","Xuất khẩu tư bản cho vay","Xuất khẩu hàng hóa","Viện trợ phát triển chính thức"],"Xuất khẩu tư bản hoạt động = FDI; xuất khẩu tư bản cho vay gồm ODA và cho vay thông thường."],
+[4,1,"Nhận định nào đúng về quan hệ giữa độc quyền và cạnh tranh?",["Độc quyền không thủ tiêu cạnh tranh mà làm cho cạnh tranh đa dạng, gay gắt hơn","Độc quyền thủ tiêu hoàn toàn cạnh tranh","Độc quyền và cạnh tranh không liên quan","Cạnh tranh làm biến mất độc quyền"],"Độc quyền không thủ tiêu cạnh tranh mà làm cạnh tranh trở nên đa dạng, gay gắt hơn."],
+[5,1,"Mục tiêu hướng tới của nền KTTT định hướng XHCN ở Việt Nam là:",["Dân giàu, nước mạnh, dân chủ, công bằng, văn minh","Tối đa hóa lợi nhuận cho doanh nghiệp","Duy trì sự thống trị của giai cấp tư sản","Tăng trưởng kinh tế bằng mọi giá"],"Định hướng XHCN hướng tới hệ giá trị: dân giàu, nước mạnh, dân chủ, công bằng, văn minh."],
+[5,1,"Nền KTTT định hướng XHCN ở Việt Nam có sự điều tiết của Nhà nước do ai lãnh đạo?",["Đảng Cộng sản Việt Nam","Quốc hội","Mặt trận Tổ quốc Việt Nam","Các tập đoàn kinh tế nhà nước"],"Nền kinh tế có sự điều tiết của Nhà nước do Đảng Cộng sản Việt Nam lãnh đạo."],
+[5,1,"Lợi ích kinh tế là:",["Sự thỏa mãn nhu cầu của con người, được nhận thức và đặt trong quan hệ xã hội ứng với trình độ phát triển nhất định của nền sản xuất","Lợi nhuận mà doanh nghiệp thu được","Tiền lương của người lao động","Thu nhập quốc dân"],"Lợi ích kinh tế là sự thỏa mãn nhu cầu của con người, được nhận thức và đặt trong mối quan hệ xã hội tương ứng với trình độ sản xuất."],
+[5,1,"Các phương thức thực hiện lợi ích kinh tế gồm:",["Theo nguyên tắc thị trường; theo chính sách của nhà nước và vai trò của các tổ chức xã hội","Chỉ theo nguyên tắc thị trường","Chỉ theo mệnh lệnh hành chính","Theo phong tục tập quán"],"Hai phương thức: (1) theo nguyên tắc thị trường; (2) theo chính sách nhà nước và vai trò các tổ chức xã hội."],
+[5,1,"Thể chế kinh tế là:",["Hệ thống quy tắc, luật pháp, bộ máy quản lý và cơ chế vận hành nhằm điều chỉnh hành vi của các chủ thể kinh tế và các quan hệ kinh tế","Toàn bộ các doanh nghiệp trong nền kinh tế","Kế hoạch phát triển 5 năm","Hệ thống ngân hàng thương mại"],"Thể chế kinh tế: hệ thống quy tắc, luật pháp, bộ máy quản lý, cơ chế vận hành điều chỉnh hành vi chủ thể và quan hệ kinh tế."],
+[6,1,"Cách mạng công nghiệp lần thứ nhất bắt đầu ở đâu, khi nào?",["Nước Anh, giữa thế kỷ XVIII","Nước Mỹ, cuối thế kỷ XIX","Nước Đức, đầu thế kỷ XX","Nước Pháp, thế kỷ XVII"],"CMCN 1.0 bắt đầu giữa thế kỷ XVIII tại Anh, khởi đầu từ ngành dệt."],
+[6,1,"Đặc trưng của cách mạng công nghiệp lần thứ hai là:",["Động cơ điện và dây chuyền lắp ráp, sản xuất hàng loạt","Máy chạy bằng thủy lực và hơi nước","Máy tính và tự động hóa","Hệ thống liên kết thế giới thực và ảo"],"CMCN 2.0: sử dụng năng lượng điện, động cơ điện, dây chuyền sản xuất hàng loạt."],
+[6,1,"Thuật ngữ “Cách mạng công nghiệp lần thứ tư” được đề cập lần đầu tại:",["Hội chợ Hannover (Đức) năm 2011","Diễn đàn Davos năm 2000","Hội nghị APEC năm 2006","Liên Hợp Quốc năm 1990"],"CMCN 4.0 lần đầu được đề cập tại Hội chợ Hannover (Đức) năm 2011."],
+[6,1,"Công nghiệp hóa là:",["Quá trình chuyển nền sản xuất xã hội từ dựa trên lao động thủ công là chính sang dựa chủ yếu trên lao động bằng máy móc","Quá trình xây dựng nhiều nhà máy","Quá trình phát triển riêng ngành công nghiệp nặng","Quá trình đô thị hóa nông thôn"],"CNH: chuyển từ lao động thủ công là chính sang lao động bằng máy móc là chủ yếu nhằm tạo NSLĐ xã hội cao."],
+[6,1,"Trong thời kỳ quá độ lên CNXH ở Việt Nam, CNH, HĐH được xác định là:",["Nhiệm vụ trung tâm","Nhiệm vụ thứ yếu","Nhiệm vụ của riêng ngành công nghiệp","Nhiệm vụ chỉ của giai đoạn đầu"],"CNH, HĐH là nhân tố quyết định thắng lợi, là nhiệm vụ trung tâm suốt thời kỳ quá độ."],
+[7,1,"Hội nhập kinh tế quốc tế là:",["Quá trình gắn kết nền kinh tế quốc gia với nền kinh tế thế giới dựa trên chia sẻ lợi ích và tuân thủ các chuẩn mực quốc tế chung","Quá trình mở cửa hoàn toàn, xóa bỏ chủ quyền kinh tế","Quá trình chỉ tăng xuất khẩu hàng hóa","Quá trình vay vốn nước ngoài"],"Định nghĩa: gắn kết nền kinh tế quốc gia với nền kinh tế thế giới, dựa trên chia sẻ lợi ích và tuân thủ chuẩn mực quốc tế chung."],
+[7,1,"Hình thức liên kết kinh tế khu vực ở mức độ thấp nhất là:",["Khu vực mậu dịch tự do","Liên minh thuế quan","Thị trường chung","Liên minh kinh tế"],"Thứ tự tăng dần: Khu vực mậu dịch tự do → Liên minh thuế quan → Thị trường chung → Liên minh kinh tế → Liên minh chính trị."],
+[7,1,"Toàn cầu hóa là quá trình:",["Các quốc gia liên kết, hợp tác và phụ thuộc lẫn nhau ngày càng sâu sắc trên mọi phương diện kinh tế, chính trị, văn hóa, xã hội","Một quốc gia chi phối toàn bộ thế giới","Các quốc gia đóng cửa tự cung tự cấp","Chỉ diễn ra trong lĩnh vực thương mại"],"Toàn cầu hóa: các quốc gia liên kết, hợp tác, phụ thuộc lẫn nhau ngày càng sâu sắc trên mọi phương diện."],
+[7,1,"Hình thức liên kết nào có “một chính phủ chung”?",["Liên minh chính trị","Liên minh kinh tế","Thị trường chung","Liên minh thuế quan"],"Chỉ liên minh chính trị mới có một chính phủ chung."],
+
+// ===================== MỨC VỪA =====================
+[1,2,"Theo V.I. Lênin, KTCT nghiên cứu:",["Quan hệ xã hội giữa người với người trong sản xuất và trao đổi","Quan hệ giữa người với tự nhiên","Quan hệ sản xuất và trao đổi trong PTSX TBCN","Chỉ các quan hệ phân phối"],"Lênin: KTCT nghiên cứu quan hệ xã hội người – người trong sản xuất và trao đổi. (Mác: QHSX và trao đổi trong PTSX TBCN.)"],
+[1,2,"Theo F. Ăngghen, nhận định nào đúng về KTCT?",["Không thể có cùng một môn KTCT cho tất cả các nước; KTCT mang tính lịch sử","KTCT là khoa học bất biến cho mọi thời đại","KTCT chỉ nghiên cứu lĩnh vực lưu thông","KTCT chỉ nghiên cứu kinh tế nông nghiệp"],"Ăngghen nhấn mạnh tính lịch sử của KTCT: không thể có cùng một môn KTCT cho tất cả các nước."],
+[1,2,"Người mở đầu trường phái KTCT tư sản cổ điển Anh là:",["William Petty","Adam Smith","David Ricardo","A. Montchretien"],"W. Petty là người mở đầu; A. Smith hoàn thiện; D. Ricardo kết thúc KTCT tư sản cổ điển."],
+[1,2,"Người kết thúc KTCT tư sản cổ điển với hệ thống lý luận có nhiều giá trị khoa học là:",["David Ricardo","William Petty","Adam Smith","J.M. Keynes"],"D. Ricardo là người kết thúc KTCT tư sản cổ điển."],
+[1,2,"KTCT tư sản cổ điển đã chuyển đối tượng nghiên cứu:",["Từ lĩnh vực lưu thông sang lĩnh vực sản xuất","Từ sản xuất sang lưu thông","Từ công nghiệp sang nông nghiệp","Từ kinh tế sang chính trị"],"KTCT tư sản cổ điển chuyển đối tượng từ lưu thông (trọng thương) sang sản xuất (không chỉ nông nghiệp)."],
+[1,2,"Chức năng phương pháp luận của KTCT Mác – Lênin thể hiện ở chỗ:",["Là nền tảng lý luận khoa học cho các khoa học kinh tế chuyên ngành","Vận dụng quy luật vào sản xuất kinh doanh","Xây dựng niềm tin vào mục tiêu dân giàu nước mạnh","Nhận thức các hiện tượng kinh tế"],"Chức năng phương pháp luận: nền tảng lý luận cho các khoa học kinh tế chuyên ngành."],
+[1,2,"Việc vận dụng các quy luật kinh tế vào hoạt động sản xuất kinh doanh và quản lý thuộc chức năng nào?",["Chức năng thực tiễn","Chức năng nhận thức","Chức năng tư tưởng","Chức năng phương pháp luận"],"Chức năng thực tiễn: vận dụng quy luật kinh tế vào thực tiễn, tạo động lực phát triển."],
+[1,2,"Nhận định “bản chất của sản xuất là tái sản xuất” có nghĩa là:",["Sản xuất không diễn ra một lần mà được lặp đi lặp lại và đổi mới không ngừng","Sản xuất chỉ diễn ra một lần duy nhất","Tái sản xuất quan trọng hơn sản xuất","Sản xuất chỉ nhằm mục đích tiêu dùng"],"Tái sản xuất là quá trình sản xuất được lặp đi lặp lại và đổi mới không ngừng."],
+[1,2,"“Quy luật sắt về tiền lương” là quan điểm của:",["David Ricardo","Adam Smith","William Petty","C. Mác"],"Ricardo: tiền lương là giá cả thị trường của lao động (“quy luật sắt về tiền lương”)."],
+[1,2,"Theo Adam Smith, giá cả tự nhiên bằng:",["Tiền công + Lợi nhuận + Địa tô","c + v + m","Chi phí sản xuất + Cung cầu","Giá trị + Giá cả chính trị"],"A. Smith: giá cả tự nhiên = tiền công + lợi nhuận + địa tô."],
+[1,2,"KTCT Mác – Lênin kế thừa trực tiếp những giá trị khoa học của:",["KTCT tư sản cổ điển Anh","Chủ nghĩa trọng thương Pháp","Kinh tế học Keynes","Chủ nghĩa trọng nông"],"KTCT Mác – Lênin kế thừa trực tiếp KTCT tư sản cổ điển Anh."],
+[2,2,"Giá trị sử dụng của hàng hóa chỉ được thực hiện trong:",["Tiêu dùng","Sản xuất","Lưu thông","Phân phối"],"Giá trị sử dụng chỉ được thực hiện trong tiêu dùng."],
+[2,2,"Nhận định nào đúng về giá trị của hàng hóa?",["Là phạm trù lịch sử, biểu hiện quan hệ giữa những người sản xuất hàng hóa","Là phạm trù vĩnh viễn, tồn tại trong mọi xã hội","Biểu hiện quan hệ giữa con người với tự nhiên","Do thuộc tính tự nhiên của vật quyết định"],"Giá trị là phạm trù lịch sử, biểu hiện quan hệ giữa những người sản xuất hàng hóa."],
+[2,2,"Quan hệ giữa giá trị và giá trị trao đổi là:",["Giá trị là nội dung, giá trị trao đổi là hình thức biểu hiện của giá trị","Giá trị trao đổi là nội dung, giá trị là hình thức","Hai khái niệm hoàn toàn đồng nhất","Hai khái niệm không liên quan"],"Giá trị là nội dung, là cơ sở của giá trị trao đổi; giá trị trao đổi là hình thức biểu hiện."],
+[2,2,"Vì sao 2m vải có thể trao đổi được với 5kg thóc?",["Vì đều là sản phẩm của lao động và kết tinh một lượng lao động bằng nhau","Vì có giá trị sử dụng giống nhau","Vì có khối lượng bằng nhau","Vì người trao đổi thỏa thuận tùy ý"],"Điểm chung để trao đổi: đều là sản phẩm của lao động, kết tinh lượng lao động bằng nhau."],
+[2,2,"Khi năng suất lao động tăng, lượng giá trị của một đơn vị hàng hóa sẽ:",["Giảm","Tăng","Không đổi","Tăng gấp đôi"],"Lượng giá trị 1 đơn vị hàng hóa tỷ lệ nghịch với NSLĐ."],
+[2,2,"Khi cường độ lao động tăng, lượng giá trị của một đơn vị hàng hóa sẽ:",["Không đổi","Giảm","Tăng","Giảm một nửa"],"Tăng cường độ lao động = tăng hao phí lao động, số sản phẩm tăng tương ứng nên giá trị 1 đơn vị không đổi."],
+[2,2,"Mối quan hệ giữa lao động cụ thể và lao động trừu tượng là:",["Vừa thống nhất, vừa mâu thuẫn","Hoàn toàn đối lập","Hoàn toàn đồng nhất","Không có quan hệ"],"Hai mặt của lao động sản xuất hàng hóa vừa thống nhất, vừa mâu thuẫn."],
+[2,2,"Yêu cầu của quy luật giá trị trong sản xuất là:",["Hao phí lao động cá biệt phải nhỏ hơn hoặc bằng hao phí lao động xã hội cần thiết","Hao phí lao động cá biệt phải lớn hơn hao phí lao động xã hội","Giá cả luôn bằng giá trị","Sản xuất càng nhiều càng tốt"],"Trong sản xuất: HPLĐ cá biệt ≤ HPLĐ xã hội cần thiết; trong lưu thông: trao đổi ngang giá."],
+[2,2,"Cơ chế vận động của quy luật giá trị là:",["Giá cả thị trường lên xuống xoay quanh trục giá trị thông qua quan hệ cung – cầu","Giá cả luôn cố định bằng giá trị","Nhà nước ấn định giá cả","Giá trị xoay quanh giá cả"],"Giá cả xoay quanh giá trị thông qua cung – cầu."],
+[2,2,"Tác động của quy luật giá trị gồm:",["Điều tiết sản xuất và lưu thông; kích thích cải tiến kỹ thuật; phân hóa người sản xuất thành giàu, nghèo","Xóa bỏ phân hóa giàu nghèo; ổn định giá cả; tăng tiền lương","Tạo ra giá trị thặng dư; hình thành độc quyền; xuất khẩu tư bản","Điều tiết tiền tệ; quyết định lãi suất; ấn định tỷ giá"],"Quy luật giá trị có 3 tác động: điều tiết SX & lưu thông; kích thích cải tiến kỹ thuật; phân hóa người SX."],
+[2,2,"Cạnh tranh nội bộ ngành dẫn đến hình thành:",["Giá trị thị trường","Lợi nhuận bình quân","Giá cả sản xuất","Địa tô chênh lệch"],"Cạnh tranh trong nội bộ ngành → giá trị thị trường; cạnh tranh giữa các ngành → lợi nhuận bình quân."],
+[2,2,"Cạnh tranh giữa các ngành dẫn đến hình thành:",["Lợi nhuận bình quân","Giá trị thị trường","Giá trị cá biệt","Giá trị thặng dư siêu ngạch"],"Cạnh tranh giữa các ngành (tự do di chuyển tư bản) → tỷ suất lợi nhuận bình quân."],
+[2,2,"Nhận định nào đúng về quyền sử dụng đất?",["Có giá trị sử dụng, có giá cả nhưng không do hao phí lao động tạo ra","Có giá trị vì do lao động tạo ra","Không có giá cả vì không do lao động tạo ra","Là hàng hóa thông thường như mọi hàng hóa khác"],"Quyền sử dụng đất có GTSD, có giá cả, nhưng không do hao phí lao động tạo ra."],
+[2,2,"Chứng khoán, chứng quyền và các giấy tờ có giá là:",["Hàng hóa phái sinh, giá cả phụ thuộc vào giá tài sản cơ sở và kỳ vọng của người mua","Hàng hóa thông thường có giá trị do lao động tạo ra","Không phải hàng hóa vì không mua bán được","Tiền tệ thế giới"],"Đây là hàng hóa phái sinh: giá phụ thuộc tài sản cơ sở và kỳ vọng."],
+[2,2,"Đâu là khuyết tật của nền kinh tế thị trường?",["Tiềm ẩn nguy cơ khủng hoảng; không tự khắc phục được cạn kiệt tài nguyên, suy thoái môi trường và phân hóa xã hội","Tạo động lực sáng tạo cho các chủ thể","Phát huy tiềm năng của mọi chủ thể và vùng miền","Thỏa mãn tối đa nhu cầu của con người"],"Ba khuyết tật: nguy cơ khủng hoảng; không tự khắc phục cạn kiệt tài nguyên, suy thoái môi trường; không tự khắc phục phân hóa sâu sắc."],
+[2,2,"Nền kinh tế thị trường hiện đại có đặc điểm:",["Kết hợp “bàn tay vô hình” của thị trường và “bàn tay hữu hình” của nhà nước","Hoàn toàn do thị trường tự điều tiết","Nhà nước quyết định toàn bộ sản xuất","Không có cạnh tranh"],"KTTT hiện đại kết hợp hai bàn tay: thị trường (vô hình) và nhà nước (hữu hình)."],
+[2,2,"Chủ thể trung gian trên thị trường có vai trò:",["Kết nối người sản xuất với người tiêu dùng","Quản lý vĩ mô nền kinh tế","Trực tiếp sản xuất hàng hóa","Ban hành pháp luật"],"Chủ thể trung gian (thương nhân, môi giới) kết nối người sản xuất với người tiêu dùng."],
+[2,2,"Đối với sản xuất, tiêu dùng có vai trò:",["Là đơn đặt hàng, là động lực của sản xuất","Không ảnh hưởng tới sản xuất","Quyết định giá trị hàng hóa","Thay thế sản xuất"],"Tiêu dùng là đơn đặt hàng, là động lực của sản xuất."],
+[2,2,"Nhà nước trong nền kinh tế thị trường có vai trò:",["Thiết lập thể chế, môi trường pháp luật; đảm bảo công bằng, thúc đẩy cạnh tranh bình đẳng, khắc phục khuyết tật thị trường","Chỉ là người tiêu dùng lớn nhất","Thay thế hoàn toàn cơ chế thị trường","Chỉ thu thuế"],"Nhà nước: thiết lập thể chế, đảm bảo công bằng, khắc phục khuyết tật thị trường, định hướng phát triển."],
+[3,2,"Mâu thuẫn của công thức chung của tư bản được thể hiện là:",["Tư bản không thể xuất hiện từ lưu thông và cũng không thể xuất hiện bên ngoài lưu thông","Tư bản chỉ xuất hiện trong lưu thông","Tư bản chỉ xuất hiện trong sản xuất","Tiền tự sinh ra tiền"],"Tư bản phải xuất hiện trong lưu thông và đồng thời không phải trong lưu thông."],
+[3,2,"Chìa khóa để giải quyết mâu thuẫn công thức chung của tư bản là:",["Hàng hóa sức lao động","Tiền tệ","Máy móc hiện đại","Lưu thông hàng hóa"],"Hàng hóa SLĐ có GTSD đặc biệt: tạo ra giá trị mới lớn hơn giá trị bản thân nó (v → v + m)."],
+[3,2,"Giá trị hàng hóa sức lao động bao gồm:",["Giá trị TLSH nuôi sống người lao động, giá trị TLSH nuôi con người lao động và phí tổn đào tạo","Chỉ giá trị lương thực, thực phẩm của người lao động","Toàn bộ giá trị mới do người lao động tạo ra","Giá trị máy móc người lao động sử dụng"],"Cấu thành: (1) TLSH nuôi người LĐ; (2) TLSH để tái sản xuất SLĐ (nuôi con); (3) phí tổn đào tạo."],
+[3,2,"Giá trị thặng dư là:",["Bộ phận giá trị mới dôi ra ngoài giá trị sức lao động do công nhân tạo ra và bị nhà tư bản chiếm không","Toàn bộ giá trị hàng hóa","Phần chênh lệch giá do mua rẻ bán đắt","Tiền lãi ngân hàng"],"m là phần giá trị mới dôi ra ngoài giá trị SLĐ, kết quả lao động không công của công nhân."],
+[3,2,"Mục đích của lưu thông T – H – T' là:",["Giá trị (giá trị lớn hơn)","Giá trị sử dụng","Tiêu dùng cá nhân","Trao đổi ngang giá"],"H – T – H nhằm GTSD; T – H – T' nhằm giá trị lớn hơn."],
+[3,2,"Sản xuất giá trị thặng dư tuyệt đối là:",["Kéo dài ngày lao động vượt quá thời gian lao động tất yếu trong khi NSLĐ, tiền công, thời gian lao động tất yếu không đổi","Rút ngắn thời gian lao động tất yếu nhờ tăng NSLĐ xã hội","Tăng NSLĐ cá biệt để hạ giá trị cá biệt","Giảm tiền công của công nhân"],"GTTD tuyệt đối: kéo dài ngày lao động, t không đổi → t' tăng."],
+[3,2,"Sản xuất giá trị thặng dư tương đối là:",["Rút ngắn thời gian lao động tất yếu nhờ tăng NSLĐ xã hội, độ dài ngày lao động không đổi","Kéo dài ngày lao động","Tăng cường độ lao động","Tăng NSLĐ cá biệt trong một doanh nghiệp"],"GTTD tương đối: tăng NSLĐ xã hội → giảm giá trị TLSH → rút ngắn t, kéo dài t'."],
+[3,2,"Giá trị thặng dư siêu ngạch thu được do:",["Tăng NSLĐ cá biệt, làm giá trị cá biệt thấp hơn giá trị xã hội","Kéo dài ngày lao động","Tăng NSLĐ xã hội","Mua rẻ bán đắt"],"GTTD siêu ngạch: do tăng NSLĐ cá biệt, hạ giá trị cá biệt < giá trị xã hội."],
+[3,2,"Giá trị thặng dư siêu ngạch là hình thức biến tướng của:",["Giá trị thặng dư tương đối","Giá trị thặng dư tuyệt đối","Lợi tức","Địa tô"],"GTTD siêu ngạch là hình thức biến tướng của GTTD tương đối."],
+[3,2,"Trong tuần hoàn tư bản, giai đoạn II (…SX…) tư bản tồn tại dưới hình thái nào và có chức năng gì?",["Tư bản sản xuất – sản xuất hàng hóa","Tư bản tiền tệ – mua TLSX và SLĐ","Tư bản hàng hóa – thực hiện giá trị","Tư bản cho vay – thu lợi tức"],"GĐ I: TB tiền tệ (mua); GĐ II: TB sản xuất (sản xuất); GĐ III: TB hàng hóa (bán, thực hiện giá trị)."],
+[3,2,"Tư bản lưu động bao gồm:",["Nguyên, nhiên vật liệu (c2) và tiền công (v)","Máy móc, nhà xưởng","Chỉ tiền công","Toàn bộ tư bản bất biến"],"TB lưu động = c2 + v, chuyển toàn bộ giá trị vào sản phẩm trong một chu kỳ."],
+[3,2,"Hao mòn vô hình của tư bản cố định là:",["Sự mất giá trị thuần túy do tiến bộ kỹ thuật (máy cùng loại rẻ hơn hoặc máy mới tốt hơn ra đời)","Sự mất cả giá trị sử dụng và giá trị do sử dụng","Sự hư hỏng do thiên tai","Sự hao mòn do không sử dụng"],"Hao mòn hữu hình: mất GTSD và giá trị; hao mòn vô hình: thuần túy mất giá trị."],
+[3,2,"Điểm khác nhau giữa tích tụ và tập trung tư bản là:",["Tích tụ làm tăng cả tư bản cá biệt và tư bản xã hội; tập trung chỉ tăng tư bản cá biệt","Tập trung làm tăng tư bản xã hội; tích tụ thì không","Cả hai đều không làm tăng tư bản xã hội","Tích tụ là hợp nhất các tư bản cá biệt"],"Tích tụ: tư bản hóa m → tăng TB cá biệt và TB xã hội. Tập trung: hợp nhất TB cá biệt → không tăng TB xã hội."],
+[3,2,"Cấu tạo hữu cơ của tư bản là:",["Cấu tạo giá trị (c/v) do cấu tạo kỹ thuật quyết định và phản ánh sự biến đổi của cấu tạo kỹ thuật","Tỷ lệ giữa m và v","Tỷ lệ giữa tư bản cố định và lưu động","Tỷ lệ giữa lợi nhuận và tư bản ứng trước"],"Cấu tạo hữu cơ (c/v): cấu tạo giá trị do cấu tạo kỹ thuật quyết định và phản ánh."],
+[3,2,"Lợi nhuận (p) là:",["Hình thái biểu hiện của giá trị thặng dư, được quan niệm là con đẻ của toàn bộ tư bản ứng trước","Toàn bộ giá trị hàng hóa","Tiền công của nhà tư bản","Phần giá trị do máy móc tạo ra"],"Lợi nhuận là hình thái biểu hiện của m trên bề mặt nền KTTT, được coi là con đẻ của toàn bộ TB ứng trước (c+v)."],
+[3,2,"Khi giá cả hàng hóa bằng chi phí sản xuất tư bản chủ nghĩa thì:",["Lợi nhuận bằng 0","Lợi nhuận bằng giá trị thặng dư","Lợi nhuận lớn hơn giá trị thặng dư","Nhà tư bản thua lỗ"],"Giá cả = k → p = 0; giá cả < k → thua lỗ."],
+[3,2,"Giá cả sản xuất bằng:",["Chi phí sản xuất + lợi nhuận bình quân (k + p̄)","c + v + m","Chi phí sản xuất + giá trị thặng dư","Giá trị + lợi nhuận"],"Giá cả sản xuất = k + p̄."],
+[3,2,"Địa tô chênh lệch I thu được do:",["Độ màu mỡ tự nhiên của đất tốt hơn hoặc vị trí thuận lợi","Thâm canh, tăng vụ, cải tạo đất","Mọi mảnh đất đều phải trả","Nhà tư bản đầu tư máy móc"],"Chênh lệch I: do điều kiện tự nhiên (màu mỡ, vị trí) → thuộc về chủ đất."],
+[3,2,"Địa tô chênh lệch II thu được do:",["Thâm canh tăng vụ, cải tạo độ màu mỡ của đất","Độ màu mỡ tự nhiên của đất","Vị trí gần thị trường","Thuê bất kỳ mảnh đất nào cũng phải trả"],"Chênh lệch II: do thâm canh → tạm thời thuộc nhà TB kinh doanh NN trong thời hạn thuê."],
+[3,2,"Địa tô tuyệt đối là:",["Địa tô mà nhà tư bản kinh doanh nông nghiệp phải trả khi thuê bất kỳ mảnh đất nào","Địa tô chỉ trả khi thuê đất tốt","Địa tô do thâm canh mang lại","Địa tô thuộc về nhà tư bản kinh doanh"],"Địa tô tuyệt đối: thuê mọi mảnh đất đều phải trả, thuộc về chủ đất."],
+[3,2,"Lợi nhuận thương nghiệp là:",["Một phần giá trị thặng dư mà tư bản công nghiệp trả cho tư bản thương nghiệp vì đã tiêu thụ hàng hóa","Khoản chênh lệch do thương nhân bán cao hơn giá trị","Lợi tức ngân hàng trả cho thương nhân","Tiền công của nhân viên bán hàng"],"Lợi nhuận thương nghiệp là một phần m do tư bản công nghiệp nhường lại, phân chia theo tỷ suất lợi nhuận bình quân."],
+[4,2,"Syndicate là hình thức tổ chức độc quyền trong đó các thành viên:",["Độc lập về sản xuất nhưng phụ thuộc về lưu thông","Độc lập cả về sản xuất và lưu thông","Mất độc lập cả sản xuất và lưu thông","Phụ thuộc về sản xuất, độc lập về lưu thông"],"Syndicate: độc lập SX, mất độc lập về lưu thông (do ban quản trị chung đảm nhận)."],
+[4,2,"Concern là hình thức tổ chức độc quyền:",["Liên kết hàng trăm xí nghiệp nhiều ngành, phụ thuộc tài chính vào một nhóm tư bản tài chính","Chỉ liên kết về giá cả","Liên kết các doanh nghiệp cùng ngành độc lập hoàn toàn","Liên kết giữa nhà nước và doanh nghiệp"],"Concern: liên kết hàng trăm xí nghiệp, phụ thuộc tài chính vào một nhóm tư bản tài chính."],
+[4,2,"“Chế độ tham dự” của tài phiệt là:",["Chế độ kiểm soát của công ty gốc đối với công ty khác dựa trên việc nắm số cổ phiếu khống chế","Chế độ cho công nhân tham gia quản lý","Chế độ nhà nước tham dự vào doanh nghiệp","Chế độ chia đều lợi nhuận cho cổ đông"],"Chế độ tham dự: công ty mẹ nắm cổ phiếu khống chế để kiểm soát công ty con, công ty cháu…"],
+[4,2,"ODA thuộc hình thức xuất khẩu tư bản nào?",["Xuất khẩu tư bản cho vay, thường có mục đích chính trị","Xuất khẩu tư bản hoạt động","Xuất khẩu tư bản tư nhân trực tiếp","Xuất khẩu hàng hóa"],"ODA là xuất khẩu tư bản cho vay với mục đích chính trị; cho vay thông thường nhằm thu lợi tức."],
+[4,2,"Bản chất của độc quyền nhà nước trong CNTB là:",["Sự kết hợp sức mạnh của các tổ chức độc quyền tư nhân với sức mạnh của nhà nước tư sản trong một cơ chế thống nhất","Nhà nước xóa bỏ độc quyền tư nhân","Nhà nước sở hữu toàn bộ nền kinh tế","Độc quyền tư nhân thay thế nhà nước"],"Độc quyền nhà nước: kết hợp sức mạnh độc quyền tư nhân và nhà nước tư sản nhằm tăng cường sức mạnh độc quyền và vai trò can thiệp của nhà nước."],
+[4,2,"Nguyên nhân hình thành các tổ chức độc quyền gồm:",["Sự phát triển của LLSX, cạnh tranh gay gắt và khủng hoảng kinh tế","Sự can thiệp của nhà nước và chiến tranh","Sự xuất hiện của tiền giấy","Sự phát triển của nông nghiệp"],"Ba nguyên nhân: phát triển LLSX; cạnh tranh gay gắt; khủng hoảng kinh tế (thúc đẩy tích tụ, tập trung, tín dụng, công ty cổ phần)."],
+[4,2,"Thực chất của sở hữu nhà nước trong CNTB độc quyền nhà nước là:",["Sở hữu tập thể của giai cấp tư bản độc quyền nhằm phục vụ lợi ích của tư bản độc quyền","Sở hữu của toàn dân","Sở hữu của giai cấp công nhân","Sở hữu hỗn hợp vì lợi ích xã hội"],"Sở hữu nhà nước ở đây thực chất là sở hữu tập thể của giai cấp tư bản độc quyền."],
+[5,2,"Về quan hệ sở hữu, nền KTTT định hướng XHCN ở Việt Nam có đặc trưng:",["Đa dạng hình thức sở hữu và nhiều thành phần kinh tế bình đẳng, hợp tác, cạnh tranh cùng phát triển","Chỉ có sở hữu nhà nước","Chỉ có sở hữu tư nhân","Chỉ có sở hữu tập thể"],"Đa dạng sở hữu (nhà nước, tập thể, tư nhân) và nhiều thành phần kinh tế bình đẳng, hợp tác, cạnh tranh."],
+[5,2,"Quan hệ phân phối trong KTTT định hướng XHCN ở Việt Nam được thực hiện:",["Theo kết quả lao động, hiệu quả SXKD, mức đóng góp vốn và nguồn lực khác, và qua hệ thống an sinh, phúc lợi xã hội","Chỉ theo lao động","Chia đều cho mọi người","Chỉ theo vốn góp"],"Đa dạng hình thức phân phối, hướng tới công bằng XHCN."],
+[5,2,"Tăng trưởng kinh tế gắn với tiến bộ và công bằng xã hội ở Việt Nam KHÔNG có nghĩa là:",["Cào bằng, bình quân chủ nghĩa","Thực hiện công bằng ngay trong từng bước phát triển","Tăng trưởng đi đôi với tiến bộ xã hội","Hướng tới chế độ xã hội mới"],"Gắn tăng trưởng với tiến bộ, công bằng xã hội nhưng không phải cào bằng, bình quân chủ nghĩa."],
+[5,2,"Tính tất yếu khách quan của phát triển KTTT định hướng XHCN ở Việt Nam gồm:",["Phù hợp tính quy luật phát triển khách quan; do tính ưu việt của KTTT; phù hợp nguyện vọng của nhân dân","Do áp lực của các nước phương Tây; do yêu cầu của WTO; do thiếu vốn","Do nhà nước mong muốn; do thói quen; do lịch sử","Do khủng hoảng kinh tế toàn cầu"],"Ba lý do: phù hợp quy luật khách quan; tính ưu việt của KTTT; phù hợp nguyện vọng nhân dân."],
+[5,2,"Lợi ích kinh tế giữa các chủ thể thống nhất với nhau khi:",["Lợi ích của chủ thể này được thực hiện thì trực tiếp hoặc gián tiếp lợi ích của chủ thể khác cũng được thực hiện","Lợi ích của chủ thể này làm tổn hại chủ thể khác","Các chủ thể không có quan hệ với nhau","Nhà nước chia đều lợi ích"],"Thống nhất: mỗi chủ thể là cấu thành của chủ thể khác, lợi ích bên này thực hiện thì bên kia cũng được thực hiện."],
+[6,2,"Theo C. Mác, sự ra đời của công nghiệp trải qua các giai đoạn:",["Hiệp tác giản đơn → Công trường thủ công → Đại công nghiệp cơ khí","Công trường thủ công → Hiệp tác giản đơn → Đại công nghiệp","Thủ công → Cơ khí → Tự động hóa","Nông nghiệp → Thương nghiệp → Công nghiệp"],"Ba giai đoạn: hiệp tác giản đơn, công trường thủ công, đại công nghiệp cơ khí."],
+[6,2,"Thực chất của cách mạng công nghiệp lần thứ ba là:",["Cách mạng máy tính hay cách mạng số dựa trên chất bán dẫn, máy tính, Internet","Cách mạng cơ khí hóa bằng máy hơi nước","Cách mạng điện khí hóa","Cách mạng trí tuệ nhân tạo và sinh học"],"CMCN 3.0 (từ thập niên 1960): cách mạng số – bán dẫn, máy tính cỡ lớn, máy tính cá nhân, Internet."],
+[6,2,"Mô hình công nghiệp hóa cổ điển (tuần tự) của Anh, Pháp, Đức, Mỹ bắt đầu từ:",["Công nghiệp nhẹ","Công nghiệp nặng","Công nghiệp năng lượng","Công nghệ thông tin"],"Mô hình cổ điển bắt đầu từ công nghiệp nhẹ."],
+[6,2,"Mô hình công nghiệp hóa của Liên Xô (cũ) có đặc điểm:",["Ưu tiên công nghiệp nặng, cơ khí là then chốt, kế hoạch hóa cao độ","Bắt đầu từ công nghiệp nhẹ","Dựa hoàn toàn vào vốn nước ngoài","Ưu tiên phát triển dịch vụ"],"Liên Xô: độc lập tự chủ, năng lượng đi trước, ưu tiên công nghiệp nặng, cơ khí then chốt, kế hoạch hóa cao độ."],
+[6,2,"Các nước NICs (Singapore, Hàn Quốc, Đài Loan) hoàn thành công nghiệp hóa trong khoảng:",["30 – 35 năm","100 năm","80 năm","10 năm"],"CNH rút ngắn hiện đại của NICs chỉ mất khoảng 30–35 năm (Hàn Quốc 1950–1986)."],
+[6,2,"Nội dung của CNH, HĐH ở Việt Nam gồm:",["Phát triển LLSX trên cơ sở thành tựu KH-CN hiện đại; chuyển đổi cơ cấu kinh tế theo hướng hiện đại, hiệu quả","Chỉ xây dựng các khu công nghiệp","Xóa bỏ nông nghiệp","Chỉ tiếp nhận vốn FDI"],"Hai nội dung: phát triển LLSX dựa trên KH-CN hiện đại; chuyển đổi cơ cấu kinh tế hiện đại, hiệu quả."],
+[7,2,"Liên minh thuế quan khác khu vực mậu dịch tự do ở điểm:",["Có chính sách thương mại chung đối với các nước ngoài khối","Có chính phủ chung","Có đồng tiền chung","Cho phép di chuyển tự do lao động"],"FTA: chỉ thương mại tự do nội khối. Liên minh thuế quan: thêm chính sách thương mại chung."],
+[7,2,"Thị trường chung khác liên minh thuế quan ở điểm:",["Cho phép dịch chuyển tự do các nhân tố sản xuất","Có chính sách tiền tệ chung","Có chính phủ chung","Không có thương mại tự do nội khối"],"Thị trường chung bổ sung: dịch chuyển tự do các nhân tố sản xuất (vốn, lao động)."],
+[7,2,"Liên minh kinh tế khác thị trường chung ở điểm:",["Có chính sách tiền tệ và tài khóa chung","Có thương mại tự do nội khối","Có chính sách thương mại chung","Có dịch chuyển nhân tố sản xuất tự do"],"Liên minh kinh tế bổ sung: chính sách tiền tệ và tài khóa chung."],
+[7,2,"Tính tất yếu khách quan của hội nhập kinh tế quốc tế là:",["Xu thế toàn cầu hóa buộc các nước phải hội nhập; hội nhập là phương thức phát triển phổ biến của các nước","Do các nước lớn ép buộc","Do muốn xóa bỏ ranh giới quốc gia","Do thiếu tài nguyên thiên nhiên"],"(1) Toàn cầu hóa buộc các nước hội nhập; (2) hội nhập là phương thức phát triển phổ biến, nhất là với nước đang và kém phát triển."],
+
+// ===================== MỨC KHÓ =====================
+[1,3,"Nhận định nào SAI về đối tượng nghiên cứu của KTCT Mác – Lênin?",["KTCT Mác – Lênin nghiên cứu quan hệ giữa con người với tự nhiên trong quá trình sản xuất","KTCT nghiên cứu quan hệ xã hội của sản xuất và trao đổi","Các quan hệ này được đặt trong liên hệ với trình độ LLSX","Các quan hệ này được đặt trong liên hệ với kiến trúc thượng tầng tương ứng"],"Quan hệ con người – tự nhiên thuộc về LLSX, không phải đối tượng trực tiếp của KTCT."],
+[1,3,"Phương pháp trừu tượng hóa khoa học là:",["Gạt bỏ những yếu tố ngẫu nhiên, tạm thời, giữ lại những mối liên hệ phổ biến, bản chất của đối tượng","Mô tả đầy đủ mọi hiện tượng kinh tế","Thử nghiệm chính sách trên thực tế","Thu thập số liệu thống kê"],"Trừu tượng hóa khoa học gạt bỏ cái ngẫu nhiên, bề ngoài để rút ra cái bản chất, điển hình."],
+[1,3,"Trong các khâu của tái sản xuất, khâu giữ vai trò quyết định là:",["Sản xuất","Phân phối","Trao đổi","Tiêu dùng"],"Sản xuất là khâu xuất phát và quyết định; phân phối, trao đổi, tiêu dùng tác động trở lại sản xuất."],
+[1,3,"Theo W. Petty, quan hệ giữa giá cả chính trị và giá cả tự nhiên là:",["Giá cả chính trị lớn hơn giá cả tự nhiên","Giá cả chính trị nhỏ hơn giá cả tự nhiên","Hai loại giá cả luôn bằng nhau","Giá cả chính trị bằng giá cả thị trường"],"Petty: giá cả chính trị do yếu tố chính trị tác động nên lớn hơn giá cả tự nhiên."],
+[1,3,"Theo A. Smith, thước đo thực sự của giá trị là:",["Lao động trung bình chứ không phải lao động cá biệt","Lao động cá biệt của từng người","Cung và cầu","Tiền vàng"],"A. Smith: lao động là thước đo thực sự của giá trị – lao động trung bình, không phải cá biệt."],
+[1,3,"Việc hình thành niềm tin và phấn đấu vì mục tiêu dân giàu, nước mạnh, dân chủ, công bằng, văn minh thuộc chức năng nào?",["Chức năng tư tưởng","Chức năng nhận thức","Chức năng thực tiễn","Chức năng phương pháp luận"],"Chức năng tư tưởng: yêu tự do, hòa bình, tin tưởng vào mục tiêu dân giàu, nước mạnh…"],
+[2,3,"Điểm giống nhau giữa tăng năng suất lao động và tăng cường độ lao động là:",["Đều làm tăng số lượng sản phẩm sản xuất ra trong một đơn vị thời gian","Đều làm giảm giá trị một đơn vị hàng hóa","Đều làm tăng tổng giá trị hàng hóa trong một ngày","Đều làm tăng hao phí sức lao động"],"Cả hai làm tăng số sản phẩm; nhưng tăng NSLĐ làm giảm giá trị 1 SP (tổng giá trị không đổi), còn tăng cường độ thì giá trị 1 SP không đổi (tổng giá trị tăng)."],
+[2,3,"Khi năng suất lao động tăng (các điều kiện khác không đổi), tổng giá trị hàng hóa sản xuất ra trong một ngày sẽ:",["Không đổi","Tăng tương ứng","Giảm tương ứng","Tăng gấp đôi"],"Tăng NSLĐ: số SP tăng, giá trị 1 SP giảm tương ứng → tổng giá trị không đổi."],
+[2,3,"Trong cùng một thời gian, lao động phức tạp so với lao động giản đơn:",["Tạo ra nhiều giá trị hơn","Tạo ra ít giá trị hơn","Tạo ra lượng giá trị bằng nhau","Không tạo ra giá trị"],"Lao động phức tạp là lao động giản đơn nhân bội, nên trong cùng thời gian tạo ra nhiều giá trị hơn."],
+[2,3,"Nhận định nào SAI?",["Lao động cụ thể tạo ra giá trị của hàng hóa","Lao động trừu tượng tạo ra giá trị của hàng hóa","Phân công lao động càng cao thì lao động cụ thể càng đa dạng","Giá trị hàng hóa là lao động trừu tượng kết tinh"],"Lao động cụ thể tạo ra GTSD, không tạo ra giá trị."],
+[2,3,"Khi tiền dùng để mua chịu, trả nợ, nộp thuế, tiền thực hiện chức năng:",["Phương tiện thanh toán","Phương tiện lưu thông","Thước đo giá trị","Phương tiện cất trữ"],"Thanh toán khoản nợ, thuế, mua chịu → chức năng phương tiện thanh toán."],
+[2,3,"Khi tiền làm môi giới trong trao đổi hàng hóa theo công thức H – T – H, tiền thực hiện chức năng:",["Phương tiện lưu thông","Phương tiện thanh toán","Phương tiện cất trữ","Tiền tệ thế giới"],"Môi giới trao đổi H – T – H là chức năng phương tiện lưu thông."],
+[2,3,"Tính chất đặc biệt của thương hiệu với tư cách là hàng hóa là:",["Giá cả có thể được đẩy lên rất cao so với giá trị vì tính khan hiếm","Không có giá trị sử dụng","Không thể mua bán","Giá cả luôn bằng giá trị"],"Thương hiệu là hàng hóa đặc biệt, giá cả có thể rất cao so với giá trị do tính khan hiếm."],
+[2,3,"Nhận định nào đúng về hoạt động buôn bán đất đai?",["Tạo ra sự giàu có cho người buôn nhưng thực chất không làm tăng thêm giá trị đất đai","Làm tăng giá trị thực của đất đai","Tạo ra giá trị thặng dư cho xã hội","Không chịu tác động của cung – cầu"],"Buôn bán đất làm giàu cho người buôn nhưng không làm tăng thêm giá trị đất đai."],
+[2,3,"Khi giá cả thị trường của một hàng hóa thấp hơn giá trị của nó, điều đó phản ánh:",["Cung lớn hơn cầu","Cầu lớn hơn cung","Cung bằng cầu","Năng suất lao động giảm"],"Giá cả < giá trị khi cung > cầu."],
+[2,3,"Dấu mốc chuyển từ KTTT tự do sang KTTT hiện đại ở các nước phương Tây là:",["Sau Chiến tranh thế giới thứ hai","Thế kỷ XVIII","Cuộc cách mạng công nghiệp lần thứ nhất","Năm 1615"],"Sau đại khủng hoảng 1929–1933 (Keynes) và Samuelson (1948), dấu mốc chuyển sang KTTT hiện đại là sau CTTG II."],
+[2,3,"Học thuyết nào đề cao vai trò can thiệp của nhà nước vào nền kinh tế sau đại khủng hoảng 1929 – 1933?",["Học thuyết Keynes","Lý thuyết bàn tay vô hình của A. Smith","Chủ nghĩa trọng thương","Lý thuyết của D. Ricardo"],"Keynes đề cao vai trò của nhà nước; Samuelson (1948) với kinh tế hỗn hợp."],
+[2,3,"Đặc điểm nào KHÔNG phải của “Nhà nước kiến tạo”?",["Trực tiếp làm thay thị trường mọi hoạt động sản xuất kinh doanh","Xây dựng chiến lược, tạo dựng môi trường cho phát triển","Tinh gọn, minh bạch, hiệu lực, hiệu quả","Phát triển và trọng dụng nhân tài"],"Nhà nước kiến tạo tạo môi trường, dự báo, hướng dẫn… chứ không làm thay thị trường."],
+[2,3,"Chu kỳ kinh tế thường được đo lường bằng:",["Biến động tăng trưởng GDP thực xoay quanh xu hướng dài hạn","Biến động giá vàng","Biến động tỷ giá hối đoái","Số lượng doanh nghiệp mới thành lập"],"Chu kỳ kinh tế đo bằng biến động tăng trưởng GDP thực quanh xu hướng dài hạn."],
+[3,3,"Căn cứ để phân chia tư bản thành tư bản bất biến và tư bản khả biến là:",["Vai trò của từng bộ phận tư bản trong quá trình tạo ra giá trị thặng dư","Phương thức chuyển giá trị vào sản phẩm","Tốc độ chu chuyển của tư bản","Hình thái vật chất của tư bản"],"c/v phân chia theo vai trò trong tạo m → vạch rõ nguồn gốc m là từ v."],
+[3,3,"Căn cứ để phân chia tư bản thành tư bản cố định và tư bản lưu động là:",["Phương thức chuyển giá trị của từng bộ phận tư bản vào sản phẩm","Vai trò trong việc tạo ra giá trị thặng dư","Nguồn gốc của tư bản","Quy mô của tư bản"],"TB cố định chuyển dần giá trị; TB lưu động chuyển toàn bộ giá trị trong một chu kỳ."],
+[3,3,"Nguyên liệu, nhiên liệu thuộc:",["Tư bản bất biến và tư bản lưu động","Tư bản khả biến và tư bản lưu động","Tư bản bất biến và tư bản cố định","Tư bản khả biến và tư bản cố định"],"Nguyên liệu là TLSX (c) nhưng chuyển hết giá trị trong một chu kỳ (lưu động, c2)."],
+[3,3,"Tiền công trả cho công nhân thuộc:",["Tư bản khả biến và tư bản lưu động","Tư bản bất biến và tư bản lưu động","Tư bản khả biến và tư bản cố định","Tư bản bất biến và tư bản cố định"],"Tiền công là v, đồng thời thuộc TB lưu động (c2 + v)."],
+[3,3,"Máy móc, nhà xưởng thuộc:",["Tư bản bất biến và tư bản cố định","Tư bản khả biến và tư bản cố định","Tư bản bất biến và tư bản lưu động","Tư bản khả biến và tư bản lưu động"],"Máy móc là TLSX (c) và chuyển dần giá trị qua khấu hao (cố định, c1)."],
+[3,3,"Chỉ tiêu nào phản ánh trình độ bóc lột của nhà tư bản đối với công nhân?",["Tỷ suất giá trị thặng dư (m')","Khối lượng giá trị thặng dư (M)","Tỷ suất lợi nhuận (p')","Cấu tạo hữu cơ (c/v)"],"m' phản ánh trình độ bóc lột; M phản ánh quy mô bóc lột; p' phản ánh mức doanh lợi đầu tư."],
+[3,3,"Phương pháp sản xuất giá trị thặng dư tuyệt đối gặp giới hạn nào?",["Giới hạn về thể chất, tinh thần của người lao động và sự phản đối của họ","Giới hạn về trình độ khoa học kỹ thuật","Giới hạn về vốn đầu tư","Giới hạn về thị trường tiêu thụ"],"Ngày lao động không thể kéo dài vô hạn: giới hạn thể chất, tinh thần và sự đấu tranh của công nhân."],
+[3,3,"Nhận định đúng về giá trị thặng dư siêu ngạch là:",["Trong từng doanh nghiệp mang tính tạm thời, xét trên toàn xã hội mang tính phổ biến, là động lực thúc đẩy cải tiến kỹ thuật","Mang tính vĩnh viễn trong mỗi doanh nghiệp","Thu được do kéo dài ngày lao động","Chỉ có trong nông nghiệp"],"GTTD siêu ngạch: tạm thời ở từng DN, phổ biến trên toàn xã hội; động lực cải tiến kỹ thuật."],
+[3,3,"Vì sao phạm trù chi phí sản xuất TBCN (k) che giấu nguồn gốc của giá trị thặng dư?",["Vì nó xóa nhòa sự khác biệt giữa c và v, khiến m được coi là do toàn bộ tư bản ứng trước sinh ra","Vì nó lớn hơn chi phí thực tế của xã hội","Vì nó bao gồm cả giá trị thặng dư","Vì nó chỉ tính đến tư bản khả biến"],"k = c + v gộp c và v, nên m (lợi nhuận) bị coi là con đẻ của toàn bộ tư bản ứng trước."],
+[3,3,"Nhân tố nào KHÔNG ảnh hưởng đến tỷ suất lợi nhuận?",["Quy mô dân số của quốc gia","Tỷ suất giá trị thặng dư","Cấu tạo hữu cơ của tư bản","Tốc độ chu chuyển của tư bản"],"4 nhân tố ảnh hưởng p': m', c/v, tốc độ chu chuyển, tiết kiệm tư bản bất biến."],
+[3,3,"Ngành có cấu tạo hữu cơ cao hơn mức trung bình xã hội thì khi hình thành giá cả sản xuất:",["Giá cả sản xuất lớn hơn giá trị","Giá cả sản xuất nhỏ hơn giá trị","Giá cả sản xuất bằng giá trị","Không thu được lợi nhuận"],"Ví dụ bảng: Cơ khí 80c+20v có G = 120 nhưng GCSX = 130 (chênh lệch +10)."],
+[3,3,"Giữ nguyên tỷ suất giá trị thặng dư, nếu cấu tạo hữu cơ (c/v) tăng thì tỷ suất lợi nhuận:",["Giảm","Tăng","Không đổi","Tăng gấp đôi"],"p' = m/(c+v) = m'·v/(c+v); c/v tăng → v chiếm tỷ trọng nhỏ hơn → p' giảm."],
+[3,3,"Tốc độ chu chuyển của tư bản tăng (các yếu tố khác không đổi) thì tỷ suất lợi nhuận tính theo năm:",["Tăng","Giảm","Không đổi","Bằng 0"],"Chu chuyển nhanh → tư bản khả biến tạo ra nhiều m hơn trong năm → p' năm tăng."],
+[3,3,"Đâu KHÔNG phải là hệ quả của tích lũy tư bản?",["Thu hẹp khoảng cách thu nhập giữa nhà tư bản và người lao động","Tăng cấu tạo hữu cơ của tư bản","Tăng tích tụ và tập trung tư bản","Gia tăng chênh lệch thu nhập, thất nghiệp"],"Tích lũy làm tăng (không thu hẹp) chênh lệch thu nhập cả tuyệt đối lẫn tương đối."],
+[3,3,"Hai doanh nghiệp sáp nhập thành một doanh nghiệp lớn hơn là biểu hiện của:",["Tập trung tư bản","Tích tụ tư bản","Tích lũy tư bản","Tuần hoàn tư bản"],"Hợp nhất các tư bản cá biệt sẵn có → tập trung tư bản (không làm tăng tư bản xã hội)."],
+[3,3,"Địa tô chênh lệch II tạm thời thuộc về ai?",["Nhà tư bản kinh doanh nông nghiệp trong thời hạn thuê đất","Chủ đất","Công nhân nông nghiệp","Nhà nước"],"Chênh lệch II do thâm canh, tạm thời thuộc nhà TB kinh doanh NN trong thời hạn hợp đồng."],
+[3,3,"Địa tô tư bản chủ nghĩa là:",["Phần giá trị thặng dư còn lại sau khi khấu trừ lợi nhuận bình quân mà nhà tư bản kinh doanh nông nghiệp phải trả cho địa chủ","Toàn bộ giá trị thặng dư do công nhân nông nghiệp tạo ra","Lợi nhuận bình quân của nhà tư bản kinh doanh nông nghiệp","Tiền công trả cho nông dân"],"R = phần lợi nhuận siêu ngạch (ngoài p̄) trả cho địa chủ."],
+[3,3,"Nguồn gốc sâu xa của lợi tức là:",["Giá trị thặng dư do công nhân tạo ra trong sản xuất","Tiền tự sinh ra tiền","Sự tiết kiệm của người cho vay","Lãi suất do ngân hàng trung ương quy định"],"Lợi tức là một phần lợi nhuận bình quân, tức một phần m tạo ra trong sản xuất."],
+[3,3,"Sự khác nhau về giới hạn vận động giữa H – T – H và T – H – T' là:",["H – T – H kết thúc khi có được giá trị sử dụng; T – H – T' không có giới hạn","Cả hai đều không có giới hạn","H – T – H không có giới hạn; T – H – T' có giới hạn","Cả hai đều kết thúc khi có tiền"],"H – T – H dừng khi đạt GTSD; T – H – T' vận động không ngừng vì mục đích giá trị lớn hơn."],
+[3,3,"Công thức vận động của tư bản cho vay là:",["T – T'","T – H – T'","T – H … SX … H' – T'","H – T – H"],"TB thương nghiệp: T – H – T'; TB công nghiệp: T – H…SX…H' – T'; TB cho vay: T – T'."],
+[3,3,"Trong ví dụ sản xuất sợi của C. Mác, nhà tư bản thu được 15 USD giá trị thặng dư vì:",["Công nhân làm việc 8 giờ nhưng chỉ cần 4 giờ là tạo ra giá trị bằng giá trị sức lao động","Nhà tư bản bán sợi cao hơn giá trị","Nhà tư bản mua bông rẻ hơn giá trị","Máy móc tự tạo ra giá trị mới"],"4h đầu là t (tái tạo giá trị SLĐ 15 USD), 4h sau là t' tạo ra 15 USD giá trị thặng dư."],
+[3,3,"Hao mòn hữu hình của tư bản cố định là:",["Sự mất mát cả giá trị sử dụng và giá trị do sử dụng hoặc tác động của tự nhiên","Sự mất giá trị thuần túy do tiến bộ kỹ thuật","Sự tăng giá trị của máy móc","Sự giảm giá cả do cung lớn hơn cầu"],"Hao mòn hữu hình: mất cả GTSD và giá trị."],
+[4,3,"Sắp xếp các hình thức tổ chức độc quyền theo mức độ liên kết tăng dần:",["Cartel → Syndicate → Trust → Consortium","Trust → Cartel → Syndicate → Consortium","Syndicate → Cartel → Consortium → Trust","Consortium → Trust → Syndicate → Cartel"],"Cartel (độc lập SX + lưu thông) → Syndicate (phụ thuộc lưu thông) → Trust (mất độc lập cả hai) → Consortium."],
+[4,3,"Theo bài giảng, cơ chế hoạt động của các tài phiệt gồm:",["Chế độ tham dự và chế độ ủy nhiệm","Chế độ bao cấp và chế độ kế hoạch","Chế độ hợp tác xã và chế độ khoán","Chế độ thuế và chế độ tín dụng"],"Tài phiệt chi phối qua chế độ tham dự (nắm cổ phiếu khống chế) và chế độ ủy nhiệm."],
+[4,3,"Xuất khẩu tư bản tư nhân thường đầu tư vào:",["Các ngành có vòng quay tư bản ngắn, thu lợi nhuận độc quyền cao","Kết cấu hạ tầng kinh tế – xã hội","Các ngành phúc lợi công cộng","Các dự án viện trợ nhân đạo"],"TB tư nhân: ngành vòng quay ngắn, lợi nhuận cao; TB nhà nước: kết cấu hạ tầng để mở đường cho TB tư nhân."],
+[4,3,"Sự phân chia lãnh thổ thế giới giữa các cường quốc đế quốc cơ bản hoàn thành vào năm 1914 và dẫn đến:",["Mâu thuẫn do phân chia không đồng đều, dẫn tới chiến tranh phân chia lại thế giới","Sự chấm dứt hoàn toàn chủ nghĩa thực dân","Sự hình thành Liên Hợp Quốc","Sự bình đẳng giữa các cường quốc"],"Phân chia không đồng đều (Anh chiếm 65 triệu km²) → mâu thuẫn → chiến tranh chia lại thế giới."],
+[4,3,"Nguyên nhân nào dẫn tới hình thành độc quyền nhà nước liên quan đến phân công lao động?",["Xuất hiện những ngành tư nhân không muốn hoặc không thể đầu tư như năng lượng, hạ tầng, giáo dục, y tế","Nhà nước muốn xóa bỏ tư nhân","Các ngành đều có lợi nhuận cao","Người lao động yêu cầu"],"Phân công lao động phát triển làm xuất hiện các ngành tư nhân không muốn/không thể làm → nhà nước đảm nhận."],
+[4,3,"Xuất khẩu tư bản khác về bản chất với xuất khẩu hàng hóa ở chỗ:",["Là xuất khẩu giá trị ra nước ngoài nhằm chiếm đoạt giá trị thặng dư và các nguồn lợi khác ở nước nhập khẩu","Là bán hàng hóa ra nước ngoài để thực hiện giá trị","Chỉ do nhà nước thực hiện","Không mang lại lợi nhuận"],"Xuất khẩu tư bản: xuất khẩu giá trị nhằm chiếm đoạt m ở nước nhập khẩu tư bản."],
+[4,3,"Bộ máy điều tiết kinh tế của nhà nước tư sản được tổ chức theo nguyên tắc:",["Tam quyền phân lập: lập pháp, hành pháp, tư pháp","Tập trung dân chủ","Một đảng lãnh đạo","Liên bang tuyệt đối"],"Bộ máy điều tiết: lập pháp (Quốc hội), hành pháp (Chính phủ), tư pháp (Tòa án, Viện kiểm sát)."],
+[5,3,"Điểm khác biệt căn bản về quan hệ quản lý giữa KTTT định hướng XHCN và KTTT TBCN là:",["Nhà nước pháp quyền XHCN của dân, do dân, vì dân, dưới sự lãnh đạo của Đảng Cộng sản","Nhà nước có sử dụng công cụ kế hoạch, chính sách","Nhà nước khắc phục khuyết tật thị trường","Nhà nước hỗ trợ thị trường"],"Cả hai mô hình đều dùng công cụ kế hoạch, chính sách, khắc phục khuyết tật; khác biệt căn bản ở bản chất nhà nước và sự lãnh đạo của ĐCS."],
+[5,3,"Điểm CHUNG giữa KTTT định hướng XHCN ở Việt Nam và KTTT TBCN là:",["Đều đa dạng hình thức sở hữu và nhà nước đều quản lý, khắc phục khuyết tật thị trường","Đều hướng tới duy trì chế độ tư hữu TBCN","Đều do Đảng Cộng sản lãnh đạo","Đều có mục tiêu dân giàu, nước mạnh, dân chủ, công bằng, văn minh"],"Bảng so sánh: cả hai đều đa dạng sở hữu và nhà nước quản lý, khắc phục khuyết tật; khác về mục tiêu, bản chất nhà nước."],
+[5,3,"Sự cần thiết phải hoàn thiện thể chế KTTT định hướng XHCN ở Việt Nam xuất phát từ:",["Thể chế còn chưa đồng bộ, chưa đầy đủ, còn kém hiệu lực, hiệu quả","Thể chế đã hoàn thiện nhưng cần thay đổi hình thức","Yêu cầu của các nước phát triển","Sự sụp đổ của thị trường"],"Ba lý do: chưa đồng bộ; chưa đầy đủ; kém hiệu lực, hiệu quả, thiếu các yếu tố và loại thị trường."],
+[5,3,"Nội dung nào KHÔNG thuộc hoàn thiện thể chế KTTT định hướng XHCN?",["Xóa bỏ thành phần kinh tế tư nhân","Hoàn thiện thể chế về sở hữu và phát triển các thành phần kinh tế","Hoàn thiện thể chế thúc đẩy hội nhập kinh tế quốc tế","Hoàn thiện thể chế nâng cao năng lực hệ thống chính trị"],"5 nội dung: sở hữu & thành phần KT; yếu tố và loại thị trường; tăng trưởng gắn công bằng; hội nhập; năng lực hệ thống chính trị."],
+[5,3,"Quan hệ lợi ích kinh tế mâu thuẫn khi:",["Việc thực hiện lợi ích của chủ thể này ảnh hưởng, thậm chí làm tổn hại lợi ích của chủ thể khác","Lợi ích các chủ thể cùng được thực hiện","Nhà nước điều tiết thu nhập","Các chủ thể hợp tác với nhau"],"Mâu thuẫn: lợi ích bên này được thực hiện có thể làm tổn hại lợi ích bên kia."],
+[5,3,"Quan hệ nào KHÔNG được liệt kê là quan hệ lợi ích kinh tế cơ bản trong nền KTTT?",["Quan hệ lợi ích giữa con người với thiên nhiên","Quan hệ lợi ích giữa người lao động và người sử dụng lao động","Quan hệ lợi ích giữa những người sử dụng lao động","Quan hệ lợi ích giữa cá nhân, nhóm và xã hội"],"Bốn quan hệ cơ bản: NLĐ – người SDLĐ; giữa người SDLĐ; giữa NLĐ; cá nhân – nhóm – xã hội."],
+[6,3,"Giai đoạn công trường thủ công có đặc trưng:",["Quá trình sản xuất được chia thành các công đoạn riêng biệt, chuyên môn hóa, người thợ trở thành một bộ phận của sản xuất","Nhiều người cùng làm việc chung, chưa có phân công chuyên môn","Sử dụng máy móc thay thế lao động thủ công","Tự động hóa toàn bộ quá trình sản xuất"],"Công trường thủ công: chia công đoạn, phân công lao động, chuyên môn hóa → NSLĐ tăng."],
+[6,3,"Giai đoạn nào đặt nền móng cho sự hình thành hao phí lao động xã hội cần thiết?",["Hiệp tác giản đơn","Công trường thủ công","Đại công nghiệp cơ khí","Cách mạng công nghiệp 4.0"],"Hiệp tác giản đơn: dùng chung công cụ, nhà xưởng → tiết kiệm, đặt nền móng hình thành hao phí LĐXH cần thiết."],
+[6,3,"Phương châm “Công nghệ phương Tây, tinh thần Nhật Bản” gắn với mô hình CNH nào?",["CNH rút ngắn cổ điển của Nhật Bản","CNH tuần tự của Anh","CNH rút ngắn hiện đại của NICs","CNH của Liên Xô"],"Nhật Bản thực hiện CNH rút ngắn cổ điển, mô phỏng sáng tạo công nghệ phương Tây."],
+[6,3,"Con đường tiếp thu KH-CN mà Nhật Bản và NICs áp dụng là:",["Xây dựng chiến lược KH-CN nhiều tầng, kết hợp công nghệ truyền thống và hiện đại","Chỉ tự nghiên cứu, chế tạo từ thấp đến cao","Chỉ tiếp nhận chuyển giao công nghệ","Từ chối công nghệ nước ngoài"],"Con đường thứ ba: vừa nghiên cứu chế tạo, vừa tiếp nhận chuyển giao (Nhật Bản, NICs)."],
+[6,3,"Hạn chế của con đường tiếp nhận chuyển giao công nghệ hiện đại từ nước ngoài là:",["Cần nhiều vốn và ngoại tệ, dễ bị phụ thuộc nước ngoài","Mất nhiều thời gian và tổn thất khi thử nghiệm","Không tiếp cận được công nghệ mới","Không cần nguồn nhân lực"],"Tiếp nhận chuyển giao: cần vốn, ngoại tệ, dễ phụ thuộc. Tự nghiên cứu: lâu, tổn thất."],
+[6,3,"Đặc trưng nổi bật của CMCN lần thứ tư là:",["Hòa trộn thế giới vật chất, thế giới số và thế giới sinh học; các hệ thống liên kết thực – ảo","Cơ khí hóa bằng máy hơi nước","Điện khí hóa và sản xuất hàng loạt","Sử dụng máy tính cá nhân lần đầu"],"CMCN 4.0: AI, IoT, dữ liệu lớn, in 3D… hòa trộn vật chất – số – sinh học."],
+[6,3,"Vai trò của cách mạng công nghiệp đối với phát triển gồm:",["Thúc đẩy phát triển LLSX, hoàn thiện QHSX và đổi mới phương thức quản trị","Chỉ làm tăng số lượng máy móc","Xóa bỏ hoàn toàn lao động thủ công trong một năm","Thay thế nhà nước trong quản lý kinh tế"],"Ba vai trò: thúc đẩy LLSX; hoàn thiện QHSX; đổi mới phương thức quản trị."],
+[6,3,"Trong CMCN lần thứ hai, các nước đi sau đã rút ngắn thời gian công nghiệp hóa xuống còn khoảng:",["80 năm","Hơn 100 năm","30 – 35 năm","10 năm"],"CMCN 1.0 ở Anh mất hơn 100 năm; CMCN 2.0 các nước đi sau rút ngắn còn khoảng 80 năm; NICs ~30–35 năm."],
+[7,3,"Một khối kinh tế có thương mại tự do nội khối, chính sách thương mại chung, cho phép dịch chuyển tự do các nhân tố sản xuất nhưng chưa có chính sách tiền tệ – tài khóa chung. Đó là:",["Thị trường chung","Liên minh thuế quan","Liên minh kinh tế","Khu vực mậu dịch tự do"],"Theo bảng El-Agraa: đủ 3 tiêu chí đầu, chưa có tiêu chí thứ 4 → thị trường chung."],
+[7,3,"Một khối có thương mại tự do nội khối và chính sách thương mại chung với bên ngoài, nhưng chưa cho dịch chuyển tự do nhân tố sản xuất. Đó là:",["Liên minh thuế quan","Khu vực mậu dịch tự do","Thị trường chung","Liên minh chính trị"],"Liên minh thuế quan = thương mại tự do nội khối + chính sách thương mại chung."],
+[7,3,"Hội nhập kinh tế quốc tế đặc biệt cần thiết đối với các nước đang và kém phát triển vì:",["Giúp tận dụng cơ hội do hội nhập mang lại và thực hiện phát triển rút ngắn","Giúp xóa bỏ chủ quyền quốc gia","Giúp không phải cạnh tranh","Giúp tự cung tự cấp"],"Hội nhập là phương thức phát triển phổ biến: tận dụng cơ hội và phát triển rút ngắn."],
+];
+
+// ===== Bộ sinh câu hỏi tính toán (đáp án được máy tính tính trực tiếp, kèm lời giải) =====
+function mkRng(seed){let s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),1|t);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const pk=(r,arr)=>arr[Math.floor(r()*arr.length)];
+function shuf(r,arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const R2=x=>Math.round(x*100)/100;
+function fm(x){return R2(x).toLocaleString('vi-VN',{maximumFractionDigits:2});}
+function withU(x,u){if(!u)return fm(x);if(u==='%')return fm(x)+'%';return fm(x)+' '+u;}
+
+// Tạo câu trắc nghiệm từ đáp án số + các phương án nhiễu
+function build(r,o){
+  const {ch,lv,q,ans,wrong,unit,sol,tag}=o;
+  const key=v=>R2(v).toFixed(2);
+  const seen=new Set([key(ans)]);const vals=[ans];
+  for(const w of wrong){if(vals.length>=4)break;if(!isFinite(w)||w<0)continue;const k=key(w);if(seen.has(k))continue;seen.add(k);vals.push(w);}
+  const fills=[1.5,0.5,2,1.25,0.8,3,0.25,1.1,0.9];let fi=0;
+  while(vals.length<4){const w=ans===0?(fi+1)*5:ans*fills[fi%fills.length]+(fi>=fills.length?fi:0);fi++;const k=key(w);if(seen.has(k)||w<0)continue;seen.add(k);vals.push(w);}
+  const order=shuf(r,[0,1,2,3]);
+  const opts=order.map(i=>withU(vals[i],unit));
+  return {ch,lv,q,opts,a:order.indexOf(0),ex:sol,calc:true,tag};
+}
+
+const GENS=[
+// ---------- CHƯƠNG 2 ----------
+{id:'nsld',ch:2,lv:[1,2],f(r,lv){const n=pk(r,[10,20,25,40,50]),k=pk(r,[2,3,4]),b=pk(r,[1,2,3,4,5]),u0=b*k,V=n*u0;
+  if(lv===1||r()<.5)return build(r,{ch:2,lv,tag:'Năng suất lao động',q:`Trong một ngày lao động, nhà sản xuất A làm ra ${n} sản phẩm với tổng giá trị ${V} USD. Nếu năng suất lao động tăng ${k} lần (các điều kiện khác không đổi) thì giá trị của 1 sản phẩm là bao nhiêu?`,ans:b,wrong:[u0,u0*k,V/n/2+u0],unit:'USD',sol:`Giá trị 1 SP ban đầu = ${V}/${n} = ${u0} USD. NSLĐ tăng ${k} lần → số SP = ${n*k}, nhưng tổng giá trị trong ngày không đổi (${V} USD) → giá trị 1 SP = ${V}/${n*k} = ${fm(b)} USD.`});
+  return build(r,{ch:2,lv,tag:'Năng suất lao động',q:`Trong một ngày lao động, nhà sản xuất A làm ra ${n} sản phẩm với tổng giá trị ${V} USD. Nếu năng suất lao động tăng ${k} lần thì tổng giá trị sản phẩm làm ra trong ngày là bao nhiêu?`,ans:V,wrong:[V*k,V/k,V*(k+1)],unit:'USD',sol:`Tăng NSLĐ: số SP tăng ${k} lần (${n*k} SP) nhưng giá trị 1 SP giảm ${k} lần (${fm(b)} USD) → tổng giá trị = ${n*k} × ${fm(b)} = ${V} USD (không đổi).`});}},
+{id:'cd',ch:2,lv:[1,2],f(r,lv){const n=pk(r,[10,20,25,40,50]),k=pk(r,[2,3]),u0=pk(r,[2,4,5,6,10]),V=n*u0;
+  if(r()<.5)return build(r,{ch:2,lv,tag:'Cường độ lao động',q:`Một ngày lao động nhà sản xuất làm ra ${n} sản phẩm, tổng giá trị ${V} USD. Nếu cường độ lao động tăng ${k} lần thì giá trị 1 sản phẩm là bao nhiêu?`,ans:u0,wrong:[u0/k,u0*k,u0+k],unit:'USD',sol:`Tăng cường độ lao động: hao phí lao động tăng ${k} lần, số SP tăng ${k} lần (${n*k} SP), tổng giá trị = ${V*k} USD → giá trị 1 SP = ${V*k}/${n*k} = ${u0} USD (không đổi).`});
+  return build(r,{ch:2,lv,tag:'Cường độ lao động',q:`Một ngày lao động nhà sản xuất làm ra ${n} sản phẩm, tổng giá trị ${V} USD. Nếu cường độ lao động tăng ${k} lần thì tổng giá trị sản phẩm trong ngày là bao nhiêu?`,ans:V*k,wrong:[V,V/k,V*k*k],unit:'USD',sol:`Tăng cường độ ${k} lần → số SP = ${n*k}, giá trị 1 SP vẫn = ${u0} USD → tổng giá trị = ${n*k} × ${u0} = ${V*k} USD.`});}},
+{id:'tglx',ch:2,lv:[2,3],f(r,lv){const tA=pk(r,[2,3]),tB=tA+1,tC=tA+2;const qA=ri(r,2,8)*10,qB=ri(r,1,6)*10,qC=ri(r,1,4)*5;const S=tA*qA+tB*qB+tC*qC,Q=qA+qB+qC,ans=S/Q;
+  return build(r,{ch:2,lv,tag:'Thời gian LĐXH cần thiết',q:`Ba nhóm cùng sản xuất một loại hàng hóa: nhóm A hao phí ${tA} giờ/SP, làm ra ${qA} SP; nhóm B hao phí ${tB} giờ/SP, làm ra ${qB} SP; nhóm C hao phí ${tC} giờ/SP, làm ra ${qC} SP. Thời gian lao động xã hội cần thiết để sản xuất 1 SP (tính bình quân gia quyền) là:`,ans,wrong:[(tA+tB+tC)/3,tB,qA>=qB?tA:tB,S/3/Q*2],unit:'giờ',sol:`TGLĐXHCN = (${tA}×${qA} + ${tB}×${qB} + ${tC}×${qC}) / (${qA}+${qB}+${qC}) = ${S}/${Q} ≈ ${fm(ans)} giờ.`});}},
+{id:'tien',ch:2,lv:[2],f(r,lv){const V=pk(r,[4,5,8,10,20]),M=ri(r,3,30)*10,PQ=M*V;
+  return build(r,{ch:2,lv,tag:'Lượng tiền cần thiết',q:`Trong một năm, tổng giá cả hàng hóa đưa vào lưu thông là ${fm(PQ)} tỷ đồng, số vòng quay trung bình của đồng tiền cùng loại là ${V} vòng. Theo quy luật lưu thông tiền tệ, lượng tiền cần thiết cho lưu thông là:`,ans:M,wrong:[PQ,M*2,M/2,PQ*V],unit:'tỷ đồng',sol:`M = Tổng giá cả hàng hóa / Số vòng quay = ${fm(PQ)}/${V} = ${M} tỷ đồng.`});}},
+{id:'tientd',ch:2,lv:[3],f(r,lv){const V=pk(r,[4,5,8,10]),M=ri(r,5,30)*10,B=ri(r,2,8)*10,K=ri(r,1,6)*10,D=ri(r,1,5)*10,G=M*V+B+K-D;
+  return build(r,{ch:2,lv,tag:'Lượng tiền cần thiết (có tín dụng)',q:`Tổng giá cả hàng hóa trong lưu thông: ${fm(G)} tỷ đồng; hàng bán chịu: ${B} tỷ; các khoản thanh toán khấu trừ lẫn nhau: ${K} tỷ; các khoản nợ đến kỳ thanh toán: ${D} tỷ; số vòng quay của tiền: ${V} vòng. Lượng tiền cần thiết cho lưu thông là:`,ans:M,wrong:[(G+B+K-D)/V,(G-B-K-D)/V,G/V],unit:'tỷ đồng',sol:`M = (Tổng giá cả − Bán chịu − Khấu trừ + Đến hạn thanh toán)/V = (${fm(G)} − ${B} − ${K} + ${D})/${V} = ${fm(M*V)}/${V} = ${M} tỷ đồng.`});}},
+// ---------- CHƯƠNG 3 ----------
+{id:'mphay',ch:3,lv:[1],f(r,lv){const v=pk(r,[20,25,40,50,60,80,100,200]),mp=pk(r,[50,100,150,200,250,300]),m=v*mp/100,c=v*pk(r,[2,3,4]);
+  return build(r,{ch:3,lv,tag:"Tỷ suất GTTD m'",q:`Một tư bản ứng trước gồm ${c} USD tư bản bất biến và ${v} USD tư bản khả biến, tạo ra ${fm(m)} USD giá trị thặng dư. Tỷ suất giá trị thặng dư (m') là:`,ans:mp,wrong:[m/(c+v)*100,v/m*100,m/c*100],unit:'%',sol:`m' = m/v × 100% = ${fm(m)}/${v} × 100% = ${mp}%. (Lưu ý: không chia cho c + v – đó là công thức p').`});}},
+{id:'tt',ch:3,lv:[1],f(r,lv){const L=pk(r,[8,9,10,12]);const t=ri(r,3,L-3);const ans=(L-t)/t*100;
+  return build(r,{ch:3,lv,tag:"m' theo thời gian",q:`Ngày lao động dài ${L} giờ, trong đó thời gian lao động tất yếu là ${t} giờ. Tỷ suất giá trị thặng dư là:`,ans,wrong:[t/(L-t)*100,(L-t)/L*100,t/L*100],unit:'%',sol:`t' = ${L} − ${t} = ${L-t} giờ → m' = t'/t × 100% = ${L-t}/${t} × 100% ≈ ${fm(ans)}%.`});}},
+{id:'G',ch:3,lv:[1,2],f(r,lv){const v=pk(r,[20,30,40,50,100]),c=v*pk(r,[2,3,4,5]),mp=pk(r,[100,150,200]),m=v*mp/100;
+  if(lv===1||r()<.5)return build(r,{ch:3,lv,tag:'Cơ cấu giá trị G',q:`Một xí nghiệp ứng ra ${c} USD tư bản bất biến và ${v} USD tư bản khả biến, m' = ${mp}%. Giá trị của khối hàng hóa sản xuất ra là:`,ans:c+v+m,wrong:[c+v,c+m,v+m,c+v+m+v],unit:'USD',sol:`m = m' × v = ${mp}% × ${v} = ${fm(m)} → G = c + v + m = ${c} + ${v} + ${fm(m)} = ${fm(c+v+m)} USD.`});
+  return build(r,{ch:3,lv,tag:'Giá trị mới',q:`Một xí nghiệp ứng ra ${c} USD tư bản bất biến và ${v} USD tư bản khả biến, m' = ${mp}%. Giá trị mới do lao động sống tạo ra trong khối hàng hóa là:`,ans:v+m,wrong:[c+v+m,m,c+m,c+v],unit:'USD',sol:`Giá trị mới = v + m = ${v} + ${mp}%×${v} = ${fm(v+m)} USD (c chỉ là giá trị cũ được chuyển vào).`});}},
+{id:'M',ch:3,lv:[2,3],f(r,lv){const N=pk(r,[100,200,250,400,500,1000]),w=pk(r,[200,250,300,400,500]),mp=pk(r,[100,150,200,250]);const Vt=N*w,Mt=Vt*mp/100;
+  if(lv===3)return build(r,{ch:3,lv,tag:'Khối lượng GTTD',q:`Một xí nghiệp thuê ${N} công nhân, tiền công mỗi người ${w} USD/tháng, m' = ${mp}%. Khối lượng giá trị thặng dư nhà tư bản thu được trong một năm (12 tháng) là:`,ans:Mt*12,wrong:[Mt,Vt*12,Mt*12/N*100,(Vt+Mt)*12],unit:'USD',sol:`V/tháng = ${N} × ${w} = ${fm(Vt)} USD → M/tháng = m' × V = ${mp}% × ${fm(Vt)} = ${fm(Mt)} USD → M/năm = ${fm(Mt)} × 12 = ${fm(Mt*12)} USD.`});
+  return build(r,{ch:3,lv,tag:'Khối lượng GTTD',q:`Một xí nghiệp thuê ${N} công nhân, tiền công mỗi người ${w} USD/tháng, m' = ${mp}%. Khối lượng giá trị thặng dư thu được trong một tháng là:`,ans:Mt,wrong:[Vt,Vt+Mt,Mt/N,w*mp/100],unit:'USD',sol:`Tổng tư bản khả biến V = ${N} × ${w} = ${fm(Vt)} USD → M = m' × V = ${mp}% × ${fm(Vt)} = ${fm(Mt)} USD.`});}},
+{id:'keodai',ch:3,lv:[2,3],f(r,lv){const pr=pk(r,[[8,4],[9,3],[10,4],[10,5],[8,2],[12,4],[9,6],[12,6]]),L1=pr[0],t=pr[1],dL=pk(r,[1,2]),L2=L1+dL;const m1=(L1-t)/t*100,m2=(L2-t)/t*100;
+  return build(r,{ch:3,lv,tag:'GTTD tuyệt đối',q:`Ngày lao động ${L1} giờ, m' = ${fm(m1)}%. Nhà tư bản kéo dài ngày lao động thêm ${dL} giờ, trong khi năng suất lao động, tiền công không đổi. Tỷ suất giá trị thặng dư mới là:`,ans:m2,wrong:[m1,m1+dL*10,(L2-t)/L2*100,m1*L2/L1],unit:'%',sol:`Từ m' = t'/t = ${fm(m1)}% và t + t' = ${L1} → t = ${L1}/(1 + ${fm(m1)}%) = ${t} giờ (không đổi). Ngày mới ${L2} giờ → t' = ${L2-t} giờ → m' = ${L2-t}/${t} ≈ ${fm(m2)}%. Đây là phương pháp GTTD tuyệt đối.`});}},
+{id:'tuongdoi',ch:3,lv:[3],f(r,lv){const L=pk(r,[8,10]),t1=L/2,x=pk(r,[20,25,50]),t2=t1*(1-x/100),m1=(L-t1)/t1*100,m2=(L-t2)/t2*100;
+  return build(r,{ch:3,lv,tag:'GTTD tương đối',q:`Ngày lao động ${L} giờ, m' = ${fm(m1)}%. Do năng suất lao động xã hội tăng, giá trị sức lao động giảm ${x}%, độ dài ngày lao động không đổi. Tỷ suất giá trị thặng dư mới là:`,ans:m2,wrong:[m1+x,m1*(1+x/100),(L-t1)/t2*100-x,m1],unit:'%',sol:`Ban đầu t = t' = ${t1} giờ. Giá trị SLĐ giảm ${x}% → t mới = ${t1} × ${fm(1-x/100)} = ${fm(t2)} giờ → t' = ${L} − ${fm(t2)} = ${fm(L-t2)} giờ → m' = ${fm(L-t2)}/${fm(t2)} ≈ ${fm(m2)}%. Đây là phương pháp GTTD tương đối.`});}},
+{id:'cc',ch:3,lv:[1,2],f(r,lv){if(lv===1||r()<.5){const ch=pk(r,[2,3,4,6,8,9,18,24]),n=12/ch;
+  return build(r,{ch:3,lv,tag:'Tốc độ chu chuyển',q:`Thời gian một vòng chu chuyển của tư bản là ${ch} tháng. Số vòng chu chuyển của tư bản trong một năm là:`,ans:n,wrong:[ch/12,12*ch/10,n*2,n+1],unit:'vòng',sol:`n = CH/ch = 12/${ch} = ${fm(n)} vòng/năm.`});}
+  const sx=pk(r,[2,3,4,5]),lt=pk(r,[1,2,3]),ch=sx+lt,n=12/ch;
+  return build(r,{ch:3,lv,tag:'Tốc độ chu chuyển',q:`Thời gian sản xuất của tư bản là ${sx} tháng, thời gian lưu thông là ${lt} tháng. Số vòng chu chuyển của tư bản trong một năm là:`,ans:n,wrong:[12/sx,12/lt,12/Math.abs(sx-lt||1),ch/12],unit:'vòng',sol:`Thời gian chu chuyển = ${sx} + ${lt} = ${ch} tháng → n = 12/${ch} ≈ ${fm(n)} vòng/năm.`});}},
+{id:'ccchung',ch:3,lv:[3],f(r,lv){const F=pk(r,[400,500,600,800,1000,1200]),Y=pk(r,[4,5,8,10]),L=pk(r,[100,200,250,300,400]),k=pk(r,[2,3,4,6]);const n=(F/Y+L*k)/(F+L);
+  return build(r,{ch:3,lv,tag:'Chu chuyển chung',q:`Một tư bản có ${F} triệu USD tư bản cố định (khấu hao đều trong ${Y} năm) và ${L} triệu USD tư bản lưu động (chu chuyển ${k} vòng/năm). Tốc độ chu chuyển chung của tư bản ứng trước là:`,ans:n,wrong:[k,(F+L*k)/(F+L),(F/Y+L)/(F+L),(1/Y+k)/2],unit:'vòng/năm',sol:`Giá trị chu chuyển trong năm = ${F}/${Y} + ${L}×${k} = ${fm(F/Y)} + ${L*k} = ${fm(F/Y+L*k)}. n = ${fm(F/Y+L*k)}/(${F}+${L}) ≈ ${fm(n)} vòng/năm.`});}},
+{id:'kh',ch:3,lv:[1,2],f(r,lv){const F=pk(r,[100,120,200,240,500,600,1000]),Y=pk(r,[4,5,8,10]);
+  if(lv===1||r()<.5)return build(r,{ch:3,lv,tag:'Khấu hao TB cố định',q:`Một cỗ máy trị giá ${F} nghìn USD, dự kiến sử dụng trong ${Y} năm (khấu hao đều). Giá trị máy chuyển dần vào sản phẩm mỗi năm là:`,ans:F/Y,wrong:[F,F*Y/10,F/Y/2,F/(Y+1)],unit:'nghìn USD',sol:`Khấu hao năm = ${F}/${Y} = ${fm(F/Y)} nghìn USD (TB cố định chuyển dần giá trị từng phần).`});
+  const t=ri(r,1,Y-1);return build(r,{ch:3,lv,tag:'Khấu hao TB cố định',q:`Một cỗ máy trị giá ${F} nghìn USD, khấu hao đều trong ${Y} năm. Sau ${t} năm sử dụng, phần giá trị của máy chưa chuyển vào sản phẩm là:`,ans:F-t*F/Y,wrong:[t*F/Y,F/Y,F-t,F*t/Y/2],unit:'nghìn USD',sol:`Đã chuyển vào SP: ${t} × ${F}/${Y} = ${fm(t*F/Y)} → còn lại ${F} − ${fm(t*F/Y)} = ${fm(F-t*F/Y)} nghìn USD.`});}},
+{id:'pphay',ch:3,lv:[1,2],f(r,lv){const v=pk(r,[20,25,40,50,100]),c=v*pk(r,[2,3,4,9]),mp=pk(r,[100,150,200]),m=v*mp/100,p=m/(c+v)*100;
+  return build(r,{ch:3,lv,tag:"Tỷ suất lợi nhuận p'",q:`Tư bản ứng trước ${c+v} USD, trong đó tư bản bất biến ${c} USD; m' = ${mp}%. Tỷ suất lợi nhuận (p') là (giả định giá cả = giá trị):`,ans:p,wrong:[mp,m/c*100,m/(c+v+m)*100],unit:'%',sol:`v = ${c+v} − ${c} = ${v} → m = ${mp}% × ${v} = ${fm(m)} → p' = m/(c+v) = ${fm(m)}/${c+v} × 100% = ${fm(p)}%.`});}},
+{id:'cv',ch:3,lv:[1],f(r,lv){const v=pk(r,[20,50,100,200]),k=pk(r,[2,3,4,5,9]),c=v*k;
+  return build(r,{ch:3,lv,tag:'Cấu tạo hữu cơ',q:`Một tư bản ứng trước ${c+v} triệu USD, trong đó tư bản khả biến là ${v} triệu USD. Cấu tạo hữu cơ c/v của tư bản là:`,ans:k,wrong:[1/k,(c+v)/v,k-1],unit:'',sol:`c = ${c+v} − ${v} = ${c} → c/v = ${c}/${v} = ${k} (tức ${k}/1).`});}},
+{id:'lnbq',ch:3,lv:[3],f(r,lv){const shares=shuf(r,[60,70,80,90]).slice(0,3),Ks=[pk(r,[100,200]),pk(r,[100,200,300]),pk(r,[100,200])],mp=pk(r,[100,150,200]);
+  const rows=Ks.map((K,i)=>{const c=K*shares[i]/100,v=K-c,m=v*mp/100;return{K,c,v,m};});const sumK=rows.reduce((s,x)=>s+x.K,0),sumM=rows.reduce((s,x)=>s+x.m,0),pb=sumM/sumK;
+  const names=['A','B','C'];const desc=rows.map((x,i)=>`ngành ${names[i]}: ${fm(x.c)}c + ${fm(x.v)}v`).join('; ');const base=`Ba ngành sản xuất có m' = ${mp}% như nhau, tư bản chuyển hết vào sản phẩm trong một chu kỳ: ${desc}.`;
+  const vr=pk(r,[0,1,2]);
+  if(vr===0)return build(r,{ch:3,lv,tag:'Lợi nhuận bình quân',q:base+` Tỷ suất lợi nhuận bình quân là:`,ans:pb*100,wrong:[mp/3,(rows[0].m/rows[0].K+rows[1].m/rows[1].K+rows[2].m/rows[2].K)/3*100+5,mp*pb,sumM/(sumK+sumM)*100],unit:'%',sol:`Σm = ${rows.map(x=>fm(x.m)).join(' + ')} = ${fm(sumM)}; ΣK = ${sumK} → p̄' = ${fm(sumM)}/${sumK} × 100% ≈ ${fm(pb*100)}%.`});
+  const i=ri(r,0,2),x=rows[i],gcsx=x.K+pb*x.K,G=x.K+x.m;
+  if(vr===1)return build(r,{ch:3,lv,tag:'Giá cả sản xuất',q:base+` Giá cả sản xuất của ngành ${names[i]} là:`,ans:gcsx,wrong:[G,x.K+x.m*2,x.K*pb,x.K+sumM/3+7],unit:'',sol:`p̄' = ${fm(sumM)}/${sumK} ≈ ${fm(pb*100)}% → p̄ ngành ${names[i]} = ${fm(pb*100)}% × ${x.K} = ${fm(pb*x.K)} → GCSX = k + p̄ = ${x.K} + ${fm(pb*x.K)} = ${fm(gcsx)}.`});
+  return build(r,{ch:3,lv,tag:'Giá cả sản xuất',q:base+` Chênh lệch giữa giá cả sản xuất và giá trị của ngành ${names[i]} (GCSX − G), tính theo giá trị tuyệt đối, là:`,ans:Math.abs(gcsx-G),wrong:[x.m,pb*x.K,Math.abs(gcsx-G)+10,G-x.K],unit:'',sol:`G = ${x.K} + ${fm(x.m)} = ${fm(G)}; p̄' ≈ ${fm(pb*100)}% → GCSX = ${x.K} + ${fm(pb*x.K)} = ${fm(gcsx)} → chênh lệch = ${fm(gcsx-G)} (${gcsx>G?'GCSX > giá trị, ngành có c/v cao':gcsx<G?'GCSX < giá trị, ngành có c/v thấp':'bằng nhau'}).`});}},
+{id:'tichluy',ch:3,lv:[2,3],f(r,lv){const v=pk(r,[100,200,250,400,500]),k=pk(r,[3,4,9]),c=v*k,mp=pk(r,[100,200]),M=v*mp/100,a=pk(r,[25,40,50,60,75]),m1=M*a/100,v1=m1/(k+1),c1=m1*k/(k+1);
+  const base=`Tư bản ứng trước ${c+v} triệu USD với cấu tạo hữu cơ c/v = ${k}/1, m' = ${mp}%. Nhà tư bản dùng ${a}% giá trị thặng dư để tích lũy (phân chia theo cấu tạo hữu cơ cũ).`;
+  if(lv===3)return build(r,{ch:3,lv,tag:'Tích lũy tư bản',q:base+` Nếu m' không đổi, khối lượng giá trị thặng dư năm sau là:`,ans:(v+v1)*mp/100,wrong:[M,M+m1,(v+m1)*mp/100,M*(1+a/100)],unit:'triệu USD',sol:`v = ${c+v}/${k+1} = ${v}, M = ${fm(M)}; m1 = ${a}% × ${fm(M)} = ${fm(m1)} → Δv = ${fm(m1)}/${k+1} = ${fm(v1)} → v mới = ${fm(v+v1)} → M năm sau = ${mp}% × ${fm(v+v1)} = ${fm((v+v1)*mp/100)} triệu USD.`});
+  if(r()<.5)return build(r,{ch:3,lv,tag:'Tích lũy tư bản',q:base+` Phần giá trị thặng dư dùng để tích lũy là:`,ans:m1,wrong:[M,M-m1,v1,c1],unit:'triệu USD',sol:`v = ${c+v}/(${k}+1) = ${v} → M = ${mp}% × ${v} = ${fm(M)} → m1 = ${a}% × ${fm(M)} = ${fm(m1)} triệu USD.`});
+  return build(r,{ch:3,lv,tag:'Tích lũy tư bản',q:base+` Phần tư bản bất biến phụ thêm (Δc) là:`,ans:c1,wrong:[v1,m1,M*k/(k+1),c1/2],unit:'triệu USD',sol:`M = ${fm(M)}, m1 = ${fm(m1)}; chia theo ${k}/1 → Δc = ${fm(m1)} × ${k}/${k+1} = ${fm(c1)}, Δv = ${fm(v1)} triệu USD.`});}},
+{id:'giadat',ch:3,lv:[1,2],f(r,lv){const R=pk(r,[20,30,40,50,60,100,120,200]),i=pk(r,[4,5,8,10]),P=R/(i/100);
+  return build(r,{ch:3,lv,tag:'Giá cả đất đai',q:`Một mảnh đất cho thuê thu địa tô ${R} triệu đồng/năm, tỷ suất lợi tức nhận gửi ngân hàng là ${i}%/năm. Giá cả của mảnh đất là:`,ans:P,wrong:[R*i/100,P/10,R*i,P*2],unit:'triệu đồng',sol:`Giá cả đất = Địa tô / Tỷ suất lợi tức = ${R}/${i}% = ${fm(P)} triệu đồng.`});}},
+{id:'diato',ch:3,lv:[3],f(r,lv){const K=pk(r,[100,200,500,1000]),pb=pk(r,[10,15,20,25]),extra=pk(r,[10,20,30,40,50])*K/100,P=pb*K/100+extra,i=pk(r,[4,5,8,10]);
+  if(r()<.5)return build(r,{ch:3,lv,tag:'Địa tô',q:`Nhà tư bản kinh doanh nông nghiệp đầu tư ${K} nghìn USD, thu được lợi nhuận ${fm(P)} nghìn USD. Tỷ suất lợi nhuận bình quân là ${pb}%. Địa tô phải nộp cho địa chủ là:`,ans:extra,wrong:[P,pb*K/100,P/2,extra+pb],unit:'nghìn USD',sol:`p̄ = ${pb}% × ${K} = ${fm(pb*K/100)} → R = P − p̄ = ${fm(P)} − ${fm(pb*K/100)} = ${fm(extra)} nghìn USD.`});
+  return build(r,{ch:3,lv,tag:'Địa tô & giá đất',q:`Nhà tư bản thuê đất đầu tư ${K} nghìn USD, thu lợi nhuận ${fm(P)} nghìn USD; tỷ suất lợi nhuận bình quân ${pb}%, lãi suất ngân hàng ${i}%. Giá cả mảnh đất (tính theo địa tô) là:`,ans:extra/(i/100),wrong:[P/(i/100),extra*i/100,(pb*K/100)/(i/100),extra/(pb/100)],unit:'nghìn USD',sol:`R = ${fm(P)} − ${pb}%×${K} = ${fm(extra)} → Giá đất = R / lãi suất = ${fm(extra)}/${i}% = ${fm(extra/(i/100))} nghìn USD.`});}},
+{id:'loitu',ch:3,lv:[1,2],f(r,lv){const X=pk(r,[100,200,500,800,1000]),zp=pk(r,[5,6,8,10,12]),t=pk(r,[1,2,3]);const z=X*zp/100*t;
+  if(lv===1||r()<.5)return build(r,{ch:3,lv,tag:'Lợi tức',q:`Một nhà tư bản vay ${X} triệu đồng trong ${t} năm với tỷ suất lợi tức ${zp}%/năm (lãi đơn). Tổng lợi tức phải trả là:`,ans:z,wrong:[X*zp/100,X+z,z*2,X/zp],unit:'triệu đồng',sol:`z = ${X} × ${zp}% × ${t} = ${fm(z)} triệu đồng.`});
+  return build(r,{ch:3,lv,tag:'Tỷ suất lợi tức',q:`Một khoản vay ${X} triệu đồng trong 1 năm, người đi vay trả lợi tức ${fm(X*zp/100)} triệu đồng. Tỷ suất lợi tức là:`,ans:zp,wrong:[zp*2,100-zp,zp/2,zp+10],unit:'%',sol:`z' = z / tư bản cho vay × 100% = ${fm(X*zp/100)}/${X} × 100% = ${zp}%.`});}},
+{id:'sieungach',ch:3,lv:[2],f(r,lv){const s=pk(r,[10,12,15,20]),c=s-pk(r,[1,2,3,4]),Q=pk(r,[500,1000,2000,5000]);
+  return build(r,{ch:3,lv,tag:'GTTD siêu ngạch',q:`Giá trị xã hội của một sản phẩm là ${s} USD. Nhờ cải tiến kỹ thuật, xí nghiệp A hạ giá trị cá biệt xuống còn ${c} USD và bán ${Q} sản phẩm theo giá trị xã hội. Giá trị thặng dư siêu ngạch xí nghiệp A thu được là:`,ans:(s-c)*Q,wrong:[s*Q,c*Q,(s-c),(s+c)*Q/10],unit:'USD',sol:`GTTD siêu ngạch = (giá trị xã hội − giá trị cá biệt) × số SP = (${s} − ${c}) × ${Q} = ${fm((s-c)*Q)} USD.`});}},
+{id:'thuongnghiep',ch:3,lv:[3],f(r,lv){const K=pk(r,[800,900,1000]),vS=pk(r,[20,25]),v=K*vS/100,c=K-v,mp=pk(r,[100,200]),m=v*mp/100,T=pk(r,[100,200,250]),pb=m/(K+T);
+  const base=`Tư bản công nghiệp ứng trước ${c}c + ${v}v, m' = ${mp}%. Tư bản thương nghiệp ứng ra ${T} để mua bán toàn bộ hàng hóa (bỏ qua chi phí lưu thông).`;const vr=pk(r,[0,1,2]);
+  if(vr===0)return build(r,{ch:3,lv,tag:'Lợi nhuận thương nghiệp',q:base+` Tỷ suất lợi nhuận bình quân là:`,ans:pb*100,wrong:[m/K*100,m/T*100,mp*K/(K+T)],unit:'%',sol:`m = ${mp}% × ${v} = ${m} → p̄' = m/(K_CN + K_TN) = ${m}/(${K} + ${T}) ≈ ${fm(pb*100)}%.`});
+  if(vr===1)return build(r,{ch:3,lv,tag:'Lợi nhuận thương nghiệp',q:base+` Lợi nhuận thương nghiệp là:`,ans:pb*T,wrong:[m-pb*K+5,m,T*m/K,pb*K],unit:'',sol:`p̄' = ${m}/${K+T} ≈ ${fm(pb*100)}% → lợi nhuận thương nghiệp = ${fm(pb*100)}% × ${T} = ${fm(pb*T)}.`});
+  return build(r,{ch:3,lv,tag:'Giá bán buôn công nghiệp',q:base+` Giá mà tư bản công nghiệp bán hàng cho tư bản thương nghiệp là:`,ans:K+pb*K,wrong:[K+m,K,K+pb*T,K+m+T],unit:'',sol:`p̄' ≈ ${fm(pb*100)}% → lợi nhuận công nghiệp = ${fm(pb*100)}% × ${K} = ${fm(pb*K)} → giá bán buôn = ${K} + ${fm(pb*K)} = ${fm(K+pb*K)}; thương nghiệp bán lẻ theo giá trị ${K+m}.`});}},
+{id:'soi',ch:3,lv:[2,3],f(r,lv){const L=pk(r,[8,10]),t=L/2,S=pk(r,[10,15,20,30]),N=pk(r,[40,50,60,80]),H=pk(r,[2,3,4,5]);const m=S*(L-t)/t,Gv=2*N+H*2+S+m;
+  return build(r,{ch:3,lv,tag:'Sản xuất GTTD',q:`Ngày lao động ${L} giờ. Cứ ${t} giờ công nhân chế biến hết ${N} USD bông, máy hao mòn ${H} USD. Giá trị sức lao động một ngày là ${S} USD và được công nhân tái tạo trong ${t} giờ đầu. Giá trị toàn bộ sợi làm ra trong ngày là:`,ans:Gv,wrong:[2*N+2*H+S,N+H+S+m,2*N+2*H+2*S+m,2*N+2*H+S+2*m],unit:'USD',sol:`c = ${N}×2 + ${H}×2 = ${2*N+2*H}; v = ${S}; t = ${t}, t' = ${L-t} → m = ${S} × ${L-t}/${t} = ${fm(m)} → G = ${2*N+2*H} + ${S} + ${fm(m)} = ${fm(Gv)} USD; m là phần dôi ra so với chi phí ${2*N+2*H+S}.`});}},
+{id:'giaca',ch:3,lv:[2],f(r,lv){const v=pk(r,[20,40,50,100]),c=v*pk(r,[2,3,4]),mp=pk(r,[100,150,200]),m=v*mp/100,G=c+v+m,dev=pk(r,[-1,1])*pk(r,[5,10,15,20]),P=G+dev;
+  return build(r,{ch:3,lv,tag:'Lợi nhuận & giá cả',q:`Một hàng hóa có giá trị ${c}c + ${v}v + ${fm(m)}m. Do cung – cầu, hàng hóa được bán với giá ${fm(P)}. Lợi nhuận nhà tư bản thu được là:`,ans:P-c-v,wrong:[m,P-c,G-P+m,P-v],unit:'',sol:`p = Giá cả − k = ${fm(P)} − (${c}+${v}) = ${fm(P-c-v)}. Vì giá cả ${dev>0?'>':'<'} giá trị nên p ${dev>0?'>':'<'} m (${fm(m)}).`});}},
+// ---------- CHƯƠNG 4 ----------
+{id:'thamdu',ch:4,lv:[3],f(r,lv){const X=pk(r,[10,20,50]),rr=pk(r,[25,40,50]);const con=X/(rr/100),chau=con/(rr/100);
+  return build(r,{ch:4,lv,tag:'Chế độ tham dự',q:`Một công ty mẹ có ${X} triệu USD, dùng toàn bộ để mua cổ phiếu khống chế (chỉ cần nắm ${rr}% vốn) của công ty con; công ty con lại dùng toàn bộ vốn của mình mua cổ phiếu khống chế (${rr}%) của công ty cháu. Vốn của công ty cháu mà công ty mẹ chi phối được là:`,ans:chau,wrong:[con,X*rr/100,X+con,chau/2],unit:'triệu USD',sol:`Vốn công ty con = ${X}/${rr}% = ${fm(con)}; vốn công ty cháu = ${fm(con)}/${rr}% = ${fm(chau)} triệu USD. Với ${X} triệu, công ty mẹ chi phối được tư bản lớn gấp nhiều lần nhờ chế độ tham dự.`});}},
+];
+
+function genCalc(r,lv,id){const pool=GENS.filter(g=>g.lv.includes(lv)&&(!id||g.id===id));const g=pk(r,pool);const q=g.f(r,lv);q.gid=g.id;return q;}
+if(typeof module!=='undefined')module.exports={GENS,genCalc,mkRng,shuf,fm,R2};
+
+// ===== Nội dung kiến thức 7 chương (tóm tắt từ bài giảng) =====
+const SVG_TSX=`<svg viewBox="0 0 520 200" class="dg" role="img" aria-label="Bốn khâu của tái sản xuất">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="dg-ar"/></marker></defs>
+<g class="dg-box"><rect x="20" y="70" width="100" height="56" rx="12"/><rect x="150" y="70" width="100" height="56" rx="12"/><rect x="280" y="70" width="100" height="56" rx="12"/><rect x="410" y="70" width="100" height="56" rx="12"/></g>
+<g class="dg-t"><text x="70" y="103">Sản xuất</text><text x="200" y="103">Phân phối</text><text x="330" y="103">Trao đổi</text><text x="460" y="103">Tiêu dùng</text></g>
+<g class="dg-l" marker-end="url(#ar)"><line x1="122" y1="98" x2="146" y2="98"/><line x1="252" y1="98" x2="276" y2="98"/><line x1="382" y1="98" x2="406" y2="98"/></g>
+<path d="M460,128 C460,185 70,185 70,132" class="dg-l dg-dash" marker-end="url(#ar)"/>
+<text x="265" y="190" class="dg-s">Lặp đi lặp lại → tái sản xuất</text>
+<text x="70" y="55" class="dg-s dg-acc">Khâu quyết định</text></svg>`;
+
+const SVG_HTGT=`<svg viewBox="0 0 520 150" class="dg" role="img" aria-label="Bốn hình thái giá trị">
+<g class="dg-box"><rect x="10" y="40" width="115" height="70" rx="10"/><rect x="138" y="40" width="115" height="70" rx="10"/><rect x="266" y="40" width="115" height="70" rx="10"/><rect x="394" y="40" width="115" height="70" rx="10" class="dg-hi"/></g>
+<g class="dg-t"><text x="67" y="70">Giản đơn,</text><text x="67" y="90">ngẫu nhiên</text><text x="195" y="70">Đầy đủ,</text><text x="195" y="90">mở rộng</text><text x="323" y="70">Hình thái</text><text x="323" y="90">chung</text><text x="451" y="70">Hình thái</text><text x="451" y="90">tiền tệ</text></g>
+<g class="dg-s"><text x="67" y="132">1 vải = 1 thóc</text><text x="195" y="132">1 vải = thóc = trứng…</text><text x="323" y="132">vật ngang giá chung</text><text x="451" y="132">1m vải = 0,1g vàng</text></g>
+<text x="260" y="22" class="dg-s dg-acc">Thấp → Cao</text></svg>`;
+
+const SVG_CK=`<svg viewBox="0 0 520 190" class="dg" role="img" aria-label="Chu kỳ kinh tế">
+<line x1="20" y1="100" x2="505" y2="70" class="dg-l dg-dash"/>
+<path d="M20,100 C70,30 110,30 150,80 S220,160 260,130 S340,30 390,40 S470,120 505,95" class="dg-curve"/>
+<g class="dg-s"><text x="100" y="24">Hưng thịnh</text><text x="128" y="138">Khủng hoảng</text><text x="245" y="166">Tiêu điều</text><text x="362" y="108">Phục hồi</text><text x="440" y="24">Hưng thịnh</text><text x="260" y="186">Đường đứt: xu hướng dài hạn của GDP thực</text></g>
+<circle cx="110" cy="45" r="5" class="dg-dot"/><circle cx="252" cy="140" r="5" class="dg-dot"/></svg>`;
+
+const SVG_THTB=`<svg viewBox="0 0 540 210" class="dg" role="img" aria-label="Tuần hoàn tư bản">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="dg-ar"/></marker></defs>
+<g class="dg-box"><rect x="15" y="40" width="150" height="76" rx="12"/><rect x="195" y="40" width="150" height="76" rx="12" class="dg-hi"/><rect x="375" y="40" width="150" height="76" rx="12"/></g>
+<g class="dg-t"><text x="90" y="64">GĐ I – Lưu thông</text><text x="270" y="64">GĐ II – Sản xuất</text><text x="450" y="64">GĐ III – Lưu thông</text></g>
+<g class="dg-s"><text x="90" y="86">T – H (TLSX + SLĐ)</text><text x="90" y="104">TB tiền tệ · mua</text><text x="270" y="86">… SX … H'</text><text x="270" y="104">TB sản xuất · tạo m</text><text x="450" y="86">H' – T'</text><text x="450" y="104">TB hàng hóa · bán</text></g>
+<g class="dg-l" marker-end="url(#ar2)"><line x1="167" y1="78" x2="191" y2="78"/><line x1="347" y1="78" x2="371" y2="78"/></g>
+<path d="M450,118 C450,190 90,190 90,120" class="dg-l dg-dash" marker-end="url(#ar2)"/>
+<text x="270" y="200" class="dg-s">Lặp lại định kỳ → chu chuyển tư bản · n = CH / ch</text></svg>`;
+
+const SVG_PL=`<svg viewBox="0 0 520 190" class="dg" role="img" aria-label="Phân loại tư bản">
+<g class="dg-t"><text x="140" y="22">Theo vai trò tạo m</text><text x="390" y="22">Theo cách chuyển giá trị</text></g>
+<g class="dg-box"><rect x="30" y="40" width="220" height="62" rx="10"/><rect x="30" y="112" width="220" height="62" rx="10" class="dg-hi"/><rect x="280" y="40" width="220" height="62" rx="10"/><rect x="280" y="112" width="220" height="62" rx="10"/></g>
+<g class="dg-t"><text x="140" y="66">Tư bản bất biến (c)</text><text x="140" y="138">Tư bản khả biến (v)</text><text x="390" y="66">Tư bản cố định (c₁)</text><text x="390" y="138">Tư bản lưu động (c₂ + v)</text></g>
+<g class="dg-s"><text x="140" y="88">máy móc + nguyên liệu</text><text x="140" y="160">sức lao động → tạo ra m</text><text x="390" y="88">máy móc, nhà xưởng · khấu hao</text><text x="390" y="160">nguyên liệu + tiền công</text></g></svg>`;
+
+const SVG_DQ=`<svg viewBox="0 0 520 170" class="dg" role="img" aria-label="Các hình thức độc quyền">
+<g class="dg-box"><rect x="15" y="96" width="110" height="60" rx="8"/><rect x="140" y="80" width="110" height="76" rx="8"/><rect x="265" y="50" width="110" height="106" rx="8"/><rect x="390" y="20" width="115" height="136" rx="8" class="dg-hi"/></g>
+<g class="dg-t"><text x="70" y="120">Cartel</text><text x="195" y="108">Syndicate</text><text x="320" y="78">Trust</text><text x="447" y="48">Consortium</text></g>
+<g class="dg-s"><text x="70" y="142">độc lập SX + LT</text><text x="195" y="130">phụ thuộc lưu thông</text><text x="320" y="110">mất độc lập</text><text x="320" y="126">cả SX và LT</text><text x="447" y="90">liên kết đa ngành</text><text x="447" y="106">(Concern,</text><text x="447" y="122">Conglomerate)</text></g></svg>`;
+
+const SVG_CMCN=`<svg viewBox="0 0 540 170" class="dg" role="img" aria-label="Bốn cuộc cách mạng công nghiệp">
+<line x1="20" y1="70" x2="525" y2="70" class="dg-l"/>
+<g class="dg-dotg"><circle cx="75" cy="70" r="9"/><circle cx="205" cy="70" r="9"/><circle cx="335" cy="70" r="9"/><circle cx="465" cy="70" r="9"/></g>
+<g class="dg-t"><text x="75" y="40">1.0</text><text x="205" y="40">2.0</text><text x="335" y="40">3.0</text><text x="465" y="40">4.0</text></g>
+<g class="dg-s"><text x="75" y="58">giữa TK XVIII · Anh</text><text x="205" y="58">TK XIX</text><text x="335" y="58">từ 1960</text><text x="465" y="58">Hannover 2011</text>
+<text x="75" y="100">Cơ khí hóa</text><text x="75" y="116">thủy lực, hơi nước</text><text x="205" y="100">Điện, động cơ</text><text x="205" y="116">dây chuyền hàng loạt</text><text x="335" y="100">Máy tính, bán dẫn</text><text x="335" y="116">tự động hóa, Internet</text><text x="465" y="100">AI, IoT, in 3D…</text><text x="465" y="116">thực – ảo – sinh học</text></g></svg>`;
+
+const KNOW=[
+{ch:1,title:"Đối tượng, phương pháp nghiên cứu và chức năng của KTCT Mác – Lênin",html:`
+<h3>1.1. Sản xuất xã hội</h3>
+<ul><li><b>Sản xuất xã hội:</b> năng lực của một xã hội trong việc cung ứng của cải vật chất đáp ứng nhu cầu con người tại một thời điểm nhất định.</li>
+<li><b>Tái sản xuất:</b> quá trình sản xuất được lặp đi lặp lại và đổi mới không ngừng → bản chất của sản xuất là tái sản xuất.</li>
+<li><b>Hai mặt của nền sản xuất xã hội:</b> lực lượng sản xuất (LLSX) và quan hệ sản xuất (QHSX).</li></ul>
+${SVG_TSX}
+<h3>1.2. Sự hình thành và phát triển của KTCT</h3>
+<div class="tl">
+<div><b>1615</b> A. Montchretien đề xuất tên gọi <i>Kinh tế chính trị</i>. Học thuyết KTCT đầu tiên: <b>chủ nghĩa trọng thương</b> (nghiên cứu lưu thông).</div>
+<div><b>W. Petty</b> – người mở đầu KTCT tư sản cổ điển: giá trị do lao động kết tinh; “Lao động là cha, đất đai là mẹ của mọi của cải”; giá cả chính trị &gt; giá cả tự nhiên.</div>
+<div><b>A. Smith</b> – đưa KTCT thành khoa học độc lập: “Bàn tay vô hình”; lao động trung bình là thước đo giá trị; giá cả tự nhiên = tiền công + lợi nhuận + địa tô; “Tiền là bánh xe vĩ đại của lưu thông”.</div>
+<div><b>D. Ricardo</b> – người kết thúc KTCT tư sản cổ điển: phân biệt GTSD và giá trị trao đổi; giá trị = C + V + m; “quy luật sắt về tiền lương”.</div>
+<div><b>C. Mác (1818–1883)</b> kế thừa KTCT tư sản cổ điển Anh, kết tinh trong bộ <i>Tư bản</i>. <b>Lênin</b> phát triển lý luận về CNTB cuối XIX – đầu XX và thời kỳ quá độ.</div></div>
+<p class="note">KTCT tư sản cổ điển đã chuyển đối tượng nghiên cứu <b>từ lưu thông sang sản xuất</b>.</p>
+<h3>1.3. Đối tượng, mục đích, phương pháp</h3>
+<div class="key"><b>Đối tượng:</b> các quan hệ xã hội của sản xuất và trao đổi, đặt trong mối liên hệ biện chứng với trình độ phát triển của LLSX và kiến trúc thượng tầng tương ứng.<br><b>Mục đích:</b> tìm ra các quy luật kinh tế khách quan chi phối sự vận động của sản xuất và trao đổi.<br><b>Phương pháp:</b> trừu tượng hóa khoa học, logic kết hợp lịch sử và các phương pháp khác.</div>
+<ul><li><b>Mác:</b> QHSX và trao đổi trong PTSX TBCN.</li><li><b>Ăngghen:</b> KTCT mang tính lịch sử, không thể có cùng một môn KTCT cho mọi nước.</li><li><b>Lênin:</b> quan hệ xã hội người – người trong sản xuất và trao đổi.</li></ul>
+<h3>1.4. Bốn chức năng</h3>
+<div class="grid4"><div><b>Nhận thức</b><span>Nhận thức phạm trù, quy luật, hiện tượng, xu thế kinh tế.</span></div><div><b>Thực tiễn</b><span>Vận dụng quy luật vào SXKD và quản lý.</span></div><div><b>Tư tưởng</b><span>Yêu hòa bình; tin tưởng mục tiêu dân giàu, nước mạnh, dân chủ, công bằng, văn minh.</span></div><div><b>Phương pháp luận</b><span>Nền tảng lý luận cho các khoa học kinh tế chuyên ngành.</span></div></div>`},
+
+{ch:2,title:"Hàng hóa, thị trường và vai trò của các chủ thể tham gia thị trường",html:`
+<p>Tiến trình: <b>Kinh tế tự nhiên → Kinh tế thị trường</b> (sơ khai → tự do → hiện đại). KTTT hiện đại kết hợp “bàn tay vô hình” và “bàn tay hữu hình” (sau khủng hoảng 1929–1933; Keynes; Samuelson 1948; dấu mốc: sau CTTG II).</p>
+<h3>2.1.1. Sản xuất hàng hóa</h3>
+<div class="key">Kiểu tổ chức kinh tế trong đó sản phẩm làm ra để <b>trao đổi, mua bán</b>. Hai điều kiện ra đời: (1) <b>phân công lao động xã hội</b>; (2) <b>sự tách biệt tương đối về mặt kinh tế</b> của người sản xuất.</div>
+<h3>2.1.2. Hàng hóa</h3>
+<table class="tb"><tr><th></th><th>Giá trị sử dụng</th><th>Giá trị</th></tr>
+<tr><td>Khái niệm</td><td>Công dụng thỏa mãn nhu cầu con người</td><td>Lao động xã hội kết tinh trong hàng hóa</td></tr>
+<tr><td>Do đâu tạo ra</td><td>Lao động cụ thể</td><td>Lao động trừu tượng</td></tr>
+<tr><td>Đặc điểm</td><td>Thực hiện trong tiêu dùng; quan hệ người – tự nhiên</td><td>Phạm trù lịch sử; quan hệ giữa người sản xuất; giá trị trao đổi là hình thức biểu hiện</td></tr></table>
+<p>Lao động cụ thể và lao động trừu tượng <b>vừa thống nhất, vừa mâu thuẫn</b>.</p>
+<h3>2.1.3. Lượng giá trị</h3>
+<ul><li>Thước đo: <b>thời gian lao động xã hội cần thiết</b> (điều kiện bình thường, trình độ thành thạo và cường độ trung bình).</li><li>Cấu thành: G = c + v + m (lao động quá khứ + lao động mới).</li><li>Nhân tố ảnh hưởng: <b>năng suất lao động</b> (tỷ lệ nghịch với giá trị 1 SP) và <b>tính chất phức tạp của lao động</b>.</li></ul>
+<table class="tb"><tr><th>Khi tăng gấp k lần</th><th>Số SP</th><th>Giá trị 1 SP</th><th>Tổng giá trị/ngày</th></tr>
+<tr><td>Năng suất lao động</td><td>× k</td><td>÷ k</td><td>Không đổi</td></tr><tr><td>Cường độ lao động</td><td>× k</td><td>Không đổi</td><td>× k</td></tr></table>
+<h3>2.1.4. Tiền tệ</h3>${SVG_HTGT}
+<p><b>5 chức năng:</b> thước đo giá trị · phương tiện lưu thông · phương tiện cất trữ · phương tiện thanh toán · tiền tệ thế giới.</p>
+<h3>2.1.5. Hàng hóa đặc biệt</h3>
+<ul><li><b>Dịch vụ:</b> hàng hóa vô hình.</li><li><b>Quyền sử dụng đất:</b> có GTSD, có giá cả, không do hao phí lao động tạo ra; buôn bán đất làm giàu người buôn nhưng không tăng giá trị đất.</li><li><b>Thương hiệu:</b> giá cả có thể rất cao so với giá trị do khan hiếm.</li><li><b>Chứng khoán, chứng quyền, giấy tờ có giá:</b> hàng hóa phái sinh.</li></ul>
+<h3>2.2. Thị trường và nền KTTT</h3>
+<ul><li><b>Vai trò thị trường:</b> thực hiện giá trị hàng hóa; kích thích sáng tạo, phân bổ nguồn lực; gắn kết nền kinh tế thành chỉnh thể, gắn với kinh tế thế giới.</li><li><b>Ưu thế KTTT:</b> động lực sáng tạo; phát huy tiềm năng; thỏa mãn tối đa nhu cầu.</li><li><b>Khuyết tật:</b> nguy cơ khủng hoảng; không tự khắc phục cạn kiệt tài nguyên, suy thoái môi trường; phân hóa sâu sắc.</li></ul>
+<h3>Các quy luật chủ yếu</h3>
+<div class="grid4"><div><b>Quy luật giá trị</b><span>SX & trao đổi dựa trên hao phí LĐXH cần thiết. HPLĐ cá biệt ≤ HPLĐXH; trao đổi ngang giá. Giá cả xoay quanh giá trị. Tác động: điều tiết SX – lưu thông; kích thích cải tiến kỹ thuật; phân hóa giàu nghèo.</span></div><div><b>Quy luật cung cầu</b><span>Cung &gt; cầu → giá &lt; giá trị; Cung &lt; cầu → giá &gt; giá trị; Cung = cầu → giá = giá trị.</span></div><div><b>Lưu thông tiền tệ</b><span>Lượng tiền căn cứ vào yêu cầu lưu thông hàng hóa: M = P·Q / V.</span></div><div><b>Cạnh tranh</b><span>Nội bộ ngành → giá trị thị trường. Giữa các ngành → lợi nhuận bình quân.</span></div></div>
+<h3>2.3. Các chủ thể</h3>
+<ul><li><b>Người sản xuất</b> – cung ứng hàng hóa; <b>Người tiêu dùng</b> – tiêu dùng là đơn đặt hàng, động lực của SX; <b>Chủ thể trung gian</b> – kết nối SX và TD; <b>Nhà nước</b> – quản lý vĩ mô, thiết lập thể chế, khắc phục khuyết tật thị trường.</li><li><b>Nhà nước kiến tạo:</b> xây dựng chiến lược, môi trường; dự báo, hướng dẫn; tiết kiệm, tinh thần kinh doanh; tinh gọn, minh bạch, hiệu quả; trọng dụng nhân tài.</li></ul>
+<h3>2.4. Chu kỳ kinh tế</h3>${SVG_CK}`},
+
+{ch:3,title:"Giá trị thặng dư trong nền kinh tế thị trường",html:`
+<h3>3.1.1. Công thức chung của tư bản</h3>
+<table class="tb"><tr><th>Tiêu chí</th><th>H – T – H</th><th>T – H – T'</th></tr><tr><td>Thứ tự</td><td>Bán trước, mua sau</td><td>Mua trước, bán sau</td></tr><tr><td>Vật môi giới</td><td>Tiền</td><td>Hàng hóa</td></tr><tr><td>Mục đích</td><td>Giá trị sử dụng</td><td>Giá trị (lớn hơn)</td></tr><tr><td>Giới hạn</td><td>Kết thúc khi có GTSD</td><td>Không giới hạn</td></tr></table>
+<p>TB thương nghiệp: T – H – T' · TB công nghiệp: T – H (TLSX + SLĐ) … SX … H' – T' · TB cho vay: T – T'.</p>
+<p class="note"><b>Mâu thuẫn:</b> tư bản không thể xuất hiện từ lưu thông và cũng không thể xuất hiện bên ngoài lưu thông → chìa khóa là <b>hàng hóa sức lao động</b>.</p>
+<h3>3.1.2. Hàng hóa sức lao động</h3>
+<ul><li><b>Điều kiện:</b> người lao động tự do về thân thể; không có đủ TLSX để tự tổ chức sản xuất.</li><li><b>Giá trị (v):</b> TLSH nuôi người lao động + TLSH nuôi con + phí tổn đào tạo; có yếu tố lịch sử, tinh thần.</li><li><b>GTSD đặc biệt:</b> tạo ra giá trị mới lớn hơn giá trị bản thân nó (v → v + m).</li></ul>
+<h3>3.1.3. Sản xuất giá trị thặng dư</h3>
+<div class="key">Ví dụ sợi (ngày 8 giờ): 4 giờ đầu (t) công nhân tạo giá trị = giá trị SLĐ 15 USD; 4 giờ sau (t') tạo thêm 15 USD. Chi phí cả ngày 121 USD, giá trị 100kg sợi 136 USD → <b>m = 15 USD</b>. Giá trị thặng dư là phần giá trị mới dôi ra ngoài giá trị SLĐ, do công nhân tạo ra, bị nhà tư bản chiếm không.</div>
+${SVG_PL}
+<p>G = c + (v + m) = c₁ + c₂ + v + m. Hao mòn <b>hữu hình</b>: mất GTSD và giá trị; hao mòn <b>vô hình</b>: thuần túy mất giá trị.</p>
+<h3>3.1.4. Tuần hoàn và chu chuyển tư bản</h3>${SVG_THTB}
+<p>Thời gian chu chuyển = thời gian sản xuất + thời gian lưu thông.</p>
+<h3>3.1.5. Bản chất & phương pháp sản xuất m</h3>
+<ul><li>m' = m/v × 100% = t'/t × 100% (trình độ bóc lột); M = m' × V (quy mô bóc lột).</li></ul>
+<div class="grid3"><div><b>GTTD tuyệt đối</b><span>Kéo dài ngày lao động, t không đổi. Giới hạn: thể chất, tinh thần, sự phản đối của NLĐ.</span></div><div><b>GTTD tương đối</b><span>Tăng NSLĐ xã hội → giảm giá trị TLSH → rút ngắn t, kéo dài t'.</span></div><div><b>GTTD siêu ngạch</b><span>Tăng NSLĐ cá biệt → giá trị cá biệt &lt; giá trị xã hội. Tạm thời ở từng DN, phổ biến trong xã hội; biến tướng của GTTD tương đối.</span></div></div>
+<h3>3.2. Tích lũy tư bản</h3>
+<ul><li>Tư bản hóa giá trị thặng dư: M = m₂ (tiêu dùng) + m₁ (tích lũy), m₁ = Δc + Δv.</li><li>Nhân tố: tỷ lệ phân chia m; khối lượng M (trình độ khai thác SLĐ, NSLĐ xã hội, sử dụng hiệu quả máy móc, đại lượng tư bản ứng trước).</li><li>Hệ quả: tăng cấu tạo hữu cơ (c/v); tăng chênh lệch thu nhập, thất nghiệp; tăng tích tụ và tập trung tư bản.</li></ul>
+<table class="tb"><tr><th>Tích tụ tư bản</th><th>Tập trung tư bản</th></tr><tr><td>Tư bản hóa m → tăng TB cá biệt <b>và</b> TB xã hội</td><td>Hợp nhất các TB cá biệt → tăng TB cá biệt, <b>không</b> tăng TB xã hội</td></tr></table>
+<h3>3.3. Các hình thức biểu hiện của m</h3>
+<ul><li><b>Chi phí SX TBCN:</b> k = c + v → G = k + m. <b>Lợi nhuận</b> p: hình thái biểu hiện của m, coi như con đẻ của toàn bộ TB ứng trước. Giá cả &gt; giá trị → p &gt; m; giá = k → p = 0.</li><li><b>p' = p/(c+v)</b>; nhân tố: m', c/v, tốc độ chu chuyển, tiết kiệm c.</li><li><b>Lợi nhuận bình quân:</b> p̄' = Σp/Σ(c+v); p̄ = p̄' × K; giá cả sản xuất = k + p̄.</li></ul>
+<table class="tb"><tr><th>Ngành</th><th>Cơ cấu</th><th>m</th><th>G</th><th>p'</th><th>p̄</th><th>GCSX</th><th>GCSX − G</th></tr><tr><td>Cơ khí</td><td>80c+20v</td><td>20</td><td>120</td><td>20%</td><td>30</td><td>130</td><td>+10</td></tr><tr><td>Dệt</td><td>70c+30v</td><td>30</td><td>130</td><td>30%</td><td>30</td><td>130</td><td>0</td></tr><tr><td>Da</td><td>60c+40v</td><td>40</td><td>140</td><td>40%</td><td>30</td><td>130</td><td>−10</td></tr></table>
+<ul><li><b>Lợi nhuận thương nghiệp:</b> phần m tư bản công nghiệp nhường cho tư bản thương nghiệp, theo p̄'.</li><li><b>Lợi tức (z):</b> một phần lợi nhuận bình quân người đi vay trả người cho vay.</li><li><b>Địa tô (R):</b> phần m còn lại sau khi trừ p̄, trả cho địa chủ. Chênh lệch I (màu mỡ, vị trí – thuộc chủ đất); chênh lệch II (thâm canh – tạm thời thuộc nhà TB thuê đất); địa tô tuyệt đối (mọi mảnh đất). <b>Giá đất = R / lãi suất ngân hàng</b>.</li></ul>`},
+
+{ch:4,title:"Cạnh tranh và độc quyền trong nền kinh tế thị trường",html:`
+<h3>4.1. Độc quyền</h3>
+<div class="key">Độc quyền là sự liên minh giữa các doanh nghiệp lớn, có khả năng thâu tóm sản xuất và tiêu thụ một số hàng hóa, định ra giá cả độc quyền để thu lợi nhuận độc quyền cao. Xuất hiện <b>cuối thế kỷ XIX, đầu thế kỷ XX</b>.</div>
+<p><b>Nguyên nhân:</b> (1) LLSX phát triển (máy hơi nước, máy kéo sợi, lò Bessemer…); (2) cạnh tranh gay gắt; (3) khủng hoảng kinh tế → tích tụ, tập trung, tín dụng, công ty cổ phần.</p>
+<p class="note">Độc quyền <b>không thủ tiêu cạnh tranh</b> mà làm cạnh tranh đa dạng, gay gắt hơn.</p>
+<h3>4.2. Năm đặc điểm kinh tế của độc quyền (Lênin)</h3>
+<ol><li><b>Tích tụ, tập trung tư bản lớn</b> – các hình thức tổ chức độc quyền:</li></ol>${SVG_DQ}
+<ol start="2"><li><b>Tư bản tài chính và tài phiệt:</b> dung hợp TB ngân hàng độc quyền và TB công nghiệp độc quyền; cơ chế: <b>chế độ tham dự</b> (nắm cổ phiếu khống chế công ty mẹ → con → cháu) và <b>chế độ ủy nhiệm</b>.</li>
+<li><b>Xuất khẩu tư bản phổ biến:</b> xuất khẩu giá trị ra nước ngoài nhằm chiếm m. Hình thức: tư bản hoạt động (FDI) và tư bản cho vay (ODA – mục đích chính trị; cho vay thông thường – lợi tức). Tư nhân: ngành vòng quay ngắn; nhà nước: kết cấu hạ tầng.</li>
+<li><b>Phân chia thị trường thế giới</b> giữa các tổ chức độc quyền.</li>
+<li><b>Phân chia lãnh thổ thế giới</b> giữa các cường quốc (cơ bản xong năm 1914, không đều → chiến tranh chia lại thế giới).</li></ol>
+<h3>4.2.2. Độc quyền nhà nước</h3>
+<ul><li><b>Bản chất:</b> kết hợp sức mạnh độc quyền tư nhân và nhà nước tư sản trong một cơ chế thống nhất.</li><li><b>Nguyên nhân:</b> LLSX phát triển; phân công lao động (ngành tư nhân không muốn/không thể làm); khuyết tật thị trường; đấu tranh của nhân dân thuộc địa và sự lớn mạnh của CNXH.</li><li><b>Biểu hiện:</b> kết hợp về nhân sự; sở hữu nhà nước (thực chất là sở hữu tập thể của giai cấp TB độc quyền); công cụ điều tiết: kế hoạch hóa, tín dụng – tiền tệ, thuế, hành chính – pháp lý; bộ máy tam quyền phân lập.</li></ul>`},
+
+{ch:5,title:"KTTT định hướng XHCN và các quan hệ lợi ích kinh tế ở Việt Nam",html:`
+<div class="key"><b>KTTT định hướng XHCN</b> là nền kinh tế vận hành theo các quy luật của thị trường, đồng thời góp phần hướng tới từng bước xác lập xã hội <b>dân giàu, nước mạnh, dân chủ, công bằng, văn minh</b>; có sự điều tiết của Nhà nước do <b>Đảng Cộng sản Việt Nam</b> lãnh đạo.</div>
+<p><b>Tính tất yếu:</b> phù hợp quy luật khách quan · tính ưu việt của KTTT · phù hợp nguyện vọng nhân dân.</p>
+<table class="tb"><tr><th>Tiêu chí</th><th>KTTT định hướng XHCN</th><th>KTTT TBCN</th></tr>
+<tr><td>Mục tiêu</td><td>Dân giàu, nước mạnh, dân chủ, công bằng, văn minh</td><td>Duy trì sự thống trị của giai cấp tư sản</td></tr>
+<tr><td>Sở hữu</td><td>Đa dạng: nhà nước, tập thể, tư nhân; nhiều thành phần bình đẳng</td><td>Đa dạng: nhà nước, tư nhân</td></tr>
+<tr><td>Quản lý</td><td>Nhà nước pháp quyền XHCN của dân, do dân, vì dân, ĐCS lãnh đạo</td><td>Nhà nước tư sản; độc quyền tư nhân chi phối</td></tr>
+<tr><td>Phân phối</td><td>Theo lao động, hiệu quả, vốn, phúc lợi → công bằng XHCN</td><td>Lao động, hiệu quả, vốn, phúc lợi → ổn định CNTB</td></tr>
+<tr><td>Tăng trưởng & công bằng</td><td>Gắn tiến bộ, công bằng (không cào bằng)</td><td>Gia tăng bất bình đẳng</td></tr></table>
+<h3>5.2. Hoàn thiện thể chế</h3>
+<ul><li><b>Thể chế kinh tế:</b> hệ thống quy tắc, luật pháp, bộ máy quản lý, cơ chế vận hành điều chỉnh hành vi chủ thể và quan hệ kinh tế.</li><li><b>Vì sao phải hoàn thiện:</b> chưa đồng bộ; chưa đầy đủ; kém hiệu lực, hiệu quả.</li><li><b>5 nội dung:</b> sở hữu & thành phần kinh tế; yếu tố và các loại thị trường; tăng trưởng gắn tiến bộ, công bằng; hội nhập quốc tế; năng lực hệ thống chính trị.</li></ul>
+<h3>5.3. Quan hệ lợi ích kinh tế</h3>
+<ul><li><b>Lợi ích kinh tế:</b> sự thỏa mãn nhu cầu của con người, được nhận thức và đặt trong quan hệ xã hội tương ứng với trình độ sản xuất.</li><li><b>Thống nhất</b> (lợi ích chủ thể này thực hiện thì chủ thể khác cũng được thực hiện) và <b>mâu thuẫn</b> (có thể làm tổn hại nhau).</li><li><b>4 quan hệ cơ bản:</b> NLĐ – người SDLĐ; giữa những người SDLĐ; giữa những NLĐ; cá nhân – nhóm – xã hội.</li><li><b>Phương thức thực hiện:</b> theo nguyên tắc thị trường; theo chính sách nhà nước và vai trò tổ chức xã hội.</li></ul>`},
+
+{ch:6,title:"Cách mạng công nghiệp, công nghiệp hóa, hiện đại hóa ở Việt Nam",html:`
+<h3>6.1. Sự ra đời của công nghiệp (theo Mác)</h3>
+<div class="grid3"><div><b>Hiệp tác giản đơn</b><span>Nhiều người cùng làm; dùng chung công cụ, nhà xưởng; đặt nền móng hình thành hao phí LĐXH cần thiết.</span></div><div><b>Công trường thủ công</b><span>Chia công đoạn, phân công, chuyên môn hóa; người thợ là bộ phận của sản xuất.</span></div><div><b>Đại công nghiệp cơ khí</b><span>Thay đổi căn bản công cụ lao động; NSLĐ vượt trội; CNTB thắng phong kiến.</span></div></div>
+<p>Cách mạng công nghiệp: nghĩa hẹp – trong lĩnh vực công nghiệp; nghĩa rộng – trong mọi lĩnh vực đời sống.</p>
+${SVG_CMCN}
+<p><b>Vai trò:</b> thúc đẩy LLSX · hoàn thiện QHSX · đổi mới phương thức quản trị. CMCN 1.0 ở Anh mất hơn 100 năm; CMCN 2.0 các nước đi sau rút ngắn còn ~80 năm.</p>
+<h3>Công nghiệp hóa và các mô hình</h3>
+<div class="key">CNH là quá trình chuyển nền sản xuất xã hội từ dựa trên lao động thủ công là chính sang dựa chủ yếu trên lao động bằng máy móc nhằm tạo ra NSLĐ xã hội cao.</div>
+<ul><li><b>Cổ điển (tuần tự):</b> Anh, Pháp, Đức, Mỹ – bắt đầu từ công nghiệp nhẹ.</li><li><b>Rút ngắn cổ điển:</b> Nhật Bản (“Công nghệ phương Tây, tinh thần Nhật Bản”); Liên Xô (ưu tiên công nghiệp nặng, cơ khí then chốt, kế hoạch hóa cao độ).</li><li><b>Rút ngắn hiện đại:</b> NICs (Singapore, Hàn Quốc, Đài Loan) ~30–35 năm.</li></ul>
+<p><b>3 con đường tiếp thu KH-CN:</b> (1) tự nghiên cứu từ thấp đến cao (lâu, tổn thất); (2) tiếp nhận chuyển giao (cần vốn, dễ phụ thuộc); (3) chiến lược nhiều tầng kết hợp truyền thống – hiện đại (Nhật Bản, NICs).</p>
+<h3>6.2. CNH, HĐH ở Việt Nam</h3>
+<ul><li><b>Tính tất yếu:</b> CNH là quy luật phổ biến; nước kém phát triển phải xây dựng CSVC kỹ thuật cho CNXH từ đầu → CNH, HĐH là <b>nhiệm vụ trung tâm</b> trong thời kỳ quá độ.</li><li><b>Nội dung:</b> phát triển LLSX dựa trên thành tựu KH-CN hiện đại; chuyển đổi cơ cấu kinh tế theo hướng hiện đại, hiệu quả.</li></ul>`},
+
+{ch:7,title:"Toàn cầu hóa và hội nhập kinh tế quốc tế của Việt Nam",html:`
+<div class="key"><b>Toàn cầu hóa:</b> quá trình các quốc gia liên kết, hợp tác và phụ thuộc lẫn nhau ngày càng sâu sắc trên mọi phương diện; hình thành nền kinh tế thế giới như một chỉnh thể.<br><b>Hội nhập kinh tế quốc tế:</b> quá trình gắn kết nền kinh tế quốc gia với nền kinh tế thế giới dựa trên sự chia sẻ lợi ích và tuân thủ các chuẩn mực quốc tế chung.</div>
+<p><b>Tính tất yếu:</b> (1) xu thế toàn cầu hóa buộc các nước phải hội nhập; (2) hội nhập là phương thức phát triển phổ biến, nhất là với nước đang và kém phát triển (tận dụng cơ hội, phát triển rút ngắn).</p>
+<h3>Các cấp độ liên kết kinh tế khu vực (El-Agraa, 1999)</h3>
+<table class="tb tc"><tr><th>Hình thức</th><th>TM tự do nội khối</th><th>CS thương mại chung</th><th>Di chuyển nhân tố SX</th><th>CS tiền tệ & tài khóa chung</th><th>Một chính phủ</th></tr>
+<tr><td>Khu vực mậu dịch tự do</td><td class="y">✓</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Liên minh thuế quan</td><td class="y">✓</td><td class="y">✓</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Thị trường chung</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td>–</td><td>–</td></tr>
+<tr><td>Liên minh kinh tế</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td>–</td></tr>
+<tr><td>Liên minh chính trị</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr></table>
+<p class="note">Mẹo nhớ: mỗi cấp cao hơn thêm đúng <b>một</b> tiêu chí theo thứ tự cột.</p>
+<p>Tác động của hội nhập: tích cực (mở rộng thị trường, thu hút vốn, công nghệ, nâng cao năng lực cạnh tranh…) và tiêu cực (cạnh tranh gay gắt, phụ thuộc bên ngoài, phân hóa…).</p>`},
+];
+
+const FORMULAS=[
+["Cấu thành giá trị","G = c + v + m = c₁ + c₂ + v + m"],["Giá trị mới","v + m"],["Tỷ suất GTTD","m' = m/v × 100% = t'/t × 100%"],["Khối lượng GTTD","M = m' × V"],["Chi phí SX TBCN","k = c + v → G = k + m"],["Tỷ suất lợi nhuận","p' = p/(c+v) × 100%"],["Tỷ suất LN bình quân","p̄' = Σm / Σ(c+v) × 100%"],["Lợi nhuận bình quân","p̄ = p̄' × K"],["Giá cả sản xuất","GCSX = k + p̄"],["Cấu tạo hữu cơ","c/v"],["Tốc độ chu chuyển","n = CH / ch (CH = 12 tháng)"],["Chu chuyển chung","n = (TBCĐ/số năm khấu hao + TBLĐ × số vòng) / (TBCĐ + TBLĐ)"],["Tích lũy","M = m₁ (tích lũy) + m₂ (tiêu dùng); m₁ = Δc + Δv"],["Địa tô","R = P thực tế − p̄"],["Giá cả đất","Giá đất = R / tỷ suất lợi tức ngân hàng"],["Lợi tức","z = Tiền vay × z' × số năm"],["GTTD siêu ngạch","(Giá trị XH − Giá trị cá biệt) × số SP"],["Lượng tiền cần thiết","M = P·Q / V; có tín dụng: (ΣGiá cả − Bán chịu − Khấu trừ + Đến hạn) / V"],["TG LĐXH cần thiết","Σ(t × q) / Σq (bình quân gia quyền)"],
+];
+
+const FLASH=[
+[1,"Đối tượng nghiên cứu KTCT Mác – Lênin","Các quan hệ xã hội của sản xuất và trao đổi, trong liên hệ biện chứng với trình độ LLSX và kiến trúc thượng tầng tương ứng."],
+[1,"Mục đích nghiên cứu","Tìm ra các quy luật kinh tế khách quan chi phối sự vận động của sản xuất và trao đổi."],
+[1,"Tái sản xuất","Quá trình sản xuất được lặp đi lặp lại và đổi mới không ngừng (SX – Phân phối – Trao đổi – Tiêu dùng)."],
+[1,"4 chức năng KTCT Mác – Lênin","Nhận thức · Thực tiễn · Tư tưởng · Phương pháp luận."],
+[1,"Kinh tế chính trị (khái niệm)","Môn khoa học kinh tế nhằm tìm ra quy luật chi phối sự vận động của các hiện tượng, quá trình kinh tế tương ứng với trình độ phát triển của xã hội."],
+[2,"Sản xuất hàng hóa","Kiểu tổ chức kinh tế trong đó sản phẩm làm ra để trao đổi, mua bán. Điều kiện: phân công LĐXH + tách biệt tương đối về kinh tế."],
+[2,"Giá trị sử dụng","Công dụng của sản phẩm thỏa mãn nhu cầu nào đó của con người; do lao động cụ thể tạo ra."],
+[2,"Giá trị hàng hóa","Lao động xã hội của người sản xuất kết tinh trong hàng hóa; do lao động trừu tượng tạo ra."],
+[2,"Lao động cụ thể","Lao động có ích dưới hình thức cụ thể của nghề nghiệp chuyên môn nhất định → tạo GTSD."],
+[2,"Lao động trừu tượng","Lao động xã hội không kể hình thức cụ thể – hao phí sức lao động nói chung → tạo giá trị."],
+[2,"Lượng giá trị","Lượng lao động đã hao phí để sản xuất ra hàng hóa, đo bằng thời gian lao động xã hội cần thiết."],
+[2,"Thời gian lao động xã hội cần thiết","Thời gian sản xuất một GTSD trong điều kiện bình thường của xã hội, với trình độ thành thạo và cường độ lao động trung bình."],
+[2,"Thị trường","Tổng hòa những quan hệ kinh tế trong đó nhu cầu của các chủ thể được đáp ứng qua trao đổi, mua bán với giá cả và số lượng xác định."],
+[2,"Nền kinh tế thị trường","Nền kinh tế vận hành theo cơ chế thị trường – kinh tế hàng hóa phát triển cao, mọi quan hệ SX & trao đổi thông qua thị trường."],
+[2,"Cạnh tranh","Sự ganh đua nhằm giành giật ưu thế để thu được lợi ích tối đa."],
+[2,"Chu kỳ kinh tế","Biến động có tính chu kỳ của nền kinh tế, đo bằng biến động GDP thực quanh xu hướng dài hạn. Khủng hoảng → Tiêu điều → Phục hồi → Hưng thịnh."],
+[3,"Tư bản","Giá trị mang lại giá trị thặng dư."],
+[3,"Hàng hóa sức lao động","Điều kiện: tự do thân thể + không có đủ TLSX. GTSD đặc biệt: tạo giá trị mới lớn hơn giá trị bản thân."],
+[3,"Giá trị thặng dư (m)","Bộ phận giá trị mới dôi ra ngoài giá trị SLĐ do công nhân tạo ra, là kết quả lao động không công cho nhà tư bản."],
+[3,"Tư bản bất biến (c)","Bộ phận tư bản dưới hình thái TLSX, giá trị được bảo toàn và chuyển vào sản phẩm, không đổi về lượng."],
+[3,"Tư bản khả biến (v)","Bộ phận tư bản dưới hình thái SLĐ, thông qua lao động trừu tượng mà tăng lên về lượng."],
+[3,"Tiền công","Biểu hiện bằng tiền của giá trị hàng hóa sức lao động."],
+[3,"Tuần hoàn tư bản","Sự vận động liên tục của tư bản qua 3 giai đoạn, 3 hình thái (tiền tệ – sản xuất – hàng hóa) rồi trở về hình thái ban đầu."],
+[3,"Chu chuyển tư bản","Tuần hoàn tư bản xét như một quá trình định kỳ, lặp đi lặp lại và đổi mới theo thời gian."],
+[3,"Tư bản cố định","Tham gia toàn bộ vào SX nhưng giá trị chuyển dần từng phần vào sản phẩm (khấu hao): máy móc, nhà xưởng."],
+[3,"Tư bản lưu động","Tiêu dùng hoàn toàn trong một chu kỳ, giá trị chuyển toàn bộ vào SP: nguyên liệu (c₂) + tiền công (v)."],
+[3,"GTTD tuyệt đối","Kéo dài ngày lao động vượt thời gian lao động tất yếu khi NSLĐ, tiền công, t không đổi."],
+[3,"GTTD tương đối","Rút ngắn thời gian lao động tất yếu nhờ tăng NSLĐ xã hội, ngày lao động không đổi."],
+[3,"GTTD siêu ngạch","Do tăng NSLĐ cá biệt, hạ giá trị cá biệt thấp hơn giá trị xã hội."],
+[3,"Tích lũy tư bản","Chuyển hóa một phần giá trị thặng dư trở lại thành tư bản (tư bản hóa m)."],
+[3,"Tích tụ tư bản","Tăng quy mô TB cá biệt đồng thời tăng TB xã hội bằng cách biến m thành tư bản phụ thêm."],
+[3,"Tập trung tư bản","Tăng quy mô TB cá biệt mà không tăng TB xã hội, bằng hợp nhất các TB cá biệt."],
+[3,"Lợi nhuận","Hình thái biểu hiện của m trên bề mặt KTTT, được quan niệm là con đẻ của toàn bộ tư bản ứng trước."],
+[3,"Lợi tức","Một phần lợi nhuận bình quân mà người đi vay trả cho người cho vay."],
+[3,"Địa tô TBCN","Phần m còn lại sau khi khấu trừ lợi nhuận bình quân, nhà TB kinh doanh nông nghiệp trả cho địa chủ."],
+[4,"Độc quyền","Liên minh các doanh nghiệp lớn, thâu tóm SX và tiêu thụ một số hàng hóa, định giá độc quyền để thu lợi nhuận độc quyền cao."],
+[4,"Tư bản tài chính","Sự dung hợp giữa tư bản ngân hàng độc quyền và tư bản công nghiệp độc quyền."],
+[4,"Xuất khẩu tư bản","Xuất khẩu giá trị ra nước ngoài nhằm chiếm đoạt m và các nguồn lợi khác ở nước nhập khẩu tư bản."],
+[4,"Độc quyền nhà nước","Kết hợp sức mạnh độc quyền tư nhân và nhà nước tư sản trong một cơ chế thống nhất."],
+[5,"KTTT định hướng XHCN","Vận hành theo quy luật thị trường, hướng tới dân giàu, nước mạnh, dân chủ, công bằng, văn minh; Nhà nước điều tiết dưới sự lãnh đạo của ĐCS Việt Nam."],
+[5,"Thể chế kinh tế","Hệ thống quy tắc, luật pháp, bộ máy quản lý và cơ chế vận hành điều chỉnh hành vi các chủ thể và quan hệ kinh tế."],
+[5,"Lợi ích kinh tế","Sự thỏa mãn nhu cầu của con người, được nhận thức và đặt trong quan hệ xã hội ứng với trình độ phát triển của sản xuất."],
+[5,"Quan hệ lợi ích kinh tế","Sự thiết lập tương tác giữa các chủ thể nhằm xác lập các lợi ích kinh tế, gắn với trình độ LLSX và kiến trúc thượng tầng."],
+[6,"Cách mạng công nghiệp","Nghĩa hẹp: cách mạng trong lĩnh vực công nghiệp; nghĩa rộng: trong mọi lĩnh vực đời sống kinh tế, văn hóa, xã hội."],
+[6,"Công nghiệp hóa","Chuyển nền SX xã hội từ lao động thủ công là chính sang lao động bằng máy móc là chủ yếu, tạo NSLĐ xã hội cao."],
+[6,"CMCN 4.0","Đề cập lần đầu tại Hannover (Đức) 2011; AI, IoT, in 3D…; hòa trộn thế giới vật chất – số – sinh học."],
+[7,"Toàn cầu hóa","Quá trình các quốc gia liên kết, hợp tác, phụ thuộc lẫn nhau ngày càng sâu sắc trên mọi phương diện."],
+[7,"Hội nhập kinh tế quốc tế","Gắn kết nền kinh tế quốc gia với nền kinh tế thế giới dựa trên chia sẻ lợi ích và tuân thủ chuẩn mực quốc tế chung."],
+];
+
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const L=['A','B','C','D'];
+const LV={1:{name:'Dễ',n:20,calc:7,min:20,cls:'l1'},2:{name:'Vừa',n:25,calc:10,min:30,cls:'l2'},3:{name:'Khó',n:30,calc:16,min:45,cls:'l3'}};
+const CHN=['','Chương 1','Chương 2','Chương 3','Chương 4','Chương 5','Chương 6','Chương 7'];
+const store={get(k,d){try{const v=localStorage.getItem('ktct_'+k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem('ktct_'+k,JSON.stringify(v));}catch(e){}}};
+
+// ---------- chuyển câu khái niệm sang dạng hiển thị ----------
+function fromConcept(c,r){const ord=shuf(r,[0,1,2,3]);return{ch:c[0],lv:c[1],q:c[2],opts:ord.map(i=>c[3][i]),a:ord.indexOf(0),ex:c[4],calc:false};}
+function interleave(con,cal){const out=[];const n=con.length+cal.length;let ci=0,ki=0;for(let i=0;i<n;i++){const wantCalc=Math.floor((i+1)*cal.length/n)>Math.floor(i*cal.length/n);if(wantCalc&&ki<cal.length)out.push(cal[ki++]);else if(ci<con.length)out.push(con[ci++]);else out.push(cal[ki++]);}return out;}
+function buildExam(lv,set){
+  const cfg=LV[lv];const r=mkRng(9973*lv+131*set+17);
+  const pool=CONCEPTS.filter(c=>c[1]===lv).slice().sort((a,b)=>a[0]-b[0]);
+  const mine=pool.filter((_,k)=>k%4===set);
+  const need=cfg.n-cfg.calc,sh=shuf(r,mine),picked=[];
+  for(let ch=1;ch<=7;ch++){let c=sh.find(x=>x[0]===ch&&!picked.includes(x));if(!c)c=shuf(r,pool.filter(x=>x[0]===ch&&!picked.includes(x)))[0];if(c)picked.push(c);}
+  for(const c of sh){if(picked.length>=need)break;if(!picked.includes(c))picked.push(c);}
+  const con=picked.slice(0,need).sort((a,b)=>a[0]-b[0]).map(c=>fromConcept(c,r));
+  const gens=shuf(r,GENS.filter(g=>g.lv.includes(lv)));const cal=[];
+  for(let i=0;i<cfg.calc;i++){const g=gens[i%gens.length];const q=g.f(r,lv);q.gid=g.id;cal.push(q);}
+  return interleave(con,cal);
+}
+const EXAMS={};for(const lv of [1,2,3])for(let s=0;s<4;s++)EXAMS[lv+'-'+s]=buildExam(lv,s);
+window.__EXAMS=EXAMS;
+
+// ---------- router ----------
+const VIEWS=['home','kien-thuc','on-tap','de-thi'];let inExam=false;
+function go(v,force){if(!VIEWS.includes(v))v='home';if(inExam&&!force&&v==='de-thi')return;
+  if(inExam&&!force){ask('Rời khỏi bài thi?','Bài làm hiện tại sẽ không được lưu và đồng hồ sẽ dừng.',[['Ở lại',''],['Rời đi','pri',()=>{stopExam();go(v,true);}]]);return;}
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
+  if(location.hash!=='#'+v){history.replaceState(null,'','#'+v);}
+  R[v]();window.scrollTo(0,0);}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go);}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&!document.getElementById('v-'+h).classList.contains('on'))go(h);});
+
+// ---------- modal ----------
+function ask(t,p,btns){$('#mT').textContent=t;$('#mP').textContent=p;const b=$('#mB');b.innerHTML='';btns.forEach(([lab,cls,fn])=>{const x=document.createElement('button');x.className='btn '+(cls||'');x.textContent=lab;x.onclick=()=>{$('#modal').classList.remove('on');fn&&fn();};b.appendChild(x);});$('#modal').classList.add('on');}
+
+const nConcept=CONCEPTS.length;
+const R={};
+// ---------- HOME ----------
+R.home=function(){const best=store.get('best',{});const done=Object.keys(best).length;
+ $('#v-home').innerHTML=`<div class="hero"><div><h1>Ôn thi Kinh tế chính trị<br>Mác – Lênin</h1><p class="lead">Tóm tắt kiến thức 7 chương, thẻ ghi nhớ khái niệm, luyện tính toán có lời giải và 12 đề thi tính giờ ở 3 mức Dễ – Vừa – Khó. Câu lý thuyết và câu tính toán được xếp xen kẽ trong mỗi đề.</p>
+ <div class="row"><button class="btn pri" data-go="de-thi">Vào làm đề</button><button class="btn" data-go="kien-thuc">Xem kiến thức</button></div></div>
+ <div class="stats"><div class="card stat r"><b>7</b><span>chương kiến thức</span></div><div class="card stat g"><b>12</b><span>đề thi (4 bộ × 3 mức)</span></div><div class="card stat"><b>${nConcept}</b><span>câu lý thuyết</span></div><div class="card stat"><b>${GENS.length} dạng</b><span>bài tính toán, sinh số liệu mới</span></div></div></div>
+ <div class="feat"><div class="card" data-go="kien-thuc"><div class="ic">📖</div><h3>Kiến thức 7 chương</h3><p>Tóm tắt có sơ đồ, bảng so sánh và bảng công thức tính toán.</p></div>
+ <div class="card" data-go="on-tap"><div class="ic">🧠</div><h3>Ôn tập</h3><p>Thẻ ghi nhớ khái niệm, luyện theo chương và luyện tính toán, báo đúng/sai ngay.</p></div>
+ <div class="card" data-go="de-thi"><div class="ic">⏱️</div><h3>Đề thi tính giờ</h3><p>Hết giờ tự nộp bài; chấm điểm thang 10, xem lại từng câu kèm lời giải.</p></div></div>
+ <div class="card tips"><b>Gợi ý lộ trình ôn</b><ol><li>Đọc phần Kiến thức từng chương và bảng công thức.</li><li>Lật thẻ ghi nhớ để học thuộc khái niệm.</li><li>Luyện tính toán ở mức Dễ rồi tăng dần.</li><li>Làm 4 đề Dễ → 4 đề Vừa → 4 đề Khó. Đã làm: <b>${done}/12</b> đề.</li></ol></div>`;};
+
+// ---------- KIẾN THỨC ----------
+let curCh=1;
+R['kien-thuc']=function(){const v=$('#v-kien-thuc');
+ v.innerHTML=`<div class="kn"><div class="card side" id="side">${KNOW.map(k=>`<button data-ch="${k.ch}"><span class="n">${k.ch}</span><span>${esc(k.title)}</span></button>`).join('')}<hr><button data-ch="0"><span class="n">ƒ</span><span>Bảng công thức tính toán</span></button></div><article class="card doc" id="doc"></article></div>`;
+ v.querySelectorAll('#side button').forEach(b=>b.onclick=()=>{curCh=+b.dataset.ch;showCh();window.scrollTo({top:0,behavior:'smooth'});});showCh();};
+function showCh(){document.querySelectorAll('#side button').forEach(b=>b.classList.toggle('on',+b.dataset.ch===curCh));const d=$('#doc');
+ if(curCh===0){d.innerHTML=`<div class="eyebrow">Tổng hợp</div><h2>Bảng công thức tính toán</h2><div class="fx">${FORMULAS.map(f=>`<div><b>${esc(f[0])}</b><code>${esc(f[1])}</code></div>`).join('')}</div>
+ <h3>Mẹo tránh nhầm</h3><ul><li>m' chia cho <b>v</b>; p' chia cho <b>c + v</b>.</li><li>Tăng <b>NSLĐ</b>: tổng giá trị không đổi, giá trị 1 SP giảm. Tăng <b>cường độ</b>: giá trị 1 SP không đổi, tổng giá trị tăng.</li><li>GTTD tuyệt đối: t giữ nguyên, ngày lao động dài ra. GTTD tương đối: ngày lao động giữ nguyên, t ngắn lại.</li><li>Giá đất = địa tô ÷ lãi suất (đổi % ra số thập phân).</li></ul><div class="row" style="margin-top:18px"><button class="btn pri" id="toCalc">Luyện bài tính toán →</button></div>`;
+  $('#toCalc').onclick=()=>{prMode='calc';go('on-tap');};return;}
+ const k=KNOW.find(x=>x.ch===curCh);d.innerHTML=`<div class="eyebrow">Chương ${k.ch}</div><h2>${esc(k.title)}</h2>${k.html.replace(/<table/g,'<div class="tbw"><table').replace(/<\/table>/g,'</table></div>')}
+ <div class="row" style="margin-top:26px;justify-content:space-between"><button class="btn" id="prevCh" ${curCh===1?'disabled':''}>← Chương trước</button><button class="btn pri" id="pracCh">Luyện câu hỏi chương ${k.ch}</button><button class="btn" id="nextCh" ${curCh===7?'disabled':''}>Chương sau →</button></div>`;
+ $('#prevCh').onclick=()=>{curCh--;showCh();window.scrollTo(0,0);};$('#nextCh').onclick=()=>{curCh++;showCh();window.scrollTo(0,0);};
+ $('#pracCh').onclick=()=>{prMode='chap';prSel={ch:k.ch,lv:0};go('on-tap');};}
+
+// ---------- ÔN TẬP ----------
+let prMode='flash',prSel={ch:0,lv:0},calcLv=1;
+R['on-tap']=function(){const v=$('#v-on-tap');
+ v.innerHTML=`<h2>Ôn tập</h2><div class="ptabs"><button data-m="flash">🗂️ Thẻ ghi nhớ khái niệm</button><button data-m="chap">📝 Luyện theo chương</button><button data-m="calc">🧮 Luyện tính toán</button></div><div id="pr"></div>`;
+ v.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{prMode=b.dataset.m;R['on-tap']();});
+ v.querySelectorAll('.ptabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===prMode));
+ ({flash:flashUI,chap:chapUI,calc:calcUI})[prMode]();};
+
+// thẻ ghi nhớ
+let fc={ch:0,i:0,list:null,known:new Set()};
+function flashUI(){const p=$('#pr');const list=FLASH.filter(f=>!fc.ch||f[0]===fc.ch);if(!fc.list||fc.list.length!==list.length||fc.list[0]&&fc.list.some(x=>!list.includes(x)))fc.list=list.slice();if(fc.i>=fc.list.length)fc.i=0;const f=fc.list[fc.i];
+ p.innerHTML=`<div class="flashwrap"><div class="row">${[0,1,2,3,4,5,6,7].map(c=>`<button class="chip ${fc.ch===c?'on':''}" data-c="${c}">${c?'C'+c:'Tất cả'}</button>`).join('')}</div>
+ <div class="flash" id="fcard"><div class="in"><div class="f"><span class="tag">${CHN[f[0]]} · Khái niệm</span><h3>${esc(f[1])}</h3><p class="hint">Bấm vào thẻ (hoặc phím Space) để lật</p></div><div class="b"><span class="tag">${esc(f[1])}</span><p>${esc(f[2])}</p></div></div></div>
+ <div class="row" style="justify-content:space-between"><button class="btn" id="fp">← Trước</button><span class="hint">Thẻ ${fc.i+1}/${fc.list.length} · Đã thuộc: ${[...fc.known].filter(x=>fc.list.includes(x)).length}</span><button class="btn" id="fn">Sau →</button></div>
+ <div class="row" style="justify-content:center;margin-top:12px"><button class="btn sm" id="fs">🔀 Xáo thẻ</button><button class="btn sm ${fc.known.has(f)?'flagbtn on':''}" id="fk">${fc.known.has(f)?'✓ Đã thuộc':'Đánh dấu đã thuộc'}</button></div></div>`;
+ p.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{fc.ch=+b.dataset.c;fc.i=0;fc.list=null;flashUI();});
+ $('#fcard').onclick=()=>$('#fcard').classList.toggle('flip');
+ $('#fp').onclick=()=>{fc.i=(fc.i-1+fc.list.length)%fc.list.length;flashUI();};$('#fn').onclick=()=>{fc.i=(fc.i+1)%fc.list.length;flashUI();};
+ $('#fs').onclick=()=>{fc.list=shuf(Math.random,fc.list);fc.i=0;flashUI();};
+ $('#fk').onclick=()=>{fc.known.has(f)?fc.known.delete(f):fc.known.add(f);flashUI();};}
+
+// luyện theo chương
+let ps=null;
+function chapUI(){const p=$('#pr');
+ if(!ps){p.innerHTML=`<div class="card setup"><b>Chọn phạm vi luyện tập</b><label>Chương</label><div class="row" id="sc">${[0,1,2,3,4,5,6,7].map(c=>`<button class="chip ${prSel.ch===c?'on':''}" data-c="${c}">${c?'Chương '+c:'Tất cả'}</button>`).join('')}</div>
+ <label>Mức độ</label><div class="row" id="sl">${[0,1,2,3].map(l=>`<button class="chip ${prSel.lv===l?'on':''}" data-l="${l}">${l?LV[l].name:'Trộn'}</button>`).join('')}</div>
+ <label>Số câu</label><div class="row" id="sn">${[10,15,20].map(n=>`<button class="chip ${ (prSel.n||10)===n?'on':''}" data-n="${n}">${n} câu</button>`).join('')}</div>
+ <p class="hint" style="margin:14px 0">Câu hỏi được rút ngẫu nhiên từ ngân hàng lý thuyết, có kèm câu tính toán với Chương 2, 3, 4. Chọn đáp án là biết ngay đúng sai.</p><button class="btn pri" id="go">Bắt đầu luyện</button></div>`;
+  p.querySelectorAll('#sc .chip').forEach(b=>b.onclick=()=>{prSel.ch=+b.dataset.c;chapUI();});p.querySelectorAll('#sl .chip').forEach(b=>b.onclick=()=>{prSel.lv=+b.dataset.l;chapUI();});p.querySelectorAll('#sn .chip').forEach(b=>b.onclick=()=>{prSel.n=+b.dataset.n;chapUI();});
+  $('#go').onclick=startPractice;return;}
+ const q=ps.qs[ps.i],ans=ps.ans[ps.i];
+ p.innerHTML=`<div class="card qbox"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="hint">Câu ${ps.i+1}/${ps.qs.length} · Đúng ${ps.ans.filter((a,i)=>a!=null&&a===ps.qs[i].a).length}</span><button class="btn sm" id="quit">Kết thúc</button></div><div class="pbar"><i style="width:${(ps.i)/ps.qs.length*100}%"></i></div>
+ <div style="margin-top:18px">${qHTML(q,ans,ans!=null)}</div>
+ ${ans!=null?explHTML(q,ans):''}
+ <div class="qnav"><span></span>${ans!=null?`<button class="btn pri" id="nx">${ps.i+1<ps.qs.length?'Câu tiếp →':'Xem kết quả'}</button>`:''}</div></div>`;
+ p.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ps.ans[ps.i]!=null)return;ps.ans[ps.i]=+b.dataset.i;chapUI();});
+ const nx=$('#nx');if(nx)nx.onclick=()=>{if(ps.i+1<ps.qs.length){ps.i++;chapUI();}else practiceDone();};
+ $('#quit').onclick=practiceDone;}
+function startPractice(){const n=prSel.n||10;const r=mkRng(Date.now()%1e9);
+ let pool=CONCEPTS.filter(c=>(!prSel.ch||c[0]===prSel.ch)&&(!prSel.lv||c[1]===prSel.lv));
+ let gens=GENS.filter(g=>(!prSel.ch||g.ch===prSel.ch)&&(!prSel.lv||g.lv.includes(prSel.lv)));
+ const nCalc=gens.length?Math.min(Math.round(n*(prSel.ch?0.4:0.3)),n):0;
+ const con=shuf(r,pool).slice(0,n-nCalc).map(c=>fromConcept(c,r));
+ const cal=[];for(let i=0;i<n-con.length&&gens.length;i++){const g=pk(r,gens);const lv=prSel.lv||pk(r,g.lv);cal.push(g.f(r,lv));}
+ ps={qs:interleave(shuf(r,con),cal),i:0,ans:[]};chapUI();}
+function practiceDone(){const done=ps.ans.filter(a=>a!=null).length,ok=ps.ans.filter((a,i)=>a!=null&&a===ps.qs[i].a).length;
+ $('#pr').innerHTML=`<div class="card qbox" style="text-align:center"><h2>Kết quả luyện tập</h2><p style="font-size:40px;font-weight:800;margin:6px 0;color:${ok/Math.max(done,1)>=.5?'var(--ok)':'var(--bad)'}">${ok}/${done}</p><p class="hint">câu trả lời đúng (trên số câu đã làm)</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="again">Chọn phạm vi khác</button><button class="btn pri" id="re">Luyện tiếp lượt mới</button></div></div>`;
+ $('#again').onclick=()=>{ps=null;chapUI();};$('#re').onclick=startPractice;}
+
+// luyện tính toán
+let cq=null,cAns=null,cStat={ok:0,n:0},cTopic='';
+function calcUI(){const p=$('#pr');if(!cq)newCalc();
+ const topics=[...new Map(GENS.filter(g=>g.lv.includes(calcLv)).map(g=>[g.id,g])).values()];
+ p.innerHTML=`<div class="card setup"><div class="row" style="justify-content:space-between"><div class="row">${[1,2,3].map(l=>`<button class="chip ${calcLv===l?'on':''}" data-l="${l}">${LV[l].name}</button>`).join('')}</div><span class="hint">Đúng ${cStat.ok}/${cStat.n} câu</span></div>
+ <label>Dạng bài</label><select id="tp" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);font:inherit;background:#fff"><option value="">Ngẫu nhiên mọi dạng</option>${topics.map(g=>{const s=g.f(mkRng(1),calcLv);return`<option value="${g.id}" ${cTopic===g.id?'selected':''}>${CHN[g.ch]} · ${esc(s.tag)}</option>`;}).join('')}</select></div>
+ <div class="card qbox">${qHTML(cq,cAns,cAns!=null)}${cAns!=null?explHTML(cq,cAns,'Lời giải'):''}<div class="qnav"><span class="kbd">Số liệu được sinh mới mỗi lần – luyện bao nhiêu cũng được.</span><button class="btn pri" id="nc">${cAns!=null?'Bài tiếp theo →':'Bỏ qua, đổi bài'}</button></div></div>`;
+ p.querySelectorAll('.setup .chip').forEach(b=>b.onclick=()=>{calcLv=+b.dataset.l;cTopic='';newCalc();calcUI();});
+ $('#tp').onchange=e=>{cTopic=e.target.value;newCalc();calcUI();};
+ p.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(cAns!=null)return;cAns=+b.dataset.i;cStat.n++;if(cAns===cq.a)cStat.ok++;calcUI();});
+ $('#nc').onclick=()=>{newCalc();calcUI();};}
+function newCalc(){const r=mkRng((Date.now()*7+Math.floor(Math.random()*1e6))%4294967295);cq=genCalc(r,calcLv,cTopic||undefined);cAns=null;}
+
+// ---------- hiển thị câu hỏi ----------
+function qHTML(q,ans,locked,review){
+ return `<div class="qmeta"><span class="pill">${CHN[q.ch]}</span><span class="pill ${LV[q.lv].cls}">${LV[q.lv].name}</span>${q.calc?`<span class="pill c">Tính toán · ${esc(q.tag||'')}</span>`:'<span class="pill">Lý thuyết</span>'}</div>
+ <div class="qtext">${esc(q.q)}</div><div class="opts">${q.opts.map((o,i)=>{let c='';if(locked){if(i===q.a)c='ok';else if(i===ans)c='bad';}else if(i===ans)c='sel';return`<button class="opt ${c}" data-i="${i}" ${locked?'disabled':''}><span class="k">${L[i]}</span><span>${esc(o)}</span></button>`;}).join('')}</div>`;}
+function explHTML(q,ans,lab){const ok=ans===q.a;const status=ans==null?'<b class="badt">Chưa trả lời.</b>':ok?'<b class="okt">✓ Chính xác!</b>':`<b class="badt">✗ Chưa đúng.</b> Đáp án đúng: <b>${L[q.a]}</b>.`;
+ return `<div class="expl">${status}<br><b>${lab||(q.calc?'Lời giải':'Giải thích')}:</b> ${esc(q.ex)}</div>`;}
+
+// ---------- ĐỀ THI ----------
+let ex=null,tick=null;
+R['de-thi']=function(){if(ex&&ex.state==='doing'){renderExam();return;}if(ex&&ex.state==='done'){renderResult();return;}
+ const best=store.get('best',{});
+ $('#v-de-thi').innerHTML=`<h2>Đề thi luyện tập</h2><p class="lead">4 bộ đề cho mỗi mức độ. Câu lý thuyết và câu tính toán xếp xen kẽ; đề Khó có nhiều câu tính toán hơn. Hết giờ hệ thống tự nộp bài.</p>
+ ${[1,2,3].map(lv=>`<div class="lvsec"><div class="lvhead"><h3>Mức ${LV[lv].name}</h3><span>${LV[lv].n} câu (${LV[lv].n-LV[lv].calc} lý thuyết + ${LV[lv].calc} tính toán) · ${LV[lv].min} phút</span></div>
+ <div class="egrid">${[0,1,2,3].map(s=>{const b=best[lv+'-'+s];return`<div class="card ecard ${LV[lv].cls}"><h4>Đề ${LV[lv].name} số ${s+1}</h4><div class="m">${LV[lv].n} câu · ${LV[lv].min} phút</div><div class="best" style="color:${b?(b.s>=5?'var(--ok)':'var(--bad)'):'var(--mut)'}">${b?`Điểm cao nhất: ${fm(b.s)}/10 · ${b.t} lần làm`:'Chưa làm'}</div><button class="btn ${b?'':'pri'}" data-ex="${lv}-${s}">${b?'Làm lại':'Bắt đầu'}</button></div>`;}).join('')}</div></div>`).join('')}`;
+ document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const [lv,s]=b.dataset.ex.split('-').map(Number);
+  ask(`Đề ${LV[lv].name} số ${s+1}`,`${LV[lv].n} câu · thời gian ${LV[lv].min} phút. Đồng hồ bắt đầu chạy ngay khi bạn bấm "Làm bài".`,[['Hủy',''],['Làm bài','pri',()=>startExam(lv,s)]]);});};
+function startExam(lv,s){ex={lv,s,qs:EXAMS[lv+'-'+s],ans:[],flag:new Set(),i:0,state:'doing',end:Date.now()+LV[lv].min*60000,start:Date.now()};inExam=true;
+ clearInterval(tick);tick=setInterval(updTimer,500);renderExam();window.scrollTo(0,0);}
+function stopExam(){clearInterval(tick);inExam=false;ex=null;}
+function updTimer(){if(!ex||ex.state!=='doing')return;const left=Math.max(0,ex.end-Date.now());const t=$('#timer');if(t){const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);t.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;t.classList.toggle('warn',left<5*60000);}
+ if(left<=0){submitExam(true);}}
+function renderExam(){const v=$('#v-de-thi'),q=ex.qs[ex.i],cfg=LV[ex.lv];const nAns=ex.ans.filter(a=>a!=null).length;
+ v.innerHTML=`<div class="exbar"><div class="in"><h3>Đề ${cfg.name} số ${ex.s+1}</h3><span class="hint">Đã làm ${nAns}/${ex.qs.length}</span><div class="timer" id="timer">--:--</div><button class="btn pri" id="sub">Nộp bài</button></div><div class="pbar" style="margin-top:10px"><i style="width:${nAns/ex.qs.length*100}%"></i></div></div>
+ <div class="exlay"><div class="card qbox" style="max-width:none;margin:0"><div class="hint" style="margin-bottom:6px">Câu ${ex.i+1} / ${ex.qs.length}</div>${qHTML(q,ex.ans[ex.i],false)}
+ <div class="qnav"><button class="btn" id="pv" ${ex.i===0?'disabled':''}>← Câu trước</button><button class="btn flagbtn ${ex.flag.has(ex.i)?'on':''}" id="fl">⚑ ${ex.flag.has(ex.i)?'Bỏ đánh dấu':'Đánh dấu xem lại'}</button><button class="btn dk" id="nx" ${ex.i===ex.qs.length-1?'disabled':''}>Câu sau →</button></div>
+ <p class="kbd" style="margin:14px 0 0">Phím tắt: A/B/C/D hoặc 1–4 để chọn · ← → để chuyển câu</p></div>
+ <aside class="card pal"><b>Danh sách câu</b><div class="g">${ex.qs.map((x,i)=>`<button data-j="${i}" class="${ex.ans[i]!=null?'ans':''} ${i===ex.i?'cur':''} ${ex.flag.has(i)?'fl':''}">${i+1}</button>`).join('')}</div>
+ <div class="leg"><span><i style="background:var(--ink)"></i>Đã làm</span><span><i style="background:#fff;border:1.5px solid var(--line)"></i>Chưa làm</span><span><i style="background:var(--gold);border-radius:50%"></i>Đánh dấu</span></div></aside></div>`;
+ updTimer();
+ v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.i;ex.ans[ex.i]=ex.ans[ex.i]===k?null:k;renderExam();});
+ v.querySelectorAll('.pal .g button').forEach(b=>b.onclick=()=>{ex.i=+b.dataset.j;renderExam();});
+ $('#pv').onclick=()=>{ex.i--;renderExam();};$('#nx').onclick=()=>{ex.i++;renderExam();};
+ $('#fl').onclick=()=>{ex.flag.has(ex.i)?ex.flag.delete(ex.i):ex.flag.add(ex.i);renderExam();};
+ $('#sub').onclick=()=>{const left=ex.qs.length-ex.ans.filter(a=>a!=null).length;ask('Nộp bài?',left?`Bạn còn ${left} câu chưa trả lời${ex.flag.size?` và ${ex.flag.size} câu đang đánh dấu`:''}. Câu bỏ trống tính là sai.`:'Bạn đã trả lời tất cả các câu. Nộp bài để xem điểm và đáp án.',[['Làm tiếp',''],['Nộp bài','pri',()=>submitExam(false)]]);};}
+document.addEventListener('keydown',e=>{if($('#modal').classList.contains('on'))return;
+ if(ex&&ex.state==='doing'&&$('#v-de-thi').classList.contains('on')){const k=e.key.toUpperCase();let idx='ABCD'.indexOf(k);if(idx<0)idx='1234'.indexOf(k);
+  if(idx>=0&&k.length===1){ex.ans[ex.i]=idx;renderExam();}else if(e.key==='ArrowRight'&&ex.i<ex.qs.length-1){ex.i++;renderExam();}else if(e.key==='ArrowLeft'&&ex.i>0){ex.i--;renderExam();}}
+ else if(e.key===' '&&$('#fcard')){e.preventDefault();$('#fcard').classList.toggle('flip');}});
+function submitExam(auto){clearInterval(tick);inExam=false;ex.state='done';ex.used=Math.min(Date.now(),ex.end)-ex.start;ex.auto=auto;
+ const ok=ex.qs.filter((q,i)=>ex.ans[i]===q.a).length;ex.score=ok/ex.qs.length*10;ex.ok=ok;
+ const best=store.get('best',{});const k=ex.lv+'-'+ex.s;const b=best[k]||{s:0,t:0};best[k]={s:Math.max(b.s,ex.score),t:b.t+1};store.set('best',best);
+ ex.filter='all';$('#modal').classList.remove('on');renderResult();window.scrollTo(0,0);}
+function renderResult(){const v=$('#v-de-thi'),cfg=LV[ex.lv],n=ex.qs.length;const skip=ex.qs.filter((q,i)=>ex.ans[i]==null).length,wrong=n-ex.ok-skip;
+ const sc=ex.score,col=sc>=8?'var(--ok)':sc>=5?'var(--gold)':'var(--bad)';const C=2*Math.PI*80;
+ const byCh={};ex.qs.forEach((q,i)=>{const o=byCh[q.ch]||(byCh[q.ch]={n:0,ok:0});o.n++;if(ex.ans[i]===q.a)o.ok++;});
+ const calcN=ex.qs.filter(q=>q.calc).length,calcOk=ex.qs.filter((q,i)=>q.calc&&ex.ans[i]===q.a).length;
+ const mm=Math.floor(ex.used/60000),ss=Math.floor(ex.used%60000/1000);
+ const verdict=sc>=8?'Rất tốt! Bạn nắm chắc kiến thức.':sc>=6.5?'Khá! Xem lại các câu sai để hoàn thiện.':sc>=5?'Đạt. Nên ôn lại chương còn yếu.':'Chưa đạt. Hãy ôn lại kiến thức và luyện thêm.';
+ const list=ex.qs.map((q,i)=>({q,i,st:ex.ans[i]==null?'skip':ex.ans[i]===q.a?'ok':'bad'})).filter(x=>ex.filter==='all'||x.st===ex.filter);
+ v.innerHTML=`<div class="card res"><div class="ring"><svg width="190" height="190"><circle cx="95" cy="95" r="80" fill="none" stroke="#ece6dc" stroke-width="14"/><circle cx="95" cy="95" r="80" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-sc/10)}"/></svg><div class="t"><div><b style="color:${col}">${fm(sc)}</b><br><span>điểm / 10</span></div></div></div>
+ <div><h2 style="margin-bottom:4px">Đề ${cfg.name} số ${ex.s+1} – ${verdict}</h2>${ex.auto?'<p class="hint" style="margin:0">⏰ Hết giờ – hệ thống đã tự động nộp bài.</p>':''}
+ <div class="rstats"><div><b style="color:var(--ok)">${ex.ok}</b><span>câu đúng</span></div><div><b style="color:var(--bad)">${wrong}</b><span>câu sai</span></div><div><b>${skip}</b><span>bỏ trống</span></div><div><b>${mm}:${String(ss).padStart(2,'0')}</b><span>thời gian / ${cfg.min} phút</span></div></div>
+ <div class="chbars">${Object.keys(byCh).sort().map(c=>`<div class="r"><span>Chương ${c}</span><div class="bar"><i style="width:${byCh[c].ok/byCh[c].n*100}%"></i></div><span>${byCh[c].ok}/${byCh[c].n}</span></div>`).join('')}<div class="r"><span><b>Tính toán</b></span><div class="bar"><i style="width:${calcOk/Math.max(calcN,1)*100}%;background:var(--gold)"></i></div><span>${calcOk}/${calcN}</span></div></div>
+ <div class="row" style="margin-top:16px"><button class="btn pri" id="redo">Làm lại đề này</button><button class="btn" id="back">Về danh sách đề</button></div></div></div>
+ <div class="row" style="margin:20px 0 12px;justify-content:space-between"><h2 style="margin:0">Xem lại đáp án</h2><div class="row">${[['all','Tất cả ('+n+')'],['bad','Sai ('+wrong+')'],['skip','Bỏ trống ('+skip+')'],['ok','Đúng ('+ex.ok+')']].map(([k,l])=>`<button class="chip ${ex.filter===k?'on':''}" data-f="${k}">${l}</button>`).join('')}</div></div>
+ ${list.length?list.map(x=>`<div class="card rv ${x.st}"><div class="hint" style="margin-bottom:4px"><b>Câu ${x.i+1}</b> · ${x.st==='ok'?'<span style="color:var(--ok)">Đúng</span>':x.st==='bad'?'<span style="color:var(--bad)">Sai</span>':'Bỏ trống'}</div>${qHTML(x.q,ex.ans[x.i],true)}${explHTML(x.q,ex.ans[x.i])}</div>`).join(''):'<p class="hint">Không có câu nào trong mục này.</p>'}`;
+ v.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ex.filter=b.dataset.f;renderResult();});
+ $('#redo').onclick=()=>startExam(ex.lv,ex.s);$('#back').onclick=()=>{ex=null;R['de-thi']();window.scrollTo(0,0);};}
+
+window.addEventListener('beforeunload',e=>{if(inExam){e.preventDefault();e.returnValue='';}});
+const h=location.hash.slice(1);go(VIEWS.includes(h)?h:'home',true);
+})();
+
+</script>
+</body>
+</html>
