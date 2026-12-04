@@ -56,7 +56,12 @@ import{getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signOut}fro
 import{getFirestore,doc,getDoc,setDoc}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import{getStorage,ref as sref,uploadBytes,getDownloadURL,deleteObject}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
 /* ===== CẤU HÌNH FIREBASE — điền theo HUONG_DAN_FIREBASE.md ===== */
-const FIREBASE={apiKey:'',authDomain:'',projectId:'',storageBucket:'',messagingSenderId:'',appId:''};
+const FIREBASE={  apiKey : "AIzaSyDmhmcHQv7pfp9GlrUssYA4Kqe12NS3tyM" , 
+  authDomain : "roadmap-uet.firebaseapp.com" , 
+  projectId : "roadmap-uet" , 
+  storageBucket : "roadmap-uet.firebasestorage.app" , 
+  messagingSenderId : "960299031848" , 
+  appId : "1:960299031848:web:1acd6626bb41586f6a441d"};
 const OWNER_EMAIL='sonsenpai811@gmail.com'; /* email Google của chủ sở hữu — PHẢI trùng với email trong file rules */
 let fbApp=null,auth=null,db=null,storage=null;
 const FB_READY=!!(FIREBASE.apiKey&&FIREBASE.projectId&&OWNER_EMAIL);
