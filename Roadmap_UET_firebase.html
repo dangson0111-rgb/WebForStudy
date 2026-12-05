@@ -45,10 +45,11 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok)}
 .srch{width:100%;font:inherit;padding:8px 11px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin-bottom:12px}.mj.sub{padding-left:30px;font-size:13px;color:var(--mu)}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}.yg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%}.yl{font-size:12px;color:var(--mu);min-width:128px}.note{width:100%;margin-top:12px;min-height:54px;resize:vertical;font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}.dt{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx)}.badge{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--acs);color:var(--ac)}.badge.hot{background:#fde8e8;color:#c93a3a}
 .st{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--ok);color:#fff;padding:5px 12px;border-radius:99px;font-size:12px;opacity:0;transition:.3s}.st.show{opacity:1}
 @media(max-width:760px){.app{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--bd)}main{padding:16px}.cols{grid-template-columns:1fr}}
+.f a{flex:1;color:var(--ac);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}.f a:hover{text-decoration:underline}.intro p{margin:6px 0 10px;white-space:pre-wrap}.cert{background:#fffdf6;color:#1d2330;border:6px double #b8923a;border-radius:6px;padding:28px 22px;text-align:center;font-family:Georgia,"Times New Roman",serif}.cert h2{font-size:22px;letter-spacing:.04em;margin:8px 0 14px}.cert .nm{font-size:30px;margin:12px 0;border-bottom:1px solid #b8923a;display:inline-block;padding:0 24px}.cert small{color:#6a7183;display:block;margin-top:16px;font-family:system-ui,sans-serif;line-height:1.5}@media print{.app,.st{display:none!important}.ov{position:static;background:none;padding:0}.noprint{display:none!important}}
 </style>
 </head>
 <body>
-<div class="app"><aside><h1>🎓 Roadmap UET</h1><input class="srch" id="q" type="search" placeholder="🔍 Tìm ngành, môn học…" autocomplete="off"><div id="mj"></div><button class="pri" data-a="addMajor" data-own style="width:100%;margin-top:12px">+ Thêm ngành học</button><div class="card" style="padding:12px;margin-top:16px;text-align:center"><div class="emp">⏱ Pomodoro · <span id="pmd">🎯 Học</span></div><div id="pom" style="font-size:30px;font-weight:700;font-variant-numeric:tabular-nums">45:00</div><div class="row" style="justify-content:center"><button id="pgo">Bắt đầu</button><button id="prs">Đặt lại</button></div></div><div class="row" style="margin-top:12px"><button data-a="doBackup" style="flex:1">⬇ Sao lưu</button><label class="btn" data-own style="flex:1;text-align:center">⬆ Khôi phục<input type="file" accept=".json" hidden data-restore></label></div><button id="lk" style="width:100%;margin-top:12px"></button><p class="emp" style="margin-top:12px">Dữ liệu và tài liệu lưu trên Firebase; mọi người xem được, chỉ chủ sở hữu đăng nhập mới chỉnh sửa được.</p></aside><main id="main"></main></div>
+<div class="app"><aside><h1>🎓 Roadmap UET</h1><input class="srch" id="q" type="search" placeholder="🔍 Tìm ngành, môn học…" autocomplete="off"><div id="mj"></div><button class="pri" data-a="addMajor" data-own style="width:100%;margin-top:12px">+ Thêm ngành học</button><div class="card" style="padding:12px;margin-top:16px;text-align:center"><div class="emp">⏱ Pomodoro · <span id="pmd">🎯 Học</span></div><div id="pom" style="font-size:30px;font-weight:700;font-variant-numeric:tabular-nums">45:00</div><div class="row" style="justify-content:center"><button id="pgo">Bắt đầu</button><button id="prs">Đặt lại</button></div></div><div class="row" style="margin-top:12px"><button data-a="doBackup" style="flex:1">⬇ Sao lưu</button><label class="btn" data-own style="flex:1;text-align:center">⬆ Khôi phục<input type="file" accept=".json" hidden data-restore></label></div><button id="lk" style="width:100%;margin-top:12px"></button><p class="emp" style="margin-top:12px">Ai cũng xem được. Đăng nhập Google để lưu tiến độ học và nhận chứng nhận hoàn thành lộ trình. Chỉ chủ sở hữu mới chỉnh sửa được nội dung.</p></aside><main id="main"></main></div>
 <div class="st" id="st">Đã lưu ✓</div><div id="layer"></div>
 <script type="module">
 import{initializeApp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
@@ -69,6 +70,17 @@ if(FB_READY){fbApp=initializeApp(FIREBASE);auth=getAuth(fbApp);db=getFirestore(f
 const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S,sel={m:null,s:null},tm,Q='',Y='all',T='all';
+/* ---- tiến độ học theo từng người dùng ---- */
+let U=null;const PK='uet_progress';
+const lpGet=()=>{try{return JSON.parse(localStorage.getItem(PK))||{done:{}}}catch(e){return{done:{}}}};
+let P={done:lpGet().done||{},certs:{}};
+const isDone=id=>!!P.done[id];
+const lpSet=()=>{try{localStorage.setItem(PK,JSON.stringify({done:P.done}))}catch(e){}};
+async function pushP(){await setDoc(doc(db,'users',U.uid),{done:P.done,certs:P.certs,name:U.displayName||'',t:Date.now()})}
+let pt;const saveP=()=>{clearTimeout(pt);pt=setTimeout(async()=>{if(U&&FB_READY){try{await pushP();flash('Đã lưu tiến độ ☁')}catch(e){flash('Lỗi lưu tiến độ — kiểm tra rules Firestore')}}else lpSet()},300)};
+async function loadP(){const loc=lpGet();if(!U||!FB_READY){P={done:loc.done||{},certs:{}};return}
+try{const x=await getDoc(doc(db,'users',U.uid)),r=x.exists()?x.data():{};P={done:Object.assign({},r.done||{}),certs:r.certs||{}};let ch=0;for(const[k,v]of Object.entries(loc.done||{}))if(v&&!P.done[k]){P.done[k]=true;ch=1}if(ch){await pushP();try{localStorage.removeItem(PK)}catch(e){}}}
+catch(e){P={done:loc.done||{},certs:{}};flash('Chưa lưu được tiến độ lên tài khoản — kiểm tra rules Firestore')}}
 function flash(t,stay){const e=$('#st');e.textContent=t;e.classList.add('show');if(!stay)setTimeout(()=>e.classList.remove('show'),1600)}
 async function loadState(){S=null;if(FB_READY){try{const x=await getDoc(doc(db,'roadmap','main'));if(x.exists())S=JSON.parse(x.data().json)}catch(e){flash('Không tải được dữ liệu từ Firebase')}}
 if(!S)S=seed();S.files=S.files||{};sel.m=S.majors[0]&&S.majors[0].id;sel.s=S.majors[0]&&(S.majors[0].subjects[0]||{}).id}
@@ -76,7 +88,7 @@ function pickTerm(o){return new Promise(r=>{const l=$('#layer'),opt=(a,v)=>a.map
 l.innerHTML=`<div class="ov"><div class="md"><h3>Năm học và học kỳ</h3><div class="row" style="margin:14px 0"><select id="py" class="srch" style="flex:1;margin:0">${opt([[1,'Năm 1'],[2,'Năm 2'],[3,'Năm 3'],[4,'Năm 4'],[0,'Chưa phân năm']],o.year||0)}</select><select id="pt" class="srch" style="flex:1;margin:0">${opt([[1,'Kỳ 1'],[2,'Kỳ 2'],[0,'Chưa phân kỳ']],o.term||0)}</select></div><div class="row"><span class="sp"></span><button id="qc">Hủy</button><button class="pri" id="qo">Lưu</button></div></div></div>`;
 $('#qc').onclick=()=>{l.innerHTML='';r(null)};$('#qo').onclick=()=>{const v=[+$('#py').value,+$('#pt').value];l.innerHTML='';r(v)}})}
 function examBadge(s){if(!s.examDate)return'';const d=Math.round((new Date(s.examDate+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5);return`<span class="badge ${d>=0&&d<=7?'hot':''}">${d>0?'Còn '+d+' ngày thi':d===0?'Thi hôm nay!':'Đã thi'}</span>`}
-function stat(m){const md=m.subjects.flatMap(s=>s.modules),d=md.filter(x=>x.done).length,p=md.length?Math.round(d/md.length*100):0;return`<div class="bar"><i style="width:${p}%"></i></div><small>${p}% · ${d}/${md.length} module · ${ids(m).length} file</small>`}
+function stat(m){const md=m.subjects.flatMap(s=>s.modules),d=md.filter(x=>isDone(x.id)).length,p=md.length?Math.round(d/md.length*100):0;return`<div class="bar"><i style="width:${p}%"></i></div><small>${p}% · ${d}/${md.length} module · ${ids(m).length} file</small>`}
 async function doBackup(){const bl=new Blob([JSON.stringify({v:2,state:S})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='roadmap-uet-backup.json';a.click()}
 async function restore(file){let o;try{o=JSON.parse(await file.text());if(!o.state||!o.state.majors)throw 0}catch(e){await ask('File sao lưu không hợp lệ',0,'Đóng',false);return}
 if(!await ask('Khôi phục sẽ thay thế toàn bộ dữ liệu hiện tại (file đính kèm trên Firebase giữ nguyên). Tiếp tục?',0,'Khôi phục',false))return;
@@ -97,8 +109,8 @@ return{files:{},majors:[{id:uid(),name:'Trí tuệ nhân tạo',subjects:[
 {id:uid(),name:'Học máy cơ bản',modules:[m('Module 1: Hồi quy'),m('Module 2: Phân loại'),m('Module 3: Đánh giá mô hình')],exams:[],practice:[]}]}]}};
 /* ---- chế độ chỉ xem / chỉnh sửa (quyền thật do Firebase rules kiểm soát) ---- */
 let ED=false;
-const VIEW_OK=['selM','selS','goS','setY','setT','doBackup','tog','view','dl'];
-function applyMode(){document.querySelectorAll('[data-own]').forEach(e=>e.style.display=ED?'':'none');const b=$('#lk');if(b)b.textContent=ED?'🔓 Đang chỉnh sửa · Đăng xuất':'🔒 Chế độ chỉ xem · Đăng nhập chủ sở hữu'}
+const VIEW_OK=['selM','selS','goS','setY','setT','doBackup','tog','view','dl','getCert','viewCert','login'];
+function applyMode(){document.querySelectorAll('[data-own]').forEach(e=>e.style.display=ED?'':'none');const b=$('#lk');if(b)b.textContent=ED?'🔓 Chủ sở hữu · Đăng xuất':U?'👤 '+(U.displayName||U.email)+' · Đăng xuất':'🔒 Đăng nhập Google để lưu tiến độ'}
 /* ---- helpers ---- */
 const M=()=>S.majors.find(x=>x.id===sel.m),Su=()=>M()&&M().subjects.find(x=>x.id===sel.s);
 const size=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
@@ -114,6 +126,22 @@ const n=m.name.toLowerCase(),l=$('#layer');
 if(dl||!/\.(pdf|png|jpe?g|gif|webp|svg)$/.test(n)){window.open(u,'_blank');return}
 const body=/\.pdf$/.test(n)?`<iframe src="${u}"></iframe>`:`<img src="${u}">`;
 l.innerHTML=`<div class="ov"><div class="md big"><div class="row"><h3 class="sp">${esc(m.name)}</h3><button id="cl">Đóng</button></div><div style="height:10px"></div>${body}</div></div>`;$('#cl').onclick=()=>l.innerHTML=''}
+const DEF_INTRO='Đây là website tổng hợp các ngành học trong UET để sinh viên có thể theo lộ trình mà học, hoặc dành cho những bạn muốn học trái ngành. Mỗi ngành có phần mô tả khái quát, các môn học cùng tài liệu lý thuyết, bài tập, đề thi và nguồn học bổ trợ. Khi hoàn thành toàn bộ module của một ngành, bạn có thể nhận chứng nhận hoàn thành lộ trình, lưu trong tài khoản của mình.';
+const DEF_CONTRIB='Bạn có tài liệu hay, đề thi hoặc nguồn học bổ trợ muốn chia sẻ? Hãy gửi qua email cho chủ website, mình sẽ kiểm tra và thêm vào đúng môn học.';
+function introHTML(){const i=S.intro||DEF_INTRO,c=S.contrib||DEF_CONTRIB;
+return`<div class="card intro"><h3>👋 Giới thiệu</h3>${ED?`<textarea class="note" data-intro>${esc(i)}</textarea>`:`<p>${esc(i)}</p>`}<h3 style="margin-top:12px">🤝 Đóng góp</h3>${ED?`<textarea class="note" data-contrib>${esc(c)}</textarea>`:`<p>${esc(c)}</p>`}<a class="btn" href="mailto:${esc(OWNER_EMAIL)}?subject=${encodeURIComponent('Đóng góp cho Roadmap UET')}">✉ Gửi đóng góp</a></div>`}
+function majorInfo(m){const md=m.subjects.flatMap(s=>s.modules),tot=md.length,dn=md.filter(x=>isDone(x.id)).length,tr=m.track==='eng'?'Kỹ thuật':'Công nghệ';
+let h=`<div class="card"><div class="row"><h3 class="sp">Giới thiệu ngành</h3>${ED?`<select class="dt" data-track><option value="tech" ${m.track!=='eng'?'selected':''}>Nhóm ngành Công nghệ</option><option value="eng" ${m.track==='eng'?'selected':''}>Nhóm ngành Kỹ thuật</option></select>`:`<span class="badge">Nhóm ngành ${tr}</span>`}</div>${ED?`<textarea class="note" data-mdesc placeholder="Mô tả khái quát về ngành học…">${esc(m.desc||'')}</textarea>`:`<p style="white-space:pre-wrap;margin:8px 0 0">${m.desc?esc(m.desc):'<span class="emp">Chưa có mô tả cho ngành này.</span>'}</p>`}</div>`;
+if(tot){const c=P.certs[m.id];let body;
+if(c)body=`<p class="emp">Bạn đã nhận chứng nhận ngày ${new Date(c.at).toLocaleDateString('vi-VN')}.</p><button class="pri" data-a="viewCert">Xem chứng nhận</button>`;
+else if(dn===tot)body=U?`<p class="emp">Chúc mừng! Bạn đã hoàn thành toàn bộ lộ trình.</p><button class="pri" data-a="getCert">🎓 Nhận chứng nhận</button>`:`<p class="emp">Bạn đã hoàn thành toàn bộ lộ trình. Đăng nhập Google để nhận và lưu chứng nhận.</p><button class="pri" data-a="login">Đăng nhập để nhận</button>`;
+else body=`<p class="emp">Hoàn thành tất cả module của ngành để nhận chứng nhận.${U?'':' Đăng nhập Google để tiến độ được lưu vào tài khoản.'}</p>`;
+h+=`<div class="card"><div class="row"><h3 class="sp">🎓 Chứng nhận hoàn thành lộ trình</h3><small>${dn}/${tot} module</small></div>${body}<p class="emp" style="margin-top:8px">Đây là chứng nhận tự học của website, không phải văn bằng hay chứng chỉ chính thức của nhà trường.</p></div>`}
+return h}
+function resHTML(s){const r=(s.res||[]).filter(x=>/^https?:\/\//i.test(x.url));if(!r.length&&!ED)return'';
+return`<div class="card"><div class="row"><h3 class="sp">📎 Nguồn học bổ trợ</h3>${ED?'<button data-a="addRes">+ Thêm nguồn</button>':''}</div>${r.length?r.map(x=>`<div class="f"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" title="${esc(x.url)}">🔗 ${esc(x.title)}</a>${ED?`<button class="dg" data-a="delRes" data-id="${x.id}">✕</button>`:''}</div>`).join(''):'<div class="emp">Chưa có nguồn bổ trợ</div>'}</div>`}
+function showCert(c){if(!c)return;const l=$('#layer'),tr=c.track==='eng'?'Kỹ thuật':'Công nghệ',d=new Date(c.at).toLocaleDateString('vi-VN');
+l.innerHTML=`<div class="ov"><div class="md" style="width:min(720px,100%);max-height:92vh;overflow:auto"><div class="cert"><div style="font-size:13px;letter-spacing:.2em">ROADMAP UET</div><h2>CHỨNG NHẬN HOÀN THÀNH LỘ TRÌNH TỰ HỌC</h2><div>Chứng nhận rằng</div><div class="nm">${esc(c.name)}</div><div>đã hoàn thành toàn bộ lộ trình học ngành</div><h3 style="font-size:22px;margin:8px 0">${esc(c.major)}</h3><div>Nhóm ngành ${tr} · ${c.subjects} môn học · ${c.modules} module</div><div style="margin-top:14px">Ngày cấp: ${d} · Mã: ${esc(c.id)}</div><small>Chứng nhận tự học do website Roadmap UET cấp dựa trên tiến độ người học tự đánh dấu. Đây không phải văn bằng hay chứng chỉ chính thức của Trường Đại học Công nghệ – ĐHQGHN.</small></div><div class="row noprint" style="margin-top:14px"><span class="sp"></span><button id="cpr">🖨 In / Lưu PDF</button><button class="pri" id="ccl">Đóng</button></div></div></div>`;$('#ccl').onclick=()=>l.innerHTML='';$('#cpr').onclick=()=>window.print()}
 /* ---- render ---- */
 function files(arr,mid,k,label){return`<div class="col" data-drop="${mid}|${k}"><h4>${label}<span class="sp"></span>${ED?`<label class="btn" style="text-transform:none;letter-spacing:0">+ Thêm file<input type="file" multiple hidden data-up="${mid}|${k}"></label>`:''}</h4>${arr.length?arr.map(id=>{const f=S.files[id];return f?`<div class="f"><span class="n" title="${esc(f.name)}">📄 ${esc(f.name)}</span><small>${size(f.size)}</small><button data-a="view" data-id="${id}">Xem</button><button data-a="dl" data-id="${id}">Tải</button>${ED?`<button class="dg" data-a="delf" data-id="${id}" data-h="${mid}|${k}">✕</button>`:''}</div>`:''}).join(''):`<div class="emp">${ED?'Chưa có file — chọn hoặc kéo thả vào đây':'Chưa có file'}</div>`}</div>`}
 function render(){
@@ -121,12 +149,12 @@ const vm=S.majors.filter(m=>hit(m.name)||m.subjects.some(s=>hit(s.name)));
 $('#mj').innerHTML=vm.map(m=>`<div class="mj ${m.id===sel.m?'on':''}" data-a="selM" data-id="${m.id}"><span>📚</span><span class="sp">${esc(m.name)}</span></div>`+(Q?m.subjects.filter(s=>hit(s.name)).map(s=>`<div class="mj sub" data-a="goS" data-m="${m.id}" data-id="${s.id}">↳ ${esc(s.name)}${s.year?' · Năm '+s.year:''}</div>`).join(''):'')).join('')||`<div class="emp">${Q?'Không tìm thấy kết quả':'Chưa có ngành nào'}</div>`;
 const m=M();if(!m){$('#main').innerHTML='<div class="card emp">'+(ED?'Hãy thêm một ngành học để bắt đầu.':'Chưa có ngành học nào.')+'</div>';return}
 const s=Su();
-let h=`<div class="row"><h2 class="sp">${esc(m.name)}</h2>${stat(m)}${ED?'<button data-a="renM">Đổi tên</button><button class="dg" data-a="delM">Xóa ngành</button>':''}</div>
-${tabsHTML(m)}`;
-if(s){const d=s.modules.filter(x=>x.done).length,p=s.modules.length?Math.round(d/s.modules.length*100):0;
+let h=introHTML()+`<div class="row"><h2 class="sp">${esc(m.name)}</h2>${stat(m)}${ED?'<button data-a="renM">Đổi tên</button><button class="dg" data-a="delM">Xóa ngành</button>':''}</div>
+${majorInfo(m)}${tabsHTML(m)}`;
+if(s){const d=s.modules.filter(x=>isDone(x.id)).length,p=s.modules.length?Math.round(d/s.modules.length*100):0;
 h+=`<div class="row"><h3 class="sp">${esc(s.name)}</h3><div class="bar"><i style="width:${p}%"></i></div><small>${d}/${s.modules.length} module</small>${ED?`<button data-a="yrS">${s.year?'Năm '+s.year:'Chưa phân năm'}${s.term?' · Kỳ '+s.term:''} ✎</button>`:`<span class="badge">${s.year?'Năm '+s.year:'Chưa phân năm'}${s.term?' · Kỳ '+s.term:''}</span>`}${examBadge(s)}${ED?`<input type="date" class="dt" data-exam value="${s.examDate||''}" title="Ngày thi"><button data-a="renS">Đổi tên</button><button class="dg" data-a="delS">Xóa môn</button>`:(s.examDate?`<span class="emp">Ngày thi: ${esc(s.examDate)}</span>`:'')}</div>`;
-h+=s.modules.map(x=>`<div class="card ${x.done?'done':''}"><div class="row"><input type="checkbox" data-a="tog" data-id="${x.id}" ${x.done?'checked':''}><h3 class="mn sp">${esc(x.name)}</h3>${ED?`<button data-a="renMo" data-id="${x.id}">Đổi tên</button><button class="dg" data-a="delMo" data-id="${x.id}">Xóa</button>`:''}</div><div class="cols">${files(x.theory,x.id,'theory','Lý thuyết')}${files(x.ex,x.id,'ex','Bài tập')}</div>${ED?`<textarea class="note" data-note="${x.id}" placeholder="📝 Ghi chú cho module này…">${esc(x.note||'')}</textarea>`:(x.note?`<textarea class="note" readonly>${esc(x.note)}</textarea>`:'')}</div>`).join('');
-h+=`${ED?'<button class="pri" data-a="addMo">+ Thêm module</button>':''}<div class="card"><h3>Ôn thi</h3><div class="cols">${files(s.exams,'-','exams','Đề thi')}${files(s.practice,'-','practice','Đề luyện')}</div></div>`}
+h+=s.modules.map(x=>`<div class="card ${isDone(x.id)?'done':''}"><div class="row"><input type="checkbox" data-a="tog" data-id="${x.id}" ${isDone(x.id)?'checked':''}><h3 class="mn sp">${esc(x.name)}</h3>${ED?`<button data-a="renMo" data-id="${x.id}">Đổi tên</button><button class="dg" data-a="delMo" data-id="${x.id}">Xóa</button>`:''}</div><div class="cols">${files(x.theory,x.id,'theory','Lý thuyết')}${files(x.ex,x.id,'ex','Bài tập')}</div>${ED?`<textarea class="note" data-note="${x.id}" placeholder="📝 Ghi chú cho module này…">${esc(x.note||'')}</textarea>`:(x.note?`<textarea class="note" readonly>${esc(x.note)}</textarea>`:'')}</div>`).join('');
+h+=`${ED?'<button class="pri" data-a="addMo">+ Thêm module</button>':''}${resHTML(s)}<div class="card"><h3>Ôn thi</h3><div class="cols">${files(s.exams,'-','exams','Đề thi')}${files(s.practice,'-','practice','Đề luyện')}</div></div>`}
 else h+=`<div class="card emp">Ngành này chưa có môn học.${ED?' Bấm “+ Môn học”.':''}</div>`;
 $('#main').innerHTML=h;applyMode()}
 /* ---- events ---- */
@@ -147,24 +175,31 @@ async delS(){if(!await ask(`Xóa môn “${Su().name}” cùng toàn bộ file?`
 async addMo(){const n=await ask('Tên module mới (vd: Module 5: Đệ quy)');if(n)Su().modules.push({id:uid(),name:n,done:false,theory:[],ex:[]})},
 async renMo(e){const o=Su().modules.find(x=>x.id===e.id),n=await ask('Đổi tên module',o.name);if(n)o.name=n},
 async delMo(e){const o=Su().modules.find(x=>x.id===e.id);if(!await ask(`Xóa module “${o.name}” cùng file bên trong?`,0,'Xóa',false))return;await drop(o);Su().modules=Su().modules.filter(x=>x!==o)},
-tog(e){const o=Su().modules.find(x=>x.id===e.id);o.done=!o.done},
+tog(e){P.done[e.id]=!P.done[e.id];if(!P.done[e.id])delete P.done[e.id];saveP();return 1},
+login(){$('#lk').click();return 1},
+async addRes(){const s=Su();if(!s)return;const t=await ask('Tên nguồn học (vd: CS50 trên YouTube)');if(!t)return;const u=await ask('Đường dẫn (bắt đầu bằng https://)','https://');if(!u)return;if(!/^https?:\/\//i.test(u)){flash('Đường dẫn phải bắt đầu bằng http:// hoặc https://');return}(s.res=s.res||[]).push({id:uid(),title:t,url:u})},
+delRes(e){const s=Su();s.res=(s.res||[]).filter(x=>x.id!==e.id)},
+getCert(){const m=M();if(!m)return 1;if(!U){flash('Hãy đăng nhập Google để nhận chứng nhận');return 1}const md=m.subjects.flatMap(x=>x.modules);if(!md.length||!md.every(x=>isDone(x.id))){flash('Chưa hoàn thành hết module của ngành');return 1}
+const c={id:'RU-'+uid().toUpperCase(),major:m.name,track:m.track==='eng'?'eng':'tech',modules:md.length,subjects:m.subjects.length,at:Date.now(),name:U.displayName||U.email};P.certs[m.id]=c;saveP();render();showCert(c);return 1},
+viewCert(){showCert(P.certs[sel.m]);return 1},
 view(e){view(e.id);return 1},dl(e){view(e.id,true);return 1},
 async delf(e){const[mid,k]=e.h.split('|'),a=holder(mid,k);a.splice(a.indexOf(e.id),1);await drop([e.id]);delete S.files[e.id]}};
 $('#lk').onclick=async()=>{if(!FB_READY){flash('Chưa cấu hình Firebase (xem HUONG_DAN_FIREBASE.md)');return}
-if(ED){await signOut(auth);return}
+if(U){await signOut(auth);return}
 try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){flash('Đăng nhập không thành công')}};
 $('#q').addEventListener('input',e=>{Q=e.target.value.trim();render()});
 document.addEventListener('input',e=>{if(!ED)return;const n=e.target.dataset&&e.target.dataset.note;if(n&&Su()){const o=Su().modules.find(x=>x.id===n);if(o){o.note=e.target.value;save()}}});
+document.addEventListener('input',e=>{if(!ED)return;const d=e.target.dataset||{};if(d.intro!==undefined){S.intro=e.target.value;save()}else if(d.contrib!==undefined){S.contrib=e.target.value;save()}else if(d.mdesc!==undefined&&M()){M().desc=e.target.value;save()}});
 let pm={w:1,t:2700,iv:null};const pf=()=>{$('#pom').textContent=String(Math.floor(pm.t/60)).padStart(2,'0')+':'+String(pm.t%60).padStart(2,'0');$('#pmd').textContent=pm.w?'🎯 Học':'☕ Nghỉ'};
 $('#pgo').onclick=()=>{if(pm.iv){clearInterval(pm.iv);pm.iv=null;$('#pgo').textContent='Tiếp tục';return}$('#pgo').textContent='Tạm dừng';pm.iv=setInterval(()=>{if(--pm.t<=0){pm.w=pm.w?0:1;pm.t=pm.w?2700:300;document.title=(pm.w?'🎯 Đến giờ học':'☕ Nghỉ giải lao')+' · Roadmap UET'}pf()},1000)};
 $('#prs').onclick=()=>{clearInterval(pm.iv);pm={w:1,t:2700,iv:null};$('#pgo').textContent='Bắt đầu';document.title='Roadmap UET';pf()};
 document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-a]');if(!t||t.type==='checkbox')return;if(!ED&&!VIEW_OK.includes(t.dataset.a))return;const r=await acts[t.dataset.a](t.dataset);if(r===1)return;save();render()});
-document.addEventListener('change',async ev=>{const t=ev.target;if(!ED&&t.dataset.a!=='tog')return;if(t.dataset.restore!==undefined&&t.files[0]){const f=t.files[0];t.value='';restore(f);return}if(t.dataset.exam!==undefined&&Su()){Su().examDate=t.value;save();render();return}if(t.dataset.a==='tog'){acts.tog(t.dataset);save();render()}
+document.addEventListener('change',async ev=>{const t=ev.target;if(!ED&&t.dataset.a!=='tog')return;if(t.dataset.track!==undefined&&M()){M().track=t.value;save();render();return}if(t.dataset.restore!==undefined&&t.files[0]){const f=t.files[0];t.value='';restore(f);return}if(t.dataset.exam!==undefined&&Su()){Su().examDate=t.value;save();render();return}if(t.dataset.a==='tog'){acts.tog(t.dataset);render();return}
 if(t.dataset.up){const[mid,k]=t.dataset.up.split('|');await addFiles([...t.files],holder(mid,k))}});
 ['dragover','dragleave','drop'].forEach(n=>document.addEventListener(n,async ev=>{const c=ev.target.closest&&ev.target.closest('[data-drop]');if(!c)return;if(!ED){ev.preventDefault();return}ev.preventDefault();
 c.classList.toggle('drag',n==='dragover');if(n==='drop'){const[mid,k]=c.dataset.drop.split('|');await addFiles([...ev.dataTransfer.files],holder(mid,k))}}));
 (async()=>{await loadState();render();
-if(FB_READY)onAuthStateChanged(auth,u=>{const ok=!!(u&&u.emailVerified&&u.email&&u.email.toLowerCase()===OWNER_EMAIL.toLowerCase());ED=ok;if(u&&!ok){signOut(auth);flash('Tài khoản này không có quyền chỉnh sửa')}else if(ok)flash('Đã đăng nhập chủ sở hữu');render()});
+if(FB_READY)onAuthStateChanged(auth,async u=>{U=u&&u.emailVerified?u:null;ED=!!(U&&U.email&&U.email.toLowerCase()===OWNER_EMAIL.toLowerCase());await loadP();render();if(ED)flash('Đã đăng nhập chủ sở hữu');else if(U)flash('Đã đăng nhập · tiến độ lưu vào tài khoản của bạn')});
 else flash('Chưa cấu hình Firebase — đang chạy dữ liệu mẫu')})();
 </script>
 </body>
