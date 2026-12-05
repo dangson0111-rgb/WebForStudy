@@ -51,12 +51,11 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok)}
 <body>
 <div class="app"><aside><h1>🎓 Roadmap UET</h1><input class="srch" id="q" type="search" placeholder="🔍 Tìm ngành, môn học…" autocomplete="off"><div id="mj"></div><button class="pri" data-a="addMajor" data-own style="width:100%;margin-top:12px">+ Thêm ngành học</button><div class="card" style="padding:12px;margin-top:16px;text-align:center"><div class="emp">⏱ Pomodoro · <span id="pmd">🎯 Học</span></div><div id="pom" style="font-size:30px;font-weight:700;font-variant-numeric:tabular-nums">45:00</div><div class="row" style="justify-content:center"><button id="pgo">Bắt đầu</button><button id="prs">Đặt lại</button></div></div><div class="row" style="margin-top:12px"><button data-a="doBackup" style="flex:1">⬇ Sao lưu</button><label class="btn" data-own style="flex:1;text-align:center">⬆ Khôi phục<input type="file" accept=".json" hidden data-restore></label></div><button id="lk" style="width:100%;margin-top:12px"></button><p class="emp" style="margin-top:12px">Ai cũng xem được. Đăng nhập Google để lưu tiến độ học và nhận chứng nhận hoàn thành lộ trình. Chỉ chủ sở hữu mới chỉnh sửa được nội dung.</p></aside><main id="main"></main></div>
 <div class="st" id="st">Đã lưu ✓</div><div id="layer"></div>
-<footer style="text-align:center;color:#94a3b8;font-size:13px;padding:14px 0">© Sản phẩm của Sonmex.</footer>
 <script type="module">
 import{initializeApp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import{getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signOut}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import{getFirestore,doc,getDoc,setDoc}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
-import{getStorage,ref as sref,uploadBytes,getDownloadURL,deleteObject}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
+import{getStorage,ref as sref,uploadBytesResumable,getDownloadURL,deleteObject}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
 /* ===== CẤU HÌNH FIREBASE — điền theo HUONG_DAN_FIREBASE.md ===== */
 const FIREBASE={  apiKey : "AIzaSyDmhmcHQv7pfp9GlrUssYA4Kqe12NS3tyM" , 
   authDomain : "roadmap-uet.firebaseapp.com" , 
@@ -65,9 +64,11 @@ const FIREBASE={  apiKey : "AIzaSyDmhmcHQv7pfp9GlrUssYA4Kqe12NS3tyM" ,
   messagingSenderId : "960299031848" , 
   appId : "1:960299031848:web:1acd6626bb41586f6a441d"};
 const OWNER_EMAIL='sonsenpai811@gmail.com'; /* email Google của chủ sở hữu — PHẢI trùng với email trong file rules */
+/* Đặt true CHỈ khi project đã nâng lên gói Blaze và bật Storage. false = thêm tài liệu bằng liên kết (Google Drive...) */
+const USE_STORAGE=false;
 let fbApp=null,auth=null,db=null,storage=null;
 const FB_READY=!!(FIREBASE.apiKey&&FIREBASE.projectId&&OWNER_EMAIL);
-if(FB_READY){fbApp=initializeApp(FIREBASE);auth=getAuth(fbApp);db=getFirestore(fbApp);storage=getStorage(fbApp)}
+if(FB_READY){fbApp=initializeApp(FIREBASE);auth=getAuth(fbApp);db=getFirestore(fbApp);if(USE_STORAGE){storage=getStorage(fbApp);storage.maxUploadRetryTime=20000;storage.maxOperationRetryTime=20000}}
 const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S,sel={m:null,s:null},tm,Q='',Y='all',T='all';
@@ -122,8 +123,11 @@ const i=$('#qi');i&&(i.focus(),i.select());const end=v=>{l.innerHTML='';r(v)};
 $('#qc').onclick=()=>end(null);$('#qo').onclick=()=>end(input?i.value.trim()||null:true);i&&(i.onkeydown=e=>{if(e.key==='Enter')$('#qo').click();if(e.key==='Escape')end(null)})})}
 function ids(o){const a=[];(function w(x){if(Array.isArray(x))x.forEach(w);else if(x&&typeof x==='object')Object.values(x).forEach(w);else if(typeof x==='string'&&S.files[x])a.push(x)})(o);return a}
 async function drop(o){for(const f of ids(o)){const m=S.files[f];if(m&&m.path&&ED&&FB_READY){try{await deleteObject(sref(storage,m.path))}catch(e){}}delete S.files[f]}}
-async function addFiles(list,arr){if(!ED||!FB_READY)return;let bad=0;for(const f of list){const id=uid(),path='files/'+id+'_'+f.name.replace(/[^\w.\-]+/g,'_');flash('Đang tải lên '+f.name+'…',1);try{await uploadBytes(sref(storage,path),f,{contentType:f.type||'application/octet-stream'});S.files[id]={name:f.name,size:f.size,type:f.type,path};arr.push(id)}catch(e){bad=1}}save();render();setTimeout(()=>flash(bad?'Có file tải lên thất bại (quá giới hạn hoặc không có quyền)':'Đã tải lên ☁'),400)}
-async function view(id,dl){const m=S.files[id];if(!m||!FB_READY)return;let u;try{u=await getDownloadURL(sref(storage,m.path))}catch(e){flash('Không mở được file — có thể cần đăng nhập');return}
+const upErr=c=>/unauthorized|unauthenticated/.test(c)?'không có quyền — hãy dán Rules cho Storage và đăng nhập đúng email owner':/retry-limit|unknown|bucket|object-not-found|network/.test(c)?'không kết nối được bucket — hãy bật Storage (Build → Storage → Get started) và kiểm tra storageBucket':/quota/.test(c)?'hết dung lượng Storage':c;
+function upOne(path,f){return new Promise((res,rej)=>{const t=uploadBytesResumable(sref(storage,path),f,{contentType:f.type||'application/octet-stream'});t.on('state_changed',sn=>flash('Đang tải lên '+f.name+' '+Math.round(sn.bytesTransferred/Math.max(1,sn.totalBytes)*100)+'%',1),rej,()=>res())})}
+async function addFiles(list,arr){if(!ED||!FB_READY||!USE_STORAGE)return;let err='',ok=0;for(const f of list){const id=uid(),path='files/'+id+'_'+f.name.replace(/[^\w.\-]+/g,'_');try{await upOne(path,f);S.files[id]={name:f.name,size:f.size,type:f.type,path};arr.push(id);ok++}catch(e){err=e.code||e.message||'unknown'}}
+if(ok){save();render()}if(err)setTimeout(()=>{flash('Tải lên thất bại: '+upErr(err),1);setTimeout(()=>$('#st').classList.remove('show'),10000)},ok?700:0);else flash('Đã tải lên ☁')}
+async function view(id,dl){const m=S.files[id];if(!m)return;if(m.url){if(/^https?:\/\//i.test(m.url))window.open(m.url,'_blank','noopener,noreferrer');return}if(!FB_READY||!USE_STORAGE)return;let u;try{u=await getDownloadURL(sref(storage,m.path))}catch(e){flash('Không mở được file — có thể cần đăng nhập');return}
 const n=m.name.toLowerCase(),l=$('#layer');
 if(dl||!/\.(pdf|png|jpe?g|gif|webp|svg)$/.test(n)){window.open(u,'_blank');return}
 const body=/\.pdf$/.test(n)?`<iframe src="${u}"></iframe>`:`<img src="${u}">`;
@@ -145,7 +149,7 @@ return`<div class="card"><div class="row"><h3 class="sp">📎 Nguồn học bổ
 function showCert(c){if(!c)return;const l=$('#layer'),tr=c.track==='eng'?'Kỹ thuật':'Công nghệ',d=new Date(c.at).toLocaleDateString('vi-VN');
 l.innerHTML=`<div class="ov"><div class="md" style="width:min(720px,100%);max-height:92vh;overflow:auto"><div class="cert"><div style="font-size:13px;letter-spacing:.2em">ROADMAP UET</div><h2>CHỨNG NHẬN HOÀN THÀNH LỘ TRÌNH TỰ HỌC</h2><div>Chứng nhận rằng</div><div class="nm">${esc(c.name)}</div><div>đã hoàn thành toàn bộ lộ trình học ngành</div><h3 style="font-size:22px;margin:8px 0">${esc(c.major)}</h3><div>Nhóm ngành ${tr} · ${c.subjects} môn học · ${c.modules} module</div><div style="margin-top:14px">Ngày cấp: ${d} · Mã: ${esc(c.id)}</div><small>Chứng nhận tự học do website Roadmap UET cấp dựa trên tiến độ người học tự đánh dấu. Đây không phải văn bằng hay chứng chỉ chính thức của Trường Đại học Công nghệ – ĐHQGHN.</small></div><div class="row noprint" style="margin-top:14px"><span class="sp"></span><button id="cpr">🖨 In / Lưu PDF</button><button class="pri" id="ccl">Đóng</button></div></div></div>`;$('#ccl').onclick=()=>l.innerHTML='';$('#cpr').onclick=()=>window.print()}
 /* ---- render ---- */
-function files(arr,mid,k,label){return`<div class="col" data-drop="${mid}|${k}"><h4>${label}<span class="sp"></span>${ED?`<label class="btn" style="text-transform:none;letter-spacing:0">+ Thêm file<input type="file" multiple hidden data-up="${mid}|${k}"></label>`:''}</h4>${arr.length?arr.map(id=>{const f=S.files[id];return f?`<div class="f"><span class="n" title="${esc(f.name)}">📄 ${esc(f.name)}</span><small>${size(f.size)}</small><button data-a="view" data-id="${id}">Xem</button><button data-a="dl" data-id="${id}">Tải</button>${ED?`<button class="dg" data-a="delf" data-id="${id}" data-h="${mid}|${k}">✕</button>`:''}</div>`:''}).join(''):`<div class="emp">${ED?'Chưa có file — chọn hoặc kéo thả vào đây':'Chưa có file'}</div>`}</div>`}
+function files(arr,mid,k,label){return`<div class="col" data-drop="${mid}|${k}"><h4>${label}<span class="sp"></span>${ED?(USE_STORAGE?`<label class="btn" style="text-transform:none;letter-spacing:0">+ Thêm file<input type="file" multiple hidden data-up="${mid}|${k}"></label>`:'')+`<button data-a="addLink" data-h="${mid}|${k}" style="text-transform:none;letter-spacing:0">+ Thêm liên kết</button>`:''}</h4>${arr.length?arr.map(id=>{const f=S.files[id];return f?`<div class="f"><span class="n" title="${esc(f.name)}">📄 ${esc(f.name)}</span><small>${f.url?'Liên kết':size(f.size)}</small><button data-a="view" data-id="${id}">${f.url?'Mở':'Xem'}</button>${f.url?'':`<button data-a="dl" data-id="${id}">Tải</button>`}${ED?`<button class="dg" data-a="delf" data-id="${id}" data-h="${mid}|${k}">✕</button>`:''}</div>`:''}).join(''):`<div class="emp">${ED?(USE_STORAGE?'Chưa có file — chọn hoặc kéo thả vào đây':'Chưa có tài liệu — bấm “+ Thêm liên kết”'):'Chưa có tài liệu'}</div>`}</div>`}
 function render(){
 const vm=S.majors.filter(m=>hit(m.name)||m.subjects.some(s=>hit(s.name)));
 $('#mj').innerHTML=vm.map(m=>`<div class="mj ${m.id===sel.m?'on':''}" data-a="selM" data-id="${m.id}"><span>📚</span><span class="sp">${esc(m.name)}</span></div>`+(Q?m.subjects.filter(s=>hit(s.name)).map(s=>`<div class="mj sub" data-a="goS" data-m="${m.id}" data-id="${s.id}">↳ ${esc(s.name)}${s.year?' · Năm '+s.year:''}</div>`).join(''):'')).join('')||`<div class="emp">${Q?'Không tìm thấy kết quả':'Chưa có ngành nào'}</div>`;
@@ -179,6 +183,7 @@ async renMo(e){const o=Su().modules.find(x=>x.id===e.id),n=await ask('Đổi tê
 async delMo(e){const o=Su().modules.find(x=>x.id===e.id);if(!await ask(`Xóa module “${o.name}” cùng file bên trong?`,0,'Xóa',false))return;await drop(o);Su().modules=Su().modules.filter(x=>x!==o)},
 tog(e){P.done[e.id]=!P.done[e.id];if(!P.done[e.id])delete P.done[e.id];saveP();return 1},
 login(){$('#lk').click();return 1},
+async addLink(e){const[mid,k]=e.h.split('|'),a=holder(mid,k),t=await ask('Tên tài liệu (vd: Slide bài 1)');if(!t)return;const u=await ask('Liên kết Google Drive, GitHub… (bắt đầu bằng https://)','https://');if(!u)return;if(!/^https?:\/\//i.test(u)){flash('Liên kết phải bắt đầu bằng http:// hoặc https://');return}const id=uid();S.files[id]={name:t,url:u,size:0,type:'link'};a.push(id)},
 async addRes(){const s=Su();if(!s)return;const t=await ask('Tên nguồn học (vd: CS50 trên YouTube)');if(!t)return;const u=await ask('Đường dẫn (bắt đầu bằng https://)','https://');if(!u)return;if(!/^https?:\/\//i.test(u)){flash('Đường dẫn phải bắt đầu bằng http:// hoặc https://');return}(s.res=s.res||[]).push({id:uid(),title:t,url:u})},
 delRes(e){const s=Su();s.res=(s.res||[]).filter(x=>x.id!==e.id)},
 getCert(){const m=M();if(!m)return 1;if(!U){flash('Hãy đăng nhập Google để nhận chứng nhận');return 1}const md=m.subjects.flatMap(x=>x.modules);if(!md.length||!md.every(x=>isDone(x.id))){flash('Chưa hoàn thành hết module của ngành');return 1}
