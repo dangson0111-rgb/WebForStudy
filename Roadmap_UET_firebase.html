@@ -124,18 +124,35 @@ footer{color:var(--mu)!important}
 .mem .f{gap:10px;padding:10px 0}
 @media(max-width:760px){aside{position:static;height:auto;border-right:0}main{padding:18px 16px 56px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== v6: khung chat rộng gấp 3, ô nhập mới, emoji ===== */
+#chat{width:min(1200px,100vw)}
+.msg{max-width:min(88%,780px)}.msg img{max-height:55vh;object-fit:contain}
+.chi{display:block;position:relative;padding:10px 12px 12px}
+.cbx{border:1px solid var(--bd);border-radius:16px;background:var(--bg);cursor:text;padding:4px 6px;transition:.15s}
+.cbx:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px var(--g1)}
+.cbx textarea{display:block;width:100%;border:0;background:transparent;outline:0;border-radius:12px;max-height:40vh;min-height:46px;padding:9px 11px;line-height:1.5;overflow-y:auto;resize:none}
+.ctl{display:flex;align-items:center;gap:6px;padding:2px 2px 4px;cursor:default}
+.ctl button{padding:4px 10px}.hint{font-size:11px;color:var(--mu)}
+@media(max-width:560px){.hint{display:none}}
+.emo{position:absolute;left:12px;bottom:calc(100% - 6px);width:min(380px,calc(100% - 24px));background:var(--sf);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--shh);z-index:5;padding:8px}
+.emo[hidden]{display:none}
+.et{display:flex;gap:4px;border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:6px}
+.et button{flex:1;font-size:18px;padding:3px 0;border-color:transparent;background:transparent;box-shadow:none}.et button.on{background:var(--acs)}
+.eg{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-height:220px;overflow:auto}
+.eg button{font-size:22px;padding:4px 0;border:0;background:transparent;box-shadow:none}.eg button:hover{background:var(--acs);transform:scale(1.15)}
+.mh small.ed{color:inherit;opacity:.7;font-style:italic}
 </style>
 </head>
 <body>
 <div class="app"><aside><h1>🎓 Roadmap UET</h1><input class="srch" id="q" type="search" placeholder="🔍 Tìm ngành, môn học…" autocomplete="off"><div id="mj"></div><button class="pri" data-a="addMajor" data-own style="width:100%;margin-top:12px">+ Thêm ngành học</button><div class="card" style="padding:12px;margin-top:16px;text-align:center"><div class="emp">⏱ Pomodoro · <span id="pmd">🎯 Học</span></div><div id="pom" style="font-size:30px;font-weight:700;font-variant-numeric:tabular-nums">45:00</div><div class="row" style="justify-content:center"><button id="pgo">Bắt đầu</button><button id="prs">Đặt lại</button></div></div><div class="row" style="margin-top:12px"><button data-a="doBackup" style="flex:1">⬇ Sao lưu</button><label class="btn" data-own style="flex:1;text-align:center">⬆ Khôi phục<input type="file" accept=".json" hidden data-restore></label></div><div class="row" id="ur" style="margin-top:12px;display:none"><button id="ubtn" data-a="undo" style="flex:1" title="Ctrl+Z">↶ Hoàn tác</button><button id="rbtn" data-a="redo" style="flex:1" title="Ctrl+Y">↷ Làm lại</button></div><button id="thm" style="width:100%;margin-top:12px"></button><button id="lk" style="width:100%;margin-top:12px"></button><p class="emp" style="margin-top:12px">Ai cũng xem được. Đăng nhập Google để lưu tiến độ học và nhận chứng nhận hoàn thành lộ trình. Nội dung do chủ sở hữu và cộng tác viên được cấp quyền chỉnh sửa.</p></aside><main id="main"></main></div>
 <div class="st" id="st">Đã lưu ✓</div><div id="layer"></div>
 <button id="chb">💬 Chat nhóm <span id="chn" class="cbd"></span></button>
-<div id="chat"><div class="chh"><b>💬 Kênh nội bộ</b><small>Chỉ chủ sở hữu và cộng tác viên thấy kênh này. Không gửi video.</small><button id="cmem" data-own style="display:none" title="Đổi tên cộng tác viên">👥</button><button id="chx">✕</button></div><div id="cpin"></div><div id="cm"></div><div id="csug"></div><div id="crp"></div><div id="cfl"></div><div class="chi"><button id="cat" title="Đính kèm file (tối đa 600 KB, không video)">📎</button><input type="file" id="cfi" hidden><textarea id="cin" rows="1" placeholder="Nhập tin nhắn… gõ @ để nhắc người"></textarea><button class="pri" id="csd">Gửi</button></div></div>
+<div id="chat"><div class="chh"><b>💬 Kênh nội bộ</b><small>Chỉ chủ sở hữu và cộng tác viên thấy kênh này. Không gửi video.</small><button id="cmem" data-own style="display:none" title="Đổi tên cộng tác viên">👥</button><button id="chx">✕</button></div><div id="cpin"></div><div id="cm"></div><div id="csug"></div><div id="crp"></div><div id="cfl"></div><div class="chi"><div id="emo" class="emo" hidden></div><div class="cbx" id="cbx"><textarea id="cin" rows="1" spellcheck="false" placeholder="Nhập tin nhắn… gõ @ để nhắc người"></textarea><div class="ctl"><button id="cat" title="Đính kèm file (tối đa 600 KB, không video)">📎</button><input type="file" id="cfi" hidden><button id="cem" title="Emoji">😊</button><span class="hint">Enter: gửi · Shift+Enter: xuống dòng</span><span class="sp"></span><button class="pri" id="csd">Gửi</button></div></div></div></div>
 <footer style="text-align:center;color:#94a3b8;font-size:13px;padding:14px 0">© Dự án mã nguồn mở của Sonmex.</footer>
 <script type="module">
 import{initializeApp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import{getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signOut}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import{getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,where,addDoc,onSnapshot,orderBy,limit}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import{getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,where,addDoc,updateDoc,onSnapshot,orderBy,limit}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import{getStorage,ref as sref,uploadBytesResumable,getDownloadURL,deleteObject}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
 /* ===== CẤU HÌNH FIREBASE — điền theo HUONG_DAN_FIREBASE.md ===== */
 const FIREBASE={  apiKey : "AIzaSyDmhmcHQv7pfp9GlrUssYA4Kqe12NS3tyM" , 
@@ -291,7 +308,7 @@ async function doUndo(){if(!(ED||EDS.size))return;const en=UNDO.pop();if(!en){fl
 async function doRedo(){if(!(ED||EDS.size))return;const en=REDO.pop();if(!en){flash('Không còn gì để làm lại');return}UNDO.push(en);const ok=await applyEntry(en,'a');updUR();flash(ok?'↷ Đã làm lại':'Một số thay đổi không làm lại được (không đủ quyền)')}
 async function syncMembers(){if(!ED||!FB_READY)return;try{const want=new Set();Object.values(PERMS).forEach(l=>l.forEach(x=>want.add(x)));const q=await getDocs(collection(db,'members')),have=new Set(),del=[];q.forEach(d=>{have.add(d.id);if(!want.has(d.id))del.push(d.id)});for(const em of want)if(!have.has(em))await setDoc(doc(db,'members',em),{email:em,t:Date.now()});for(const id of del)await deleteDoc(doc(db,'members',id))}catch(e){}}
 /* ---- Kênh chat nội bộ (chỉ chủ sở hữu + cộng tác viên) ---- */
-let CHAT=[],CU={},chatUnsub=null,chatOpen=false,chatFile=null,mainUnsub=null,chatReply=null,pinOpen=false;const CHAT_MAX=600*1024;
+let CHAT=[],CU={},chatUnsub=null,chatOpen=false,chatFile=null,mainUnsub=null,chatReply=null,pinOpen=false;const EDIT_MS=3*60*1000,canEdit=m=>!!U&&m.uid===U.uid&&!!m.text&&Date.now()-m.t<EDIT_MS;const CHAT_MAX=600*1024;
 const STAFF=()=>FB_READY&&!!U&&(ED||EDS.size>0);
 const dn=(id,fb)=>((S.aliases||{})[id])||fb||'?';
 const hnd=u=>String(((u._id&&(S.aliases||{})[u._id])||u.name||(u.email||'').split('@')[0]||'user')).replace(/\s+/g,'_');
@@ -311,7 +328,7 @@ function chatRender(){if(!STAFF())return;const lr=lrGet(),me=U.uid;let un=CHAT.f
 const mn=un.filter(m=>m.all||(m.mentions||[]).includes(me)).length,bd=$('#chn');bd.textContent=un.length?(mn?'@'+mn:un.length):'';bd.style.display=un.length?'inline-block':'none';
 if(!chatOpen)return;renderPins();const box=$('#cm'),near=box.scrollHeight-box.scrollTop-box.clientHeight<80;
 box.innerHTML=CHAT.length?CHAT.map(m=>{const mine=m.uid===me,men=!mine&&(m.all||(m.mentions||[]).includes(me)),f=m.file&&/^data:[\w.+\-]+\/[\w.+\-]+;base64,/.test(m.file.data||'')?m.file:null;
-return`<div class="msg ${mine?'me':''} ${men?'mn':''} ${pinned(m.id)?'pn':''}" data-mid="${m.id}"><div class="mh"><b>${esc(dn(m.uid,m.name))}</b><span>${new Date(m.t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</span>${pinned(m.id)?'<span title="Đã ghim">📌</span>':''}<span class="ma"><button data-rp="${m.id}" title="Trả lời">↩ Trả lời</button>${ED?`<button data-pn="${m.id}" title="${pinned(m.id)?'Bỏ ghim':'Ghim'}">${pinned(m.id)?'📍 Bỏ ghim':'📌 Ghim'}</button>`:''}${(mine||ED)?`<button class="dg" data-cd="${m.id}" title="Xóa">🗑</button>`:''}</span></div>${m.reply?`<div class="rq" data-go="${esc(m.reply.id||'')}"><b>↩ ${esc(dn(m.reply.uid,m.reply.name))}</b><span>${m.reply.text?esc(m.reply.text):'📎 Tệp đính kèm'}</span></div>`:''}${m.text?fmtMsg(m.text):''}${f?(String(f.type||'').startsWith('image/')?`<img src="${f.data}" alt="${esc(f.name)}" style="max-width:100%;border-radius:8px;margin-top:6px;display:block">`:'')+`<a class="btn" style="display:inline-block;margin-top:6px" href="${f.data}" download="${esc(f.name)}">📄 ${esc(f.name)} · ${size(f.size||0)}</a>`:''}</div>`}).join(''):'<div class="emp" style="text-align:center">Chưa có tin nhắn. Hãy nói xin chào 👋</div>';
+return`<div class="msg ${mine?'me':''} ${men?'mn':''} ${pinned(m.id)?'pn':''}" data-mid="${m.id}"><div class="mh"><b>${esc(dn(m.uid,m.name))}</b><span>${new Date(m.t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</span>${m.edited?'<small class="ed">(đã sửa)</small>':''}${pinned(m.id)?'<span title="Đã ghim">📌</span>':''}<span class="ma"><button data-rp="${m.id}" title="Trả lời">↩ Trả lời</button>${canEdit(m)?`<button data-ed="${m.id}" title="Sửa trong 3 phút">✎ Sửa</button>`:''}${ED?`<button data-pn="${m.id}" title="${pinned(m.id)?'Bỏ ghim':'Ghim'}">${pinned(m.id)?'📍 Bỏ ghim':'📌 Ghim'}</button>`:''}${(mine||ED)?`<button class="dg" data-cd="${m.id}" title="Xóa">🗑</button>`:''}</span></div>${m.reply?`<div class="rq" data-go="${esc(m.reply.id||'')}"><b>↩ ${esc(dn(m.reply.uid,m.reply.name))}</b><span>${m.reply.text?esc(m.reply.text):'📎 Tệp đính kèm'}</span></div>`:''}${m.text?fmtMsg(m.text):''}${f?(String(f.type||'').startsWith('image/')?`<img src="${f.data}" alt="${esc(f.name)}" style="max-width:100%;border-radius:8px;margin-top:6px;display:block">`:'')+`<a class="btn" style="display:inline-block;margin-top:6px" href="${f.data}" download="${esc(f.name)}">📄 ${esc(f.name)} · ${size(f.size||0)}</a>`:''}</div>`}).join(''):'<div class="emp" style="text-align:center">Chưa có tin nhắn. Hãy nói xin chào 👋</div>';
 if(near||!box.dataset.init){box.scrollTop=box.scrollHeight;box.dataset.init=1}}
 function fileChip(){const e=$('#cfl');e.innerHTML=chatFile?`<div class="f" style="padding:4px 10px"><span class="n">📎 ${esc(chatFile.name)}</span><small>${size(chatFile.size)}</small><button id="cfx">✕</button></div>`:'';const b=$('#cfx');if(b)b.onclick=()=>{chatFile=null;fileChip()}}
 async function chatSend(){if(!STAFF())return;const ta=$('#cin'),text=ta.value.trim();if(!text&&!chatFile)return;if(text.length>2000){flash('Tin nhắn tối đa 2000 ký tự');return}
@@ -369,8 +386,8 @@ c.classList.toggle('drag',n==='dragover');if(n==='drop'){const[mid,k]=c.dataset.
 $('#chb').onclick=()=>{chatOpen=true;$('#chat').style.display='flex';chatRender();setTimeout(()=>$('#cin').focus(),50)};
 $('#chx').onclick=()=>{chatOpen=false;$('#chat').style.display='none';chatRender()};
 $('#csd').onclick=chatSend;
-$('#cin').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();chatSend()}});
-$('#cin').addEventListener('input',e=>{const ta=e.target;ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px';sug()});
+$('#cin').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();chatSend()}});
+$('#cin').addEventListener('input',e=>{const ta=e.target;ta.style.height='auto';ta.style.height=Math.min(Math.round(window.innerHeight*.4),ta.scrollHeight)+'px';sug()});
 $('#csug').onclick=e=>{const b=e.target.closest('[data-sg]');if(!b)return;const ta=$('#cin'),pos=ta.selectionStart,v=ta.value,before=v.slice(0,pos).replace(/@([^\s@]*)$/,'@'+b.dataset.sg+' ');ta.value=before+v.slice(pos);ta.focus();ta.selectionStart=ta.selectionEnd=before.length;$('#csug').innerHTML=''};
 $('#cat').onclick=()=>$('#cfi').click();
 $('#cfi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.type.startsWith('video/')||/\.(mp4|mov|avi|mkv|webm|m4v|wmv|flv|mpe?g|3gp)$/i.test(f.name)){flash('Kênh chat không cho gửi video');return}if(f.size>CHAT_MAX){flash('File quá lớn (tối đa '+size(CHAT_MAX)+'). Hãy đưa lên Google Drive rồi dán link vào tin nhắn.');return}const r=new FileReader();r.onload=()=>{chatFile={name:f.name,type:f.type||'application/octet-stream',size:f.size,data:r.result};fileChip()};r.readAsDataURL(f)};
@@ -393,10 +410,46 @@ l.querySelectorAll('[data-rst]').forEach(b=>b.onclick=()=>{delete (S.aliases||{}
 $('#cmem').onclick=openMembers;
 $('#chat').addEventListener('click',e=>{const t=e.target;let b;
 if(b=t.closest('[data-rp]')){const m=CHAT.find(x=>x.id===b.dataset.rp);if(m){chatReply={id:m.id,uid:m.uid||'',name:m.name||'',text:(m.text||'').slice(0,140)};replyChip();$('#cin').focus()}return}
+if(b=t.closest('[data-ed]')){editMsg(b.dataset.ed);return}
 if(b=t.closest('[data-pn]')){togglePin(b.dataset.pn);return}
 if(b=t.closest('[data-unpin]')){togglePin(b.dataset.unpin);return}
 if(t.closest('[data-ptoggle]')){pinOpen=!pinOpen;renderPins();return}
 if(b=t.closest('[data-go]'))goMsg(b.dataset.go)});
+/* ---- v6: sửa tin nhắn trong 3 phút ---- */
+function parseMent(text){const hs={};Object.entries(CU).forEach(([id,u])=>{hs[hnd(u).toLowerCase()]=id});const mentions=[];let all=false;(text.match(/@[^\s@]+/g)||[]).forEach(tk=>{const h=tk.slice(1).toLowerCase();if(h==='all')all=true;else if(hs[h]&&!mentions.includes(hs[h]))mentions.push(hs[h])});return{mentions,all}}
+function editMsg(id){const m=CHAT.find(x=>x.id===id);if(!m||!canEdit(m)){flash('Đã quá 3 phút — không thể sửa tin nhắn này');chatRender();return}
+const l=$('#layer');l.innerHTML=`<div class="ov"><div class="md" style="width:min(640px,100%)"><div class="row"><h3 class="sp">✎ Sửa tin nhắn</h3><span class="badge" id="ect"></span></div><textarea class="note" id="eti" style="min-height:120px;margin-top:12px"></textarea><div class="row" style="margin-top:12px"><small class="emp">Ctrl+Enter để lưu</small><span class="sp"></span><button id="ecc">Hủy</button><button class="pri" id="eco">Lưu</button></div></div></div>`;
+const ta=$('#eti'),ct=$('#ect');ta.value=m.text;ta.focus();ta.selectionStart=ta.selectionEnd=ta.value.length;
+let iv=null;const end=()=>{clearInterval(iv);l.innerHTML=''};
+const tick=()=>{const left=Math.ceil((m.t+EDIT_MS-Date.now())/1000);if(left<=0){end();flash('Đã hết 3 phút sửa tin nhắn');chatRender();return}ct.textContent='⏳ còn '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
+tick();iv=setInterval(tick,500);
+$('#ecc').onclick=end;
+$('#eco').onclick=async()=>{const t=ta.value.trim();if(!t){flash('Tin nhắn không được để trống');return}if(t.length>2000){flash('Tin nhắn tối đa 2000 ký tự');return}
+if(!canEdit(m)){end();flash('Đã quá 3 phút — không thể sửa tin nhắn này');chatRender();return}if(t===m.text){end();return}
+const pm=parseMent(t);if(m.reply&&m.reply.uid&&m.reply.uid!==U.uid&&!pm.mentions.includes(m.reply.uid))pm.mentions.push(m.reply.uid);
+$('#eco').disabled=true;
+try{await updateDoc(doc(db,'chat',id),{text:t,mentions:pm.mentions,all:pm.all,edited:true,editedAt:Date.now()});end();flash('Đã sửa tin nhắn');
+if(ED&&pinned(id)){const p=S.pins.find(x=>x.id===id);if(p){p.text=t.slice(0,300);save('main')}}}
+catch(e){$('#eco').disabled=false;flash('Không sửa được — hãy cập nhật Rules Firestore để tác giả được sửa tin trong 3 phút',1);setTimeout(()=>$('#st').classList.remove('show'),9000)}};
+ta.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('#eco').click()}if(e.key==='Escape')end()}}
+setInterval(()=>{if(!chatOpen||!U)return;const n=Date.now();if(CHAT.some(m=>m.uid===U.uid&&m.text&&n-m.t>=EDIT_MS&&n-m.t<EDIT_MS+12000))chatRender()},5000);
+/* ---- v6: emoji + bấm đâu trong ô nhập cũng gõ được ---- */
+const EMO=[['😀','😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😋 😛 😜 🤪 🤗 🤭 🤫 🤔 😐 😑 😶 🙄 😏 😬 😌 😔 😪 😴 😷 🤒 🥵 🥶 🤯 🤠 🥳 😎 🤓 😕 😟 🙁 😮 😲 😳 🥺 😦 😨 😰 😢 😭 😱 😖 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 💀 🤡 👻 🤖'],
+['👍','👍 👎 👌 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✋ 🤚 🖐 🖖 👋 🤝 🙏 👏 🙌 👐 💪 ✍️ 🫶 🫡 🫰 🤌 🤷 🤦 🙇 💁 🙆 🙋'],
+['❤️','❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💯 💢 💥 💫 💦 💤 🔥 ✨ ⭐ 🌟 🎉 🎊 🎈 🎁 🏆 🥇'],
+['📚','📚 📖 📝 ✏️ 🖊 📒 📓 📎 📌 📍 📅 📆 ⏰ ⏳ 💡 🔍 💻 🖥 ⌨️ 🖱 📱 🎧 🔧 ⚙️ 🧪 🔬 📐 📏 🧮 🎓 🏫 ✅ ❌ ❓ ❗ ⚠️ 🚀 📈 📊 🔔'],
+['🐶','🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🙈 🙉 🙊 🐔 🐧 🐦 🦄 🐝 🦋 🐢 🐙 🐬 🐳 🌸 🌻 🌲 🍀 🌈 ☀️ 🌙 ⛅ ☔ ❄️'],
+['🍜','🍜 🍕 🍔 🍟 🌭 🍿 🍣 🍙 🍚 🍞 🥐 🧀 🍳 🥗 🍎 🍌 🍉 🍓 🍒 🥑 🍫 🍩 🍪 🎂 ☕ 🍵 🧋 🥤 🍺 🍻']].map(x=>[x[0],x[1].split(' ')]);
+let emoTab=1;const emoRecent=()=>{try{return JSON.parse(localStorage.getItem('uet_emo_recent'))||[]}catch(e){return[]}};
+function emoRender(){const T=[['🕘',emoRecent()]].concat(EMO);if(emoTab===0&&!T[0][1].length)emoTab=1;const cur=T[emoTab]||T[1];
+$('#emo').innerHTML=`<div class="et">${T.map((x,i)=>`<button data-et="${i}" class="${i===emoTab?'on':''}" title="${i?'':'Dùng gần đây'}">${x[0]}</button>`).join('')}</div><div class="eg">${cur[1].map(c=>`<button data-e="${c}">${c}</button>`).join('')||'<div class="emp">Chưa có</div>'}</div>`}
+function emoPut(c){const ta=$('#cin');ta.setRangeText(c,ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus();
+try{const r=[c].concat(emoRecent().filter(x=>x!==c)).slice(0,16);localStorage.setItem('uet_emo_recent',JSON.stringify(r))}catch(e){}}
+$('#cem').onclick=()=>{const e=$('#emo');e.hidden=!e.hidden;if(!e.hidden)emoRender()};
+$('#emo').addEventListener('click',e=>{const t=e.target.closest('[data-et]'),c=e.target.closest('[data-e]');if(t){emoTab=+t.dataset.et;emoRender()}else if(c)emoPut(c.dataset.e)});
+document.addEventListener('click',e=>{if(!e.target.closest('#emo,#cem'))$('#emo').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#emo').hidden=true});
+$('#cbx').addEventListener('mousedown',e=>{if(e.target.closest('button,input,a'))return;if(e.target!==$('#cin')){e.preventDefault();const ta=$('#cin');ta.focus();ta.selectionStart=ta.selectionEnd=ta.value.length}});
 /* ---- giao diện sáng / tối ---- */
 const THEMES=['auto','light','dark'],TL={auto:'🌗 Giao diện: Tự động',light:'☀️ Giao diện: Sáng',dark:'🌙 Giao diện: Tối'};
 const thGet=()=>{try{return localStorage.getItem('uet_theme')||'auto'}catch(e){return'auto'}};
