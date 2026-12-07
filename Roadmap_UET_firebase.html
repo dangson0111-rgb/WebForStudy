@@ -169,6 +169,37 @@ footer{color:var(--mu)!important}
 @media(min-width:761px){
 #chat{position:fixed!important;top:0;right:0;bottom:0;height:auto!important;width:var(--chw,380px)!important;align-self:auto;z-index:45!important;border-left:1px solid var(--bd)!important;box-shadow:-12px 0 40px -12px rgba(0,0,0,.35)!important}
 #rsz{position:fixed!important;top:0;bottom:0;right:var(--chw,380px);height:auto!important;z-index:46}}
+
+/* ===== v14: minimal Matrix access gate ===== */
+#gate.gate-shell{position:fixed!important;inset:0!important;z-index:99999!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;padding:20px!important;background:#020704!important;color:#eaffef!important;text-align:center!important;font-family:Inter,system-ui,sans-serif!important;isolation:isolate}
+#gate .gate-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at center,rgba(0,70,24,.24),transparent 62%),#020704}
+#gate .matrix-rain{position:absolute;inset:0;display:flex;justify-content:space-around;overflow:hidden;opacity:.52;pointer-events:none;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 82%,transparent)}
+#gate .matrix-col{position:relative;top:-120%;width:2.5%;color:#00ff62;font:500 clamp(12px,1.2vw,17px)/1.45 ui-monospace,Consolas,monospace;white-space:pre;overflow-wrap:anywhere;text-shadow:0 0 7px rgba(0,255,80,.75);animation:matrixFall var(--dur) linear infinite;animation-delay:var(--delay)}
+#gate .gate-wrap{position:relative;z-index:2;width:min(100%,520px);padding:34px 28px;border:1px solid rgba(0,255,90,.24);border-radius:14px;background:rgba(2,10,5,.86);box-shadow:0 0 45px rgba(0,255,70,.10),inset 0 0 30px rgba(0,255,70,.025);backdrop-filter:blur(5px)}
+#gate .gate-brand{margin-bottom:8px;color:#8affad;font:700 11px ui-monospace,Consolas,monospace;letter-spacing:.24em;text-shadow:0 0 12px rgba(0,255,90,.45)}
+#gate .gate-site-name{margin:0 0 22px;color:#f0fff4;font-size:clamp(30px,5.4vw,46px);font-weight:850;line-height:1.05;letter-spacing:-.055em;text-shadow:0 0 24px rgba(0,255,90,.22)}
+#gate .gate-site-name span{color:#00ff65}
+#gate .gate-lock{display:flex;align-items:center;justify-content:center;width:76px;height:76px;margin:0 auto 20px;border:1px solid rgba(0,255,90,.55);border-radius:20px;background:linear-gradient(145deg,rgba(0,70,25,.75),rgba(0,15,7,.92));color:#00ff65;font-size:38px;line-height:1;box-shadow:0 0 22px rgba(0,255,80,.16),inset 0 0 18px rgba(0,255,80,.08);animation:lockPulse 2.8s ease-in-out infinite}
+#gate .gate-lock:before{content:"";position:absolute;inset:auto;width:94px;height:94px;border:1px solid rgba(0,255,90,.16);border-radius:25px;animation:lockRing 4s linear infinite;pointer-events:none}
+@keyframes lockPulse{0%,100%{transform:translateY(0);box-shadow:0 0 18px rgba(0,255,80,.12),inset 0 0 18px rgba(0,255,80,.06)}50%{transform:translateY(-3px);box-shadow:0 0 30px rgba(0,255,80,.28),inset 0 0 22px rgba(0,255,80,.12)}}
+@keyframes lockRing{to{transform:rotate(360deg)}}
+#gate .gate-kicker{margin-bottom:12px;color:#00d957;font:11px ui-monospace,Consolas,monospace;letter-spacing:.16em}
+#gate .gate-title{margin:0;color:#eaffef;font-size:clamp(24px,4vw,32px);font-weight:750;line-height:1.25;letter-spacing:-.03em}
+#gate .gate-desc{max-width:430px;margin:13px auto 0;color:#b2c9b8;font-size:14px;line-height:1.7}
+#gate .gate-email{color:#6dff9b;font-weight:650;overflow-wrap:anywhere}
+#gate .gate-status{margin:19px auto 0;color:#62e98b;font:11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.04em}
+#gate .gate-actions{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin-top:22px}
+#gate .gate-actions button{min-height:40px;padding:9px 17px;border:1px solid rgba(0,255,90,.38);border-radius:7px;background:rgba(0,55,20,.72);color:#dffff0;font:600 13px Inter,system-ui,sans-serif;box-shadow:none;transition:.2s}
+#gate .gate-actions button:hover{border-color:#00ff62;color:#fff;box-shadow:0 0 18px rgba(0,255,80,.18)}
+#gate .gate-actions button.gate-primary{border-color:#00d957;background:#00a83f;color:#001b09}
+#gate .gate-foot{margin-top:22px;color:#588568;font:10px ui-monospace,Consolas,monospace;letter-spacing:.08em}
+#gate .gate-foot span:last-child{display:none}
+#gate .gate-divider,#gate .gate-code{display:none}
+@keyframes matrixFall{0%{transform:translateY(0);opacity:0}8%{opacity:.85}85%{opacity:.7}100%{transform:translateY(230vh);opacity:0}}
+@media(max-width:520px){#gate .gate-wrap{padding:28px 18px}#gate .gate-brand{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#gate .matrix-col{animation:none!important;opacity:.2!important}}
+
+
 </style>
 </head>
 <body>
@@ -592,16 +623,42 @@ if(U){try{if((await getDoc(doc(db,'bans',em))).exists())return setAcc('banned')}
 if(STAFF()||!SITE.locked)return setAcc('ok');
 if(U){try{if((await getDoc(doc(db,'allow',em))).exists())return setAcc('ok')}catch(e){}}
 return setAcc('locked')}
-async function gateRender(){const g=$('#gate');if(!g)return;const em=U?(U.email||'').toLowerCase():'';let h='<div style="max-width:460px;line-height:1.5">';
-if(ACC==='pending')h+='<p>Đang kiểm tra quyền truy cập…</p>';
-else if(ACC==='banned')h+=`<div style="font-size:48px">⛔</div><h2>Tài khoản bị chặn</h2><p>Email <b>${esc(em)}</b> đã bị chặn truy cập web này.</p><button id="gout">Đăng xuất</button>`;
-else{h+=`<div style="font-size:48px">🚧</div><h2>Web đang trong quá trình phát triển</h2><p>${esc(SITE.msg||'Hiện chỉ cộng tác viên và người được duyệt mới xem được nội dung. Vui lòng quay lại sau.')}</p>`;
-if(!U)h+='<button class="pri" id="gin">Đăng nhập Google</button>';
-else{let rq=false;try{rq=(await getDoc(doc(db,'requests',em))).exists()}catch(e){}
-h+=`<p>Đang đăng nhập: <b>${esc(em)}</b></p>`+(rq?'<p>✅ Đã gửi yêu cầu, vui lòng chờ chủ web duyệt.</p>':'<button class="pri" id="greq">📨 Xin quyền truy cập</button> ')+'<button id="grl">🔄 Kiểm tra lại</button> <button id="gout">Đăng xuất</button>'}}
-g.innerHTML=h+'</div>';const q=i=>g.querySelector(i);
-if(q('#gin'))q('#gin').onclick=()=>$('#lk').click();if(q('#gout'))q('#gout').onclick=()=>$('#lk').click();if(q('#grl'))q('#grl').onclick=()=>location.reload();
-if(q('#greq'))q('#greq').onclick=async()=>{try{await setDoc(doc(db,'requests',em),{email:em,name:U.displayName||'',t:Date.now()});gateRender()}catch(e){flash('Không gửi được yêu cầu')}}}
+async function gateRender(){
+const g=$('#gate');if(!g)return;
+g.classList.add('gate-shell');
+const em=U?(U.email||'').toLowerCase():'';
+let title='Web đang trong quá trình phát triển',desc=SITE.msg||'Hệ thống hiện chỉ dành cho cộng tác viên và tài khoản đã được chủ website phê duyệt. Vui lòng đăng nhập hoặc gửi yêu cầu truy cập.',symbol='⌑',status='ACCESS CONTROL / RESTRICTED',statusColor='';
+let actions='';
+if(ACC==='pending'){
+ title='Đang xác minh quyền truy cập';desc='Hệ thống đang kiểm tra trạng thái tài khoản và quyền truy cập của bạn. Quá trình này có thể mất vài giây.';symbol='◌';status='AUTHENTICATION / VERIFYING';
+}else if(ACC==='banned'){
+ title='Tài khoản không được phép truy cập';desc=`Email <span class="gate-email">${esc(em)}</span> hiện đã bị chặn khỏi website này. Nếu bạn cho rằng đây là nhầm lẫn, hãy liên hệ quản trị viên.`;symbol='⊘';status='SECURITY POLICY / ACCESS DENIED';
+ actions='<button id="gout">Đăng xuất</button>';
+}else if(!U){
+ actions='<button class="gate-primary" id="gin">↗ &nbsp; Đăng nhập bằng Google</button>';
+}else{
+ let rq=false;try{rq=(await getDoc(doc(db,'requests',em))).exists()}catch(e){}
+ desc=`Bạn đang đăng nhập bằng <span class="gate-email">${esc(em)}</span>. `+(rq?'Yêu cầu truy cập của bạn đã được gửi. Vui lòng chờ quản trị viên xét duyệt.':'Tài khoản chưa nằm trong danh sách được cấp quyền. Bạn có thể gửi yêu cầu để quản trị viên xem xét.');
+ status=rq?'REQUEST / PENDING REVIEW':'IDENTITY / VERIFIED · PERMISSION / REQUIRED';
+ actions=(rq?'<span class="gate-status" style="margin:0;color:#8de3bb">✓ Yêu cầu đã được gửi · Đang chờ duyệt</span>':'<button class="gate-primary" id="greq">✉ &nbsp; Xin quyền truy cập</button>')+'<button id="grl">↻ &nbsp; Kiểm tra lại</button><button id="gout">Đăng xuất</button>';
+}
+const matrixChars='01アイウエオカキクケコサシスセソタチツテトナニヌネノ<>[]{}#$%';
+const rain=Array.from({length:42},(_,i)=>{let t='';for(let j=0;j<24;j++)t+=matrixChars[Math.floor(Math.random()*matrixChars.length)]+'\n';return `<div class="matrix-col" style="--dur:${8+Math.random()*13}s;--delay:${-Math.random()*20}s">${t}</div>`}).join('');
+g.innerHTML=`<div class="gate-bg" aria-hidden="true"><div class="matrix-rain">${rain}</div></div>
+<div class="gate-wrap"><div class="gate-brand">&gt; DIGITAL LEARNING PLATFORM</div>
+<h1 class="gate-site-name">ROADMAP <span>UET</span></h1>
+<div class="gate-lock" aria-hidden="true">🔒</div>
+<div class="gate-kicker">SYSTEM SECURITY · UET NETWORK</div>
+<h2 class="gate-title">${title}</h2><p class="gate-desc">${desc}</p>
+<div class="gate-status">[ ${status} ]</div>
+<div class="gate-actions">${actions}</div>
+<div class="gate-foot">FIREBASE AUTHENTICATION · SECURE SESSION</div></div>`;
+const q=i=>g.querySelector(i);
+if(q('#gin'))q('#gin').onclick=()=>$('#lk').click();
+if(q('#gout'))q('#gout').onclick=()=>$('#lk').click();
+if(q('#grl'))q('#grl').onclick=()=>location.reload();
+if(q('#greq'))q('#greq').onclick=async()=>{try{await setDoc(doc(db,'requests',em),{email:em,name:U.displayName||'',t:Date.now()});gateRender()}catch(e){flash('Không gửi được yêu cầu')}}
+}
 async function openAccess(){if(!ED)return;await loadSite();const l=$('#layer'),al=[],bn=[],rq=[];
 try{const r=await Promise.all(['allow','bans','requests'].map(n=>getDocs(collection(db,n))));r[0].forEach(d=>al.push(d.data()));r[1].forEach(d=>bn.push(d.data()));r[2].forEach(d=>rq.push(d.data()))}catch(e){flash('Không đọc được — kiểm tra Rules Firestore (allow, bans, requests, config)');return}
 const f=t=>t?new Date(t).toLocaleString('vi-VN'):'',row=(v,b,sub)=>`<div class="f"><span class="n" style="white-space:normal">${esc(v.email||'')}${sub?`<br><small>${esc(sub)}</small>`:''}</span><span>${b}</span></div>`,bt=(a,e,t)=>`<button data-ac="${a}" data-em="${esc(e)}">${t}</button>`;
