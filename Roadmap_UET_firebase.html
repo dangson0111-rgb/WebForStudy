@@ -655,7 +655,7 @@ if(ACC==='pending'){
  let rq=false;try{rq=(await getDoc(doc(db,'requests',em))).exists()}catch(e){}
  desc=`Bạn đang đăng nhập bằng <span class="gate-email">${esc(em)}</span>. `+(rq?'Yêu cầu truy cập của bạn đã được gửi. Vui lòng chờ quản trị viên xét duyệt.':'Tài khoản chưa nằm trong danh sách được cấp quyền. Bạn có thể gửi yêu cầu để quản trị viên xem xét.');
  status=rq?'REQUEST / PENDING REVIEW':'IDENTITY / VERIFIED · PERMISSION / REQUIRED';
- actions=(rq?'<span class="gate-status" style="margin:0;color:#8de3bb">✓ Yêu cầu đã được gửi · Đang chờ duyệt</span>':'<button class="gate-primary" id="greq">✉ &nbsp; Xin quyền truy cập</button>')+'<button id="grl">↻ &nbsp; Kiểm tra lại</button><button id="gout">Đăng xuất</button>';
+ actions=(rq?'<span class="gate-status" style="margin:0;color:#8de3bb">✓ Yêu cầu đã được gửi · Đang chờ duyệt</span>':'<button class="gate-primary" id="greq">✉ &nbsp; Xin quyền truy cập</button>')+'<button id="gout">Đăng xuất</button>';
 }
 const matrixChars='01アイウエオカキクケコサシスセソタチツテトナニヌネノ<>[]{}#$%';
 const rain=Array.from({length:42},(_,i)=>{let t='';for(let j=0;j<24;j++)t+=matrixChars[Math.floor(Math.random()*matrixChars.length)]+'\n';return `<div class="matrix-col" style="--dur:${8+Math.random()*13}s;--delay:${-Math.random()*20}s">${t}</div>`}).join('');
@@ -671,7 +671,6 @@ g.innerHTML=`<div class="gate-bg" aria-hidden="true"><div class="matrix-rain">${
 const q=i=>g.querySelector(i);
 if(q('#gin'))q('#gin').onclick=()=>$('#lk').click();
 if(q('#gout'))q('#gout').onclick=()=>$('#lk').click();
-if(q('#grl'))q('#grl').onclick=()=>location.reload();
 if(q('#greq'))q('#greq').onclick=async()=>{try{await setDoc(doc(db,'requests',em),{email:em,name:U.displayName||'',t:Date.now()});gateRender()}catch(e){flash('Không gửi được yêu cầu')}}
 }
 async function openAccess(){if(!ED)return;await loadSite();const l=$('#layer'),al=[],bn=[],rq=[];
