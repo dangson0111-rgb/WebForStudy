@@ -200,6 +200,7 @@ footer{color:var(--mu)!important}
 @media(prefers-reduced-motion:reduce){#gate .matrix-col{animation:none!important;opacity:.2!important}}
 
 
+.fzb{background:var(--acs);color:var(--ac)}
 </style>
 </head>
 <body>
@@ -266,8 +267,8 @@ const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(
 const hit=t=>!Q||norm(t).includes(norm(Q));
 function tabsHTML(m){const all=hit(m.name)?m.subjects:m.subjects.filter(s=>hit(s.name)),list=all.filter(s=>(Y==='all'||(s.year||0)===Y)&&(T==='all'||(s.term||0)===T));
 const chips=[['all','Tất cả'],[1,'Năm 1'],[2,'Năm 2'],[3,'Năm 3'],[4,'Năm 4'],[0,'Chưa phân']].map(([v,l])=>`<button class="chip ${Y===v?'on':''}" data-a="setY" data-y="${v}">${l}</button>`).join('');const tch=[['all','Mọi kỳ'],[1,'Kỳ 1'],[2,'Kỳ 2']].map(([v,l])=>`<button class="chip ${T===v?'on':''}" data-a="setT" data-y="${v}">${l}</button>`).join('');
-const tab=x=>`<div class="tab ${x.id===sel.s?'on':''}" data-a="selS" data-id="${x.id}">${x.link?'🔗 ':''}${esc(x.name)}${pdot(sel.m,x.id)}</div>`;
-const g=[1,2,3,4,0].flatMap(y=>[1,2,0].map(t=>{const a=list.filter(s=>(s.year||0)===y&&(s.term||0)===t);return a.length?`<div class="yg"><span class="yl">${y?'Năm '+y:'Chưa phân năm'}${t?' · Kỳ '+t:''}</span>${a.map(tab).join('')}</div>`:''})).join('');
+const tab=x=>`<div class="tab ${x.id===sel.s?'on':''}" data-a="selS" data-id="${x.id}">${x.link?'🔗 ':''}${fzI(m,x)}${esc(x.name)}${pdot(sel.m,x.id)}</div>`;
+const g=[1,2,3,4,0].flatMap(y=>[1,2,0].map(t=>{const a=list.filter(s=>(s.year||0)===y&&(s.term||0)===t);return a.length?`<div class="yg"><span class="yl">${y?'Năm '+y:'Chưa phân năm'}${t?' · Kỳ '+t:''}${(m.frozenTerms||{})[y+'-'+t]?' 🧊':''}</span>${ED&&y&&t?`<button data-a="fzTerm" data-y="${y}" data-t="${t}" title="Chỉ chủ sở hữu thấy nút này">${(m.frozenTerms||{})[y+'-'+t]?'🔓 Mở khóa kỳ':'🔒 Khóa kỳ'}</button>`:''}${a.map(tab).join('')}</div>`:''})).join('');
 return`<div class="chips">${chips}<span style="width:12px"></span>${tch}</div><div class="tabs">${g||'<span class="emp">Không có môn phù hợp</span>'}${EM?'<button data-a="addS">+ Môn học</button><button data-a="addTpl">📑 Môn từ mẫu</button><button data-a="linkS" title="Dùng chung một môn đã có ở ngành khác">🔗 Liên kết môn</button><button data-a="cpTerm">📋 Sao chép kỳ</button>':''}</div>`}
 const dirty=new Set();
 function mainJson(){return JSON.stringify({intro:S.intro||'',contrib:S.contrib||'',aliases:S.aliases||{},pins:S.pins||[]})}
@@ -285,7 +286,7 @@ return{majors:[{id:uid(),files:{},ord:0,name:'Trí tuệ nhân tạo',subjects:[
 /* ---- chế độ chỉ xem / chỉnh sửa (quyền thật do Firebase rules kiểm soát) ---- */
 let ED=false;
 const VIEW_OK=['emb','lkTake','lkRel','lkReq','lkAns','lkForce','selM','selS','goS','setY','setT','doBackup','tog','view','dl','getCert','viewCert','login','undo','redo'];
-const OWNER_ACTS=['addMajor','delM','addEditor','delEditor'],NOSAVE=['selM','selS'];
+const OWNER_ACTS=['addMajor','delM','addEditor','delEditor','fzSub','fzTerm'],NOSAVE=['selM','selS'];
 function applyMode(){document.querySelectorAll('[data-own]').forEach(e=>e.style.display=ED?'':'none');const b=$('#lk');if(b)b.textContent=ED?'🔓 Chủ sở hữu · Đăng xuất':U?'👤 '+(U.displayName||U.email)+' · Đăng xuất':'🔒 Đăng nhập Google để lưu tiến độ';updUR()}
 /* ---- helpers ---- */
 const M=()=>S.majors.find(x=>x.id===sel.m),Su=()=>M()&&M().subjects.find(x=>x.id===sel.s);
@@ -358,11 +359,11 @@ h+=`<div class="row"><h3 class="sp">🔗 ${esc(s.name)}</h3><div class="bar"><i 
 EM=false;
 h+=sm.modules.map(x=>`<div class="card ${isDone(x.id)?'done':''}"><div class="row"><input type="checkbox" data-a="tog" data-id="${x.id}" ${isDone(x.id)?'checked':''}><h3 class="mn sp">${esc(x.name)}</h3></div><div class="cols">${files(x.theory,x.id,'theory','Lý thuyết')}${files(x.ex,x.id,'ex','Bài tập')}</div>${x.note?`<textarea class="note" readonly>${esc(x.note)}</textarea>`:''}</div>`).join('');
 h+=`${resHTML(sm)}<div class="card"><div class="row"><h3 class="sp">Ôn thi</h3></div><div class="cols">${files(sm.exams,'-','exams','Đề thi')}${files(sm.practice,'-','practice','Đề luyện')}</div></div>`;EM=em0}}
-else if(s){const d=s.modules.filter(x=>isDone(x.id)).length,p=s.modules.length?Math.round(d/s.modules.length*100):0;
+else if(s){const emF=EM;if(!ED&&isFrozen(m,s))EM=false;const d=s.modules.filter(x=>isDone(x.id)).length,p=s.modules.length?Math.round(d/s.modules.length*100):0;
 const ui=usedIn(s.id);if(ui.length)h+=`<div class="card" style="padding:8px 12px"><small>🔗 Môn này được dùng chung ở: ${ui.map(u=>esc(u.m.name)+(u.s.year?' (Năm '+u.s.year+(u.s.term?' · Kỳ '+u.s.term:'')+')':'')).join(', ')}</small></div>`;
-h+=`<div class="row"><h3 class="sp">${esc(s.name)}</h3><div class="bar"><i style="width:${p}%"></i></div><small>${d}/${s.modules.length} module</small>${EM?`<button data-a="yrS">${s.year?'Năm '+s.year:'Chưa phân năm'}${s.term?' · Kỳ '+s.term:''} ✎</button>`:`<span class="badge">${s.year?'Năm '+s.year:'Chưa phân năm'}${s.term?' · Kỳ '+s.term:''}</span>`}${examBadge(s)}${EM?`<input type="number" class="dt" data-exam min="2000" max="2100" step="1" placeholder="yyyy" style="width:84px" value="${exY(s)||''}" title="Năm thi"><button data-a="renS">Đổi tên</button><button class="dg" data-a="delS">Xóa môn</button>`:''}</div>`;
+h+=fzBanner(m,s)+`<div class="row"><h3 class="sp">${esc(s.name)}</h3><div class="bar"><i style="width:${p}%"></i></div><small>${d}/${s.modules.length} module</small>${fzBadge(m,s)}${ED?fzBtn(s):''}${EM?`<button data-a="yrS">${s.year?'Năm '+s.year:'Chưa phân năm'}${s.term?' · Kỳ '+s.term:''} ✎</button>`:`<span class="badge">${s.year?'Năm '+s.year:'Chưa phân năm'}${s.term?' · Kỳ '+s.term:''}</span>`}${examBadge(s)}${EM?`<input type="number" class="dt" data-exam min="2000" max="2100" step="1" placeholder="yyyy" style="width:84px" value="${exY(s)||''}" title="Năm thi"><button data-a="renS">Đổi tên</button><button class="dg" data-a="delS">Xóa môn</button>`:''}</div>`;
 h+=s.modules.map(x=>`<div class="card ${isDone(x.id)?'done':''}${EM&&STAFF()&&lkBy(m.id,x.id)?' lkd':''}"><div class="row"><input type="checkbox" data-a="tog" data-id="${x.id}" ${isDone(x.id)?'checked':''}><h3 class="mn sp">${esc(x.name)}</h3>${EM?lkChip(m.id,x):''}${EM?`<button data-a="renMo" data-id="${x.id}">Đổi tên</button><button class="dg" data-a="delMo" data-id="${x.id}">Xóa</button>`:''}</div><div class="cols">${files(x.theory,x.id,'theory','Lý thuyết')}${files(x.ex,x.id,'ex','Bài tập')}</div>${EM?`<textarea class="note" data-note="${x.id}" placeholder="📝 Ghi chú cho module này…">${esc(x.note||'')}</textarea>`:(x.note?`<textarea class="note" readonly>${esc(x.note)}</textarea>`:'')}</div>`).join('');
-h+=`${EM?'<button class="pri" data-a="addMo">+ Thêm module</button>':''}${resHTML(s)}<div class="card${EM&&STAFF()&&lkBy(m.id,'S_'+s.id)?' lkd':''}"><div class="row"><h3 class="sp">Ôn thi</h3>${EM?lkChip(m.id,{id:'S_'+s.id}):''}</div><div class="cols">${files(s.exams,'-','exams','Đề thi')}${files(s.practice,'-','practice','Đề luyện')}</div></div>`}
+h+=`${EM?'<button class="pri" data-a="addMo">+ Thêm module</button>':''}${resHTML(s)}<div class="card${EM&&STAFF()&&lkBy(m.id,'S_'+s.id)?' lkd':''}"><div class="row"><h3 class="sp">Ôn thi</h3>${EM?lkChip(m.id,{id:'S_'+s.id}):''}</div><div class="cols">${files(s.exams,'-','exams','Đề thi')}${files(s.practice,'-','practice','Đề luyện')}</div></div>`;EM=emF}
 else h+=`<div class="card emp">Ngành này chưa có môn học.${EM?' Bấm “+ Môn học”.':''}</div>`;
 $('#main').innerHTML=h;applyMode()}
 /* ---- Hoàn tác / Làm lại (Ctrl+Z / Ctrl+Y) ---- */
@@ -431,7 +432,7 @@ const lkId=(mid,mo)=>mid+'__'+mo;
 const lkInfo=(mid,mo)=>{const L=LK[lkId(mid,mo)];return L&&fresh(L.t)?L:null};
 const lkMine=L=>!!L&&!!U&&(L.uid===U.uid||(L.coop||[]).includes(U.uid));
 const lkBy=(mid,mo)=>{const L=lkInfo(mid,mo);return !!L&&!lkMine(L)};
-const lkOK=mo=>!(FB_READY&&U&&STAFF())||lkMine(lkInfo(sel.m,mo));
+const lkOK=mo=>!frozenNow()&&(!(FB_READY&&U&&STAFF())||lkMine(lkInfo(sel.m,mo)));
 const modKey=mid=>mid==='-'?'S_'+sel.s:mid;
 function render0(){clearTimeout(rt);rt=setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#main')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;render()},200)}
 /* --- presence: chấm xanh --- */
@@ -449,20 +450,20 @@ if(lkMine(L))return`<span class="badge">${g}Đang hợp tác với ${esc(L.uname
 const asked=(L.req||[]).some(r=>r.uid===U.uid);
 return`<span class="badge">${g}${esc(L.uname)} đang sửa</span>`+(asked?'<small>Đã gửi yêu cầu…</small>':`<button data-a="lkReq" data-id="${x.id}" data-t="swap">Xin nhượng quyền</button><button data-a="lkReq" data-id="${x.id}" data-t="coop">Xin hợp tác</button>`)+(ED?`<button class="dg" data-a="lkForce" data-id="${x.id}">Giành quyền</button>`:'')}
 /* --- khóa module (mỗi người một module, không ghi đè nhau) --- */
-async function lkAcquire(mid,mo){if(!(FB_READY&&U&&STAFF()))return true;if(lkMine(lkInfo(mid,mo))){touch(mid,mo);return true}
+async function lkAcquire(mid,mo){if(!ED&&subjFrozen(mid,mo))return false;if(!(FB_READY&&U&&STAFF()))return true;if(lkMine(lkInfo(mid,mo))){touch(mid,mo);return true}
 const ref=doc(db,'locks',lkId(mid,mo));
 try{const ok=await runTransaction(db,async tx=>{const sn=await tx.get(ref),L=sn.exists()?sn.data():null;if(L&&fresh(L.t)&&!lkMine(L))return false;if(L&&fresh(L.t))return true;
 tx.set(ref,{major:mid,mod:mo,uid:U.uid,uname:uname(),t:Date.now(),coop:[],coopN:{},req:[]});return true});
 if(ok){touch(mid,mo);const old=Object.entries(LK).filter(([k,v])=>v.uid===U.uid&&v.major===mid&&v.mod!==mo);if(old.length){clearTimeout(tm);if(dirty.size)await flush();old.forEach(([k,v])=>{deleteDoc(doc(db,'locks',k)).catch(()=>{});const s=MY.get(mid);s&&s.delete(v.mod)})}}
 return ok}catch(e){flash('Không kiểm tra được khóa module — kiểm tra Rules Firestore');return false}}
-function lkDeny(mo){const L=lkInfo(sel.m,mo);flash(L?'Module đang được '+L.uname+' chỉnh sửa — hãy xin nhượng quyền hoặc hợp tác':'Không giành được quyền sửa module này');render()}
+function lkDeny(mo){if(!ED&&subjFrozen(sel.m,mo)){flash(FZMSG);render();return}const L=lkInfo(sel.m,mo);flash(L?'Module đang được '+L.uname+' chỉnh sửa — hãy xin nhượng quyền hoặc hợp tác':'Không giành được quyền sửa module này');render()}
 const MODACT=['renMo','delMo','delf','addLink','editLink'];
 async function modGuard(a,d){if(!MODACT.includes(a))return true;const mo=(a==='renMo'||a==='delMo')?d.id:modKey((d.h||'').split('|')[0]);if(!mo)return true;if(await lkAcquire(sel.m,mo))return true;lkDeny(mo);return false}
 function modAfter(a,d){if(a==='delMo'){if(!MD.has(sel.m))MD.set(sel.m,new Set());MD.get(sel.m).add(d.id)}if(a==='addMo'){const s=Su(),x=s&&s.modules[s.modules.length-1];if(x)touch(sel.m,x.id)}}
 /* --- gộp dữ liệu: chỉ ghi phần module mình giữ, phần còn lại lấy bản mới nhất từ server --- */
 function mergeIn(m,r){const mine=MY.get(m.id)||new Set(),del=MD.get(m.id)||new Set(),rm={},rs={};
 (r.subjects||[]).forEach(s=>{rs[s.id]=s;(s.modules||[]).forEach(x=>rm[x.id]=x)});
-m.subjects.forEach(s=>{const q=rs[s.id];if(!q)return;if(!mine.has('S_'+s.id))['exams','practice','res'].forEach(k=>{if(q[k]!==undefined)s[k]=q[k]});
+if(!ED)m.frozenTerms=r.frozenTerms||{};m.subjects.forEach(s=>{const q=rs[s.id];if(!q)return;if(!ED){if(q.frozen)s.frozen=true;else delete s.frozen;if(q.frozen||(r.frozenTerms||{})[tKey(q)]){Object.keys(s).forEach(k=>{if(!(k in q))delete s[k]});Object.keys(q).forEach(k=>{s[k]=q[k]});return}}if(!mine.has('S_'+s.id))['exams','practice','res'].forEach(k=>{if(q[k]!==undefined)s[k]=q[k]});
 s.modules=s.modules.map(x=>mine.has(x.id)||!rm[x.id]?x:rm[x.id]);
 (q.modules||[]).forEach(x=>{if(!s.modules.some(y=>y.id===x.id)&&!del.has(x.id))s.modules.push(x)})});
 m.files=Object.assign({},r.files||{},m.files||{})}
@@ -507,15 +508,29 @@ if(!ms.length){flash('Chưa có ngành khác nào có môn để liên kết');r
 const so=mid=>(S.majors.find(m=>m.id===mid).subjects.filter(x=>!x.link&&!cur.subjects.some(z=>z.link&&z.link.s===x.id)).map(x=>`<option value="${x.id}">${esc(x.name)}${x.year?' · Năm '+x.year:''}${x.term?' · Kỳ '+x.term:''}</option>`).join(''))||'<option value="">(đã liên kết hết)</option>';
 l.innerHTML=`<div class="ov"><div class="md"><h3>Liên kết môn từ ngành khác</h3><div class="emp" style="margin-top:10px">Ngành</div><select id="lm" class="srch" style="margin:0">${ms.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select><div class="emp" style="margin-top:10px">Môn học</div><select id="ls" class="srch" style="margin:0">${so(ms[0].id)}</select><div class="emp" style="margin-top:10px">Môn sẽ hiển thị cùng nội dung, tài liệu và tiến độ với môn gốc. Năm/kỳ học ở ngành này đặt riêng ở bước sau.</div><div class="row" style="margin-top:14px"><span class="sp"></span><button id="qc">Hủy</button><button class="pri" id="qo">Tiếp tục</button></div></div></div>`;
 $('#lm').onchange=()=>{$('#ls').innerHTML=so($('#lm').value)};$('#qc').onclick=()=>{l.innerHTML='';res(null)};$('#qo').onclick=()=>{const v={m:$('#lm').value,s:$('#ls').value};l.innerHTML='';res(v.s?v:null)}})}
+/* ===== v14: Lock / Unlock (đóng băng) môn học hoặc kỳ học cho owner ===== */
+const tKey=s=>(s.year||0)+'-'+(s.term||0);
+const isFrozen=(m,s)=>!!m&&!!s&&(!!s.frozen||!!((m.frozenTerms||{})[tKey(s)]));
+const frozenNow=()=>!ED&&FB_READY&&isFrozen(M(),Su());
+const FZMSG='🧊 Môn hoặc kỳ này đang bị chủ sở hữu khóa (đóng băng) — bạn chưa thể chỉnh sửa cho tới khi được mở khóa';
+const FZACT=['renS','delS','yrS','addMo','renMo','delMo','addLink','delf','editLink','addRes','delRes','lkTake','lkReq'];
+function subjFrozen(mid,mo){const m=S.majors.find(x=>x.id===mid);if(!m)return false;const k=String(mo),s=k.startsWith('S_')?m.subjects.find(x=>x.id===k.slice(2)):m.subjects.find(x=>(x.modules||[]).some(q=>q.id===mo));return isFrozen(m,s)}
+function fzTarget(y,t){if(!ED&&FB_READY&&M()&&(M().frozenTerms||{})[y+'-'+t]){flash('🧊 Kỳ đích đang bị khóa — không thêm hay chuyển môn vào kỳ này được');return true}return false}
+const fzI=(m,x)=>{const r=lnk(x),q=r?r.s:x;return isFrozen(m,q)?'🧊 ':''};
+const fzBadge=(m,s)=>isFrozen(m,s)?`<span class="badge fzb">🧊 Đóng băng${s.frozen?'':' (khóa theo kỳ)'}</span>`:'';
+const fzBtn=s=>`<button data-a="fzSub" title="Chỉ chủ sở hữu thấy nút này">${s.frozen?'🔓 Mở khóa môn':'🔒 Khóa môn'}</button>`;
+const fzBanner=(m,s)=>isFrozen(m,s)?`<div class="pbn">🧊 <b>${s.frozen?'Môn học':'Kỳ học'} đang được đóng băng.</b> ${ED?'Cộng tác viên không chỉnh sửa được; bạn vẫn sửa bình thường. Bấm “Mở khóa” để họ sửa tiếp.':'Chủ sở hữu đã khóa nên bạn chỉ xem được, chưa thể chỉnh sửa. Khi chủ sở hữu mở khóa, bạn sẽ sửa tiếp được.'}</div>`:'';
 const acts={
-async linkS(){const c=await pickLink();if(!c)return 1;const R=lnk({link:c});if(!R)return 1;const r=await pickTerm({year:R.s.year||0,term:R.s.term||0});if(!r)return 1;const m=M();
+async fzSub(){const s=Su();if(!s||!ED)return 1;if(!s.frozen&&!await ask('Khóa môn “'+s.name+'”? Cộng tác viên sẽ không chỉnh sửa được gì ở môn này cho tới khi bạn mở khóa.',0,'🔒 Khóa',false))return 1;if(s.frozen)delete s.frozen;else s.frozen=true;flash(s.frozen?'🧊 Đã đóng băng môn học':'🔓 Đã mở khóa môn học')},
+async fzTerm(e){const m=M();if(!m||!ED)return 1;const k=(+e.y)+'-'+(+e.t),lb='Năm '+e.y+' · Kỳ '+e.t;m.frozenTerms=m.frozenTerms||{};if(m.frozenTerms[k]){delete m.frozenTerms[k];flash('🔓 Đã mở khóa '+lb)}else{if(!await ask('Khóa '+lb+'? Mọi môn trong kỳ này sẽ bị đóng băng với cộng tác viên (không sửa, không thêm môn) cho tới khi bạn mở khóa.',0,'🔒 Khóa',false))return 1;m.frozenTerms[k]=true;flash('🧊 Đã đóng băng '+lb)}},
+async linkS(){const c=await pickLink();if(!c)return 1;const R=lnk({link:c});if(!R)return 1;const r=await pickTerm({year:R.s.year||0,term:R.s.term||0});if(!r)return 1;if(fzTarget(r[0],r[1]))return 1;const m=M();
 const o={id:uid(),name:R.s.name,year:r[0],term:r[1],link:{m:c.m,s:c.s},modules:[],exams:[],practice:[]};m.subjects.push(o);sel.s=o.id;Y='all';T='all';flash('Đã liên kết môn “'+o.name+'” từ ngành '+R.m.name)},
-async addTpl(){const n=await ask('Tên môn học (tạo từ mẫu: Module 1 → 10, có sẵn liên kết lý thuyết và bài tập)','Tên môn học');if(!n)return;const r=await pickTerm({year:Y==='all'?0:Y,term:T==='all'?0:T});if(!r)return;
+async addTpl(){const n=await ask('Tên môn học (tạo từ mẫu: Module 1 → 10, có sẵn liên kết lý thuyết và bài tập)','Tên môn học');if(!n)return;const r=await pickTerm({year:Y==='all'?0:Y,term:T==='all'?0:T});if(!r)return;if(fzTarget(r[0],r[1]))return 1;
 const m=M(),f=m.files=m.files||{},L=(t,u)=>{const id=uid();f[id]={name:t,url:u,size:0,type:'link'};return id},PH='https://drive.google.com/';
 const mods=[];for(let i=1;i<=10;i++)mods.push({id:uid(),name:'Module '+i,done:false,theory:[L('Lý thuyết Module '+i+' — sửa liên kết thật',PH)],ex:[L('Bài tập Module '+i+' — sửa liên kết thật',PH)]});
 const o={id:uid(),name:n,year:r[0],term:r[1],modules:mods,exams:[L('Đề thi — sửa liên kết thật',PH)],practice:[L('Đề luyện — sửa liên kết thật',PH)]};
 m.subjects.push(o);sel.s=o.id;Y='all';T='all';mods.forEach(x=>touch(m.id,x.id));touch(m.id,'S_'+o.id);flash('Đã tạo môn từ mẫu (10 module). Bấm ✎ cạnh từng liên kết để thay bằng link thật')},
-async cpTerm(){const s0=Su(),r=await pickCopy({y:s0?s0.year||0:0,t:s0?s0.term||0:0,sub:!!s0});if(!r)return 1;const m=M(),f=m.files=m.files||{};
+async cpTerm(){const s0=Su(),r=await pickCopy({y:s0?s0.year||0:0,t:s0?s0.term||0:0,sub:!!s0});if(!r)return 1;if(fzTarget(r.ty,r.tt))return 1;const m=M(),f=m.files=m.files||{};
 const src=r.sub&&s0?[s0]:m.subjects.filter(x=>(x.year||0)===r.sy&&(x.term||0)===r.st);
 if(!src.length){flash('Kỳ nguồn chưa có môn học nào');return 1}
 const cf=a=>r.links?(a||[]).map(id=>{const o=f[id];if(!o||!o.url)return null;const n=uid();f[n]=Object.assign({},o);return n}).filter(Boolean):[];
@@ -541,10 +556,10 @@ goS(e){sel={m:e.m,s:e.id};render();return 1},
 setY(e){Y=e.y==='all'?'all':+e.y;render();return 1},
 setT(e){T=e.y==='all'?'all':+e.y;render();return 1},
 doBackup(){doBackup();return 1},
-async yrS(){const r=await pickTerm(Su());if(r){Su().year=r[0];Su().term=r[1]}},
+async yrS(){const r=await pickTerm(Su());if(r){if(fzTarget(r[0],r[1]))return 1;Su().year=r[0];Su().term=r[1]}},
 async renM(){const n=await ask('Đổi tên ngành',M().name);if(n)M().name=n},
 async delM(){if(!await ask(`Xóa ngành “${M().name}” cùng toàn bộ môn học và file?`,0,'Xóa',false))return;const dm=M();await drop(dm);S.majors=S.majors.filter(x=>x!==dm);try{await deleteDoc(doc(db,'majors',dm.id));await deleteDoc(doc(db,'perms',dm.id));delete PERMS[dm.id];await syncMembers()}catch(e){flash('Xóa trên Firebase thất bại — kiểm tra Rules')}sel={m:(S.majors[0]||{}).id||null,s:null};if(M())sel.s=(M().subjects[0]||{}).id||null},
-async addS(){const n=await ask('Tên môn học mới');if(!n)return;const r=await pickTerm({year:Y==='all'?0:Y,term:T==='all'?0:T});if(!r)return;const o={id:uid(),name:n,year:r[0],term:r[1],modules:[],exams:[],practice:[]};M().subjects.push(o);sel.s=o.id;Y='all';T='all'},
+async addS(){const n=await ask('Tên môn học mới');if(!n)return;const r=await pickTerm({year:Y==='all'?0:Y,term:T==='all'?0:T});if(!r)return;if(fzTarget(r[0],r[1]))return 1;const o={id:uid(),name:n,year:r[0],term:r[1],modules:[],exams:[],practice:[]};M().subjects.push(o);sel.s=o.id;Y='all';T='all'},
 async renS(){const n=await ask('Đổi tên môn học',Su().name);if(n)Su().name=n},
 async delS(){const u=usedIn(Su().id).length;if(!await ask(Su().link?`Bỏ liên kết môn “${Su().name}” khỏi ngành này? (môn gốc không bị ảnh hưởng)`:`Xóa môn “${Su().name}” cùng toàn bộ file?${u?' Môn này đang được liên kết ở '+u+' môn của ngành khác — các liên kết đó sẽ mất nội dung.':''}`,0,Su().link?'Bỏ liên kết':'Xóa',false))return;await drop(Su());M().subjects=M().subjects.filter(x=>x!==Su());sel.s=(M().subjects[0]||{}).id||null},
 async addMo(){const n=await ask('Tên module mới (vd: Module 5: Đệ quy)');if(n)Su().modules.push({id:uid(),name:n,done:false,theory:[],ex:[]})},
@@ -573,7 +588,7 @@ document.addEventListener('input',e=>{const d=e.target.dataset||{};if(d.intro!==
 let pm={w:1,t:2700,iv:null};const pf=()=>{$('#pom').textContent=String(Math.floor(pm.t/60)).padStart(2,'0')+':'+String(pm.t%60).padStart(2,'0');$('#pmd').textContent=pm.w?'🎯 Học':'☕ Nghỉ'};
 $('#pgo').onclick=()=>{if(pm.iv){clearInterval(pm.iv);pm.iv=null;$('#pgo').textContent='Tiếp tục';return}$('#pgo').textContent='Tạm dừng';pm.iv=setInterval(()=>{if(--pm.t<=0){pm.w=pm.w?0:1;pm.t=pm.w?2700:300;document.title=(pm.w?'🎯 Đến giờ học':'☕ Nghỉ giải lao')+' · Roadmap UET'}pf()},1000)};
 $('#prs').onclick=()=>{clearInterval(pm.iv);pm={w:1,t:2700,iv:null};$('#pgo').textContent='Bắt đầu';document.title='Roadmap UET';pf()};
-document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-a]');if(!t||t.type==='checkbox')return;const a=t.dataset.a;if(!VIEW_OK.includes(a)&&!(OWNER_ACTS.includes(a)?ED:EM))return;if(!await modGuard(a,t.dataset))return;const trk=!VIEW_OK.includes(a),pre=trk?snapAll():null,pp=(a==='delM'&&M())?{id:M().id,l:(PERMS[M().id]||[]).slice()}:null;const r=await acts[a](t.dataset);modAfter(a,t.dataset);if(trk)recUndo(pre,pp);if(r===1)return;if(!NOSAVE.includes(a))save();render()});
+document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-a]');if(!t||t.type==='checkbox')return;const a=t.dataset.a;if(!VIEW_OK.includes(a)&&!(OWNER_ACTS.includes(a)?ED:EM))return;if(frozenNow()&&FZACT.includes(a)){flash(FZMSG);render();return}if(!await modGuard(a,t.dataset))return;const trk=!VIEW_OK.includes(a),pre=trk?snapAll():null,pp=(a==='delM'&&M())?{id:M().id,l:(PERMS[M().id]||[]).slice()}:null;const r=await acts[a](t.dataset);modAfter(a,t.dataset);if(trk)recUndo(pre,pp);if(r===1)return;if(!NOSAVE.includes(a))save();render()});
 document.addEventListener('change',async ev=>{const t=ev.target;if(!EM&&t.dataset.a!=='tog')return;if(t.dataset.track!==undefined&&M()){M().track=t.value;save();render();return}if(t.dataset.restore!==undefined&&t.files[0]&&ED){const f=t.files[0];t.value='';restore(f);return}if(t.dataset.exam!==undefined&&Su()){const y=+t.value;Su().examYear=(y>=2000&&y<=2100)?y:'';delete Su().examDate;save();render();return}if(t.dataset.a==='tog'){acts.tog(t.dataset);render();return}
 if(t.dataset.up){const[mid,k]=t.dataset.up.split('|');if(!await lkAcquire(sel.m,modKey(mid))){lkDeny(modKey(mid));return}await addFiles([...t.files],holder(mid,k))}});
 ['dragover','dragleave','drop'].forEach(n=>document.addEventListener(n,async ev=>{const c=ev.target.closest&&ev.target.closest('[data-drop]');if(!c)return;if(!EM){ev.preventDefault();return}ev.preventDefault();
