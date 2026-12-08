@@ -457,8 +457,8 @@ tx.set(ref,{major:mid,mod:mo,uid:U.uid,uname:uname(),t:Date.now(),coop:[],coopN:
 if(ok){touch(mid,mo);const old=Object.entries(LK).filter(([k,v])=>v.uid===U.uid&&v.major===mid&&v.mod!==mo);if(old.length){clearTimeout(tm);if(dirty.size)await flush();old.forEach(([k,v])=>{deleteDoc(doc(db,'locks',k)).catch(()=>{});const s=MY.get(mid);s&&s.delete(v.mod)})}}
 return ok}catch(e){flash('Không kiểm tra được khóa module — kiểm tra Rules Firestore');return false}}
 function lkDeny(mo){if(!ED&&subjFrozen(sel.m,mo)){flash(FZMSG);render();return}const L=lkInfo(sel.m,mo);flash(L?'Module đang được '+L.uname+' chỉnh sửa — hãy xin nhượng quyền hoặc hợp tác':'Không giành được quyền sửa module này');render()}
-const MODACT=['renMo','delMo','delf','addLink','editLink'];
-async function modGuard(a,d){if(!MODACT.includes(a))return true;const mo=(a==='renMo'||a==='delMo')?d.id:modKey((d.h||'').split('|')[0]);if(!mo)return true;if(await lkAcquire(sel.m,mo))return true;lkDeny(mo);return false}
+const MODACT=['renMo','delMo','delf','addLink','editLink','addRes','delRes'];
+async function modGuard(a,d){if(!MODACT.includes(a))return true;const mo=(a==='renMo'||a==='delMo')?d.id:(a==='addRes'||a==='delRes')?(sel.s?'S_'+sel.s:''):modKey((d.h||'').split('|')[0]);if(!mo)return true;if(await lkAcquire(sel.m,mo))return true;lkDeny(mo);return false}
 function modAfter(a,d){if(a==='delMo'){if(!MD.has(sel.m))MD.set(sel.m,new Set());MD.get(sel.m).add(d.id)}if(a==='addMo'){const s=Su(),x=s&&s.modules[s.modules.length-1];if(x)touch(sel.m,x.id)}}
 /* --- gộp dữ liệu: chỉ ghi phần module mình giữ, phần còn lại lấy bản mới nhất từ server --- */
 function mergeIn(m,r){const mine=MY.get(m.id)||new Set(),del=MD.get(m.id)||new Set(),rm={},rs={};
