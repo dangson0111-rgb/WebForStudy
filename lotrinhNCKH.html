@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lộ trình xây phần mềm ứng dụng AI + NCKH</title>
+<meta name="claude:search" content="Lộ trình cho người mới có chút nền tảng: học xây dựng phần mềm ứng dụng AI (web, API, chatbot, RAG, agent, deploy) và biến các dự án thành nghiên cứu khoa học. Có checklist tiến độ, dự án bậc thang, ý tưởng đề tài và thuật ngữ. Giao diện sáng/tối, giống một roadmap học tập.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--tx:#1b1f2a;--mu:#5d6578;--bd:#e3e6ee;--ac:#4f46e5;--ac2:#0ea5e9;--ok:#16a34a;--rs:#e0e7ff;--se:#d1fae5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--card:#181c2e;--tx:#e8eaf4;--mu:#9aa2bd;--bd:#2a3050;--ac:#818cf8;--ac2:#38bdf8;--ok:#4ade80;--rs:#2b3170;--se:#124b3a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1220;--card:#181c2e;--tx:#e8eaf4;--mu:#9aa2bd;--bd:#2a3050;--ac:#818cf8;--ac2:#38bdf8;--ok:#4ade80;--rs:#2b3170;--se:#124b3a;color-scheme:dark}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:4px;padding:8px 12px;overflow-x:auto;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mu);padding:6px 12px;border-radius:99px;font-size:14px;font-weight:600}
+nav a:hover{background:var(--rs);color:var(--tx)}
+nav button{margin-left:auto}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 60px}
+.hero{padding:40px 0 20px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:0 0 12px}
+.hero h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mu);max-width:700px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.prog{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:180px;height:12px;background:var(--bd);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
+h2{font-size:26px;margin:44px 0 6px}
+.sub{color:var(--mu);margin:0 0 16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font-size:14px;margin-right:8px}
+.step h3{margin:0 0 6px;font-size:16px}.step p{margin:0;color:var(--mu);font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:99px;font-size:14px}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ph{margin-bottom:14px;padding:0;overflow:hidden}
+.ph>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:center}
+.ph>summary::-webkit-details-marker{display:none}
+.num{flex:none;width:40px;height:40px;border-radius:12px;background:var(--rs);display:grid;place-items:center;font-weight:800;color:var(--ac)}
+.ph h3{margin:0;font-size:18px}.ph small{color:var(--mu)}
+.pc{margin-left:auto;font-size:13px;font-weight:700;color:var(--ok);white-space:nowrap}
+.body{padding:0 18px 18px;border-top:1px solid var(--bd)}
+.goal{background:var(--rs);border-radius:10px;padding:10px 12px;margin:14px 0;font-size:15px}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.tag.rs{background:var(--rs)}.tag.se{background:var(--se)}.tag.ai{background:#fde68a;color:#78350f}
+.task{display:flex;gap:10px;padding:7px 0;align-items:flex-start}
+.task input{margin-top:6px;width:18px;height:18px;accent-color:var(--ac);flex:none}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.tl a{font-size:13px;border:1px solid var(--bd);border-radius:8px;padding:2px 9px;text-decoration:none;background:var(--bg)}.tl a:hover{background:var(--rs)}.task label{cursor:pointer}.task.done span{text-decoration:line-through;color:var(--mu)}
+.res{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.res a{border:1px solid var(--bd);border-radius:8px;padding:5px 10px;font-size:13px;text-decoration:none;background:var(--bg)}
+.out{margin-top:12px;font-size:14px;color:var(--mu)}.out b{color:var(--tx)}
+.idea h3{margin:0 0 4px;font-size:16px}.idea p{margin:0 0 8px;font-size:14px;color:var(--mu)}
+.chip{display:inline-block;font-size:12px;background:var(--bg);border:1px solid var(--bd);padding:2px 8px;border-radius:99px;margin:0 4px 4px 0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--rs)}
+input[type=search]{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;margin-bottom:12px}
+dl{margin:0}dt{font-weight:700}dd{margin:0 0 10px;color:var(--mu);font-size:14px}
+.paper li{margin-bottom:6px}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:30px 0}
+</style>
+</head>
+<body>
+<nav>
+<a href="#lotrinh">Lộ trình</a><a href="#quytrinh">Bức tranh chung</a><a href="#detai">Dự án &amp; đề tài</a><a href="#tuan">Lịch tuần</a><a href="#baibao">Khung bài báo</a><a href="#thuatngu">Thuật ngữ</a>
+<button id="theme" aria-label="Đổi giao diện">🌓</button>
+</nav>
+<div class="wrap">
+<header class="hero">
+<h1>Xây <span>phần mềm ứng dụng AI</span> từ con số 0, rồi biến thành <span>NCKH</span></h1>
+<p>Dành cho bạn đã biết chút lập trình. Bạn sẽ làm 3 dự án phần mềm thật, bậc thang từ ứng dụng web, đến gắn AI, đến hệ thống RAG/agent, và dùng chính dự án cuối làm đề tài NCKH. Mỗi giai đoạn có mục tiêu, việc cần làm, tài liệu và sản phẩm đầu ra.</p>
+<div class="card prog"><strong id="pt">0%</strong><div class="bar"><i id="pb"></i></div><span id="pn" style="color:var(--mu);font-size:14px"></span><button id="reset">Đặt lại</button></div>
+</header>
+
+<section id="quytrinh">
+<h2>Bức tranh tổng thể</h2>
+<p class="sub">Đi từ làm ra phần mềm, tới gắn AI, tới đo đạc để thành nghiên cứu.</p>
+<div class="grid" id="flow"></div>
+</section>
+
+<section id="lotrinh">
+<h2>Lộ trình chi tiết</h2>
+<p class="sub">Mỗi việc đều có link học đi kèm (📖). Học xong thì tick, tiến độ được lưu trên trình duyệt của bạn.</p>
+<div class="tabs" id="tabs"></div>
+<div id="phases"></div>
+</section>
+
+<section id="detai">
+<h2>Ý tưởng sản phẩm kiêm đề tài NCKH</h2>
+<p class="sub">Mỗi ý tưởng vừa là một ứng dụng bạn xây được, vừa có sẵn câu hỏi nghiên cứu để đo. Chọn đề tài nhỏ, có dữ liệu sẵn.</p>
+<div class="grid" id="ideas"></div>
+</section>
+
+<section id="tuan">
+<h2>Lịch học mẫu mỗi tuần (10–12 giờ)</h2>
+<p class="sub">Chia đều giữa nghiên cứu và kỹ thuật để không bị lệch một bên.</p>
+<div class="card tw"><table>
+<tr><th>Ngày</th><th>NCKH (làm từ giai đoạn 4 trở đi)</th><th>Xây phần mềm</th></tr>
+<tr><td>Thứ 2</td><td>Đọc 1 bài báo (1 giờ), ghi chú vào Zotero</td><td>Học bài mới theo giai đoạn (1 giờ)</td></tr>
+<tr><td>Thứ 3</td><td>—</td><td>Code dự án (2 giờ)</td></tr>
+<tr><td>Thứ 4</td><td>Viết tóm tắt bài đọc theo mẫu 5 câu hỏi (45 phút)</td><td>Code dự án (2 giờ)</td></tr>
+<tr><td>Thứ 5</td><td>—</td><td>Code dự án hoặc chạy thí nghiệm (2 giờ)</td></tr>
+<tr><td>Thứ 6</td><td>Họp ngắn/nhắn giảng viên hướng dẫn, cập nhật nhật ký</td><td>Viết test, commit, deploy (1 giờ)</td></tr>
+<tr><td>Cuối tuần</td><td>Viết 1 mục báo cáo (Related Work/Method) (2 giờ)</td><td>Hoàn thiện tính năng, viết README (3 giờ)</td></tr>
+</table></div>
+</section>
+
+<section id="baibao">
+<h2>Khung một bài báo khoa học</h2>
+<p class="sub">Đọc bài nào cũng đọc theo cấu trúc này, và viết bài của bạn cũng theo đúng khung này.</p>
+<div class="grid">
+<div class="card"><ol class="paper" style="margin:0;padding-left:20px">
+<li><b>Abstract</b>: vấn đề, cách làm, kết quả chính (150–250 từ)</li>
+<li><b>Introduction</b>: bối cảnh, khoảng trống, đóng góp</li>
+<li><b>Related Work</b>: người khác đã làm gì, bạn khác chỗ nào</li>
+<li><b>Method</b>: cách làm đủ chi tiết để người khác lặp lại</li>
+<li><b>Experiments</b>: dữ liệu, baseline, chỉ số, cài đặt</li>
+<li><b>Results &amp; Discussion</b>: số liệu, phân tích, lỗi điển hình</li>
+<li><b>Threats to Validity</b> / Limitations</li>
+<li><b>Conclusion</b> &amp; Future Work</li>
+</ol></div>
+<div class="card"><b>5 câu hỏi khi đọc mỗi bài</b>
+<ol style="padding-left:20px;margin:8px 0 0">
+<li>Bài giải quyết vấn đề gì?</li><li>Họ làm bằng cách nào?</li><li>Dữ liệu và chỉ số đánh giá là gì?</li><li>Kết quả có thuyết phục không, hạn chế ở đâu?</li><li>Mình có thể mở rộng/cải tiến điểm nào?</li></ol>
+<p style="font-size:14px;color:var(--mu);margin-bottom:0">Thứ tự đọc nhanh: Abstract → Hình/Bảng → Conclusion → Introduction → phần còn lại.</p></div>
+</div>
+</section>
+
+<section id="thuatngu">
+<h2>Từ điển thuật ngữ</h2>
+<input type="search" id="q" placeholder="Tìm thuật ngữ: baseline, benchmark, pass@k, ablation…">
+<div class="card"><dl id="gl"></dl></div>
+</section>
+<footer>Mẹo: mỗi tuần phải có thứ chạy được. Commit code mỗi ngày, deploy sớm, và hỏi giảng viên hướng dẫn sớm để chốt đề tài.</footer>
+</div>
+
+<script>
+const FLOW=[["Học nghề lập trình","Python, Git, SQL, API: đủ để tự dựng một ứng dụng thật."],["Xây ứng dụng hoàn chỉnh","Backend + CSDL + giao diện, chạy được trên máy bạn."],["Đóng gói &amp; đưa lên mạng","Test, Docker, CI/CD, deploy để người khác dùng được."],["Gắn AI vào ứng dụng","Gọi LLM, chatbot, trích xuất dữ liệu, mô hình ML."],["Làm AI đáng tin","RAG, agent, đánh giá chất lượng, kiểm soát chi phí."],["Biến dự án thành NCKH","Đặt câu hỏi, đo đạc, so sánh, viết thành bài báo."]];
+const L=(t,u)=>[t,u];
+const P=[
+{n:1,t:"Nền tảng lập trình và công cụ",w:"Tuần 1–4",k:"se",g:"Tự viết được chương trình Python có cấu trúc, quản lý code bằng Git, truy vấn SQL cơ bản.",
+tasks:["Python: hàm, class, module, xử lý file/JSON, môi trường ảo (venv)","Git/GitHub: commit, branch, pull request; đẩy mọi bài tập lên GitHub","Terminal: di chuyển thư mục, chạy script, biến môi trường","SQL: SELECT, JOIN, GROUP BY, INSERT/UPDATE (làm hết bài SQLBolt)","HTTP và REST: hiểu request, response, status code, JSON","Mini project: chương trình dòng lệnh quản lý công việc lưu vào file"],
+res:[L("Python Tutorial","https://docs.python.org/3/tutorial/"),L("CS50x","https://cs50.harvard.edu/x/"),L("Learn Git Branching","https://learngitbranching.js.org/?locale=vi"),L("SQLBolt","https://sqlbolt.com/"),L("Missing Semester","https://missing.csail.mit.edu/")],
+out:"Repo GitHub có 1 chương trình CLI hoàn chỉnh và README."},
+{n:2,t:"Xây ứng dụng web: backend + CSDL + giao diện",w:"Tuần 4–10",k:"se",g:"Dựng được một ứng dụng đầy đủ: người dùng đăng nhập, thêm/sửa/xóa dữ liệu qua giao diện web.",
+tasks:["FastAPI: tạo API CRUD, validate dữ liệu bằng Pydantic","PostgreSQL hoặc SQLite với SQLAlchemy: thiết kế bảng, quan hệ 1-nhiều","Xác thực: đăng ký, đăng nhập, JWT, băm mật khẩu","Giao diện: HTML/CSS/JS cơ bản, rồi React (hoặc Streamlit nếu cần nhanh)","Gọi API từ giao diện, xử lý lỗi và trạng thái loading","Đọc tài liệu API tự sinh (Swagger) và dùng Postman/curl để thử","Mini project 1: ứng dụng quản lý ghi chú/công việc có đăng nhập"],
+res:[L("FastAPI Tutorial","https://fastapi.tiangolo.com/tutorial/"),L("MDN Learn Web","https://developer.mozilla.org/en-US/docs/Learn"),L("React Learn","https://react.dev/learn"),L("Streamlit Docs","https://docs.streamlit.io/"),L("roadmap.sh Backend","https://roadmap.sh/backend")],
+out:"Dự án 1: ứng dụng web full-stack chạy local, có đăng nhập và CRUD."},
+{n:3,t:"Chất lượng phần mềm và triển khai",w:"Tuần 8–12",k:"se",g:"Code có test, đóng gói bằng Docker, tự động kiểm tra và đưa lên internet.",
+tasks:["Viết unit test và API test bằng pytest, đặt mục tiêu coverage trên 70%","Tách code theo lớp: router, service, repository; đặt tên và comment rõ","Docker: viết Dockerfile và docker-compose (app + database)","GitHub Actions: tự chạy test mỗi lần push","Deploy lên Render, Railway hoặc Fly.io; quản lý secret bằng biến môi trường","Logging và xử lý lỗi cơ bản","Đọc code review của người khác (repo mã nguồn mở nhỏ)"],
+res:[L("pytest","https://docs.pytest.org/en/stable/getting-started.html"),L("Docker Get Started","https://docs.docker.com/get-started/"),L("GitHub Actions","https://docs.github.com/en/actions/quickstart"),L("Render Docs","https://render.com/docs"),L("Refactoring Guru","https://refactoring.guru/design-patterns")],
+out:"Dự án 1 có test, Dockerfile, CI xanh và link chạy online."},
+{n:4,t:"Tích hợp AI vào ứng dụng",w:"Tuần 10–16",k:"ai",g:"Biến ứng dụng thành sản phẩm có AI: chatbot, tóm tắt, phân loại, trích xuất thông tin.",
+tasks:["Gọi LLM qua API bằng Python: system prompt, tham số, streaming","Prompt engineering: ví dụ mẫu (few-shot), chia bước, yêu cầu định dạng JSON","Structured output: ép LLM trả JSON và kiểm tra bằng Pydantic","Thêm endpoint AI vào backend (ví dụ /summarize, /classify) và nối vào giao diện","Chatbot có lưu lịch sử hội thoại trong CSDL","ML cổ điển: huấn luyện mô hình scikit-learn đơn giản và phục vụ qua API","Dùng mô hình Hugging Face (phân loại cảm xúc, dịch) trong ứng dụng","Mini project 2: thêm tính năng AI vào Dự án 1 (ví dụ tự gắn nhãn, tóm tắt ghi chú)"],
+res:[L("Claude API Docs","https://docs.claude.com/"),L("Prompt Engineering Guide","https://www.promptingguide.ai/"),L("Hugging Face Learn","https://huggingface.co/learn"),L("scikit-learn","https://scikit-learn.org/stable/user_guide.html"),L("Gradio Guides","https://www.gradio.app/guides")],
+out:"Dự án 2: ứng dụng có ít nhất 2 tính năng AI chạy ổn định."},
+{n:5,t:"AI nâng cao: RAG, agent, đánh giá",w:"Tuần 14–22",k:"ai",g:"Làm hệ thống AI trả lời dựa trên dữ liệu của bạn, gọi được công cụ, và đo được chất lượng.",
+tasks:["Embedding và vector database (Chroma hoặc pgvector)","Xây RAG: chia đoạn tài liệu, lập chỉ mục, truy xuất, đưa vào prompt, trích dẫn nguồn","Tool calling: cho LLM gọi hàm (tra CSDL, tìm kiếm, tính toán)","Xây agent đơn giản có vòng lặp suy nghĩ-hành động và giới hạn bước","Tạo bộ câu hỏi kiểm tra (30–100 câu) có đáp án chuẩn để đánh giá","Đo: độ chính xác, độ trễ, chi phí token; dùng Ragas hoặc tự viết script","Guardrails: chống prompt injection, lọc dữ liệu nhạy cảm, xử lý khi mô hình sai","Mini project 3: chatbot hỏi đáp tài liệu tiếng Việt (giáo trình, quy chế trường)"],
+res:[L("Chroma Docs","https://docs.trychroma.com/"),L("pgvector","https://github.com/pgvector/pgvector"),L("Ragas","https://docs.ragas.io/"),L("HF LLM Course","https://huggingface.co/learn/llm-course"),L("Anthropic Cookbook","https://github.com/anthropics/anthropic-cookbook")],
+out:"Dự án 3: ứng dụng RAG có giao diện, bộ test đánh giá và bảng số liệu."},
+{n:6,t:"Biến dự án thành NCKH",w:"Tuần 16–28 (song song)",k:"rs",g:"Nhìn ứng dụng của bạn như một thí nghiệm: có câu hỏi, có so sánh, có số liệu, có bài viết.",
+tasks:["Học đọc paper: 5 câu hỏi, đọc theo thứ tự Abstract → Hình → Kết luận","Cài Zotero, đọc 15–20 bài về RAG/LLM trong lĩnh vực của bạn","Chốt câu hỏi nghiên cứu, ví dụ: “Chunk size nào cho RAG tiếng Việt tốt nhất?”","Chọn baseline (ví dụ không RAG, hoặc RAG mặc định) để so sánh","Chạy thí nghiệm lặp lại, ghi seed, phiên bản mô hình, cấu hình","Làm ablation và phân tích 20–50 câu trả lời sai","Viết bài theo khung IMRaD trên Overleaf; nhờ giảng viên góp ý","Công khai mã nguồn và dữ liệu; nộp hội thảo sinh viên hoặc hội nghị phù hợp"],
+res:[L("How to Read a Paper","https://blizzard.cs.uwaterloo.ca/keshav/home/Papers/data/07/paper-reading.pdf"),L("Zotero","https://www.zotero.org/"),L("Semantic Scholar","https://www.semanticscholar.org/"),L("Papers with Code","https://paperswithcode.com/"),L("Overleaf","https://www.overleaf.com/learn")],
+out:"Bản thảo bài báo/báo cáo NCKH dựa trên chính Dự án 3."}
+];
+const K=(a,b)=>[a,b];
+const LK={
+1:[[K("Python Tutorial (chính thức)","https://docs.python.org/3/tutorial/"),K("W3Schools Python","https://www.w3schools.com/python/")],
+[K("Learn Git Branching (có tiếng Việt)","https://learngitbranching.js.org/?locale=vi"),K("GitHub Hello World","https://docs.github.com/en/get-started/start-your-journey/hello-world")],
+[K("Missing Semester: Shell","https://missing.csail.mit.edu/2020/course-shell/")],
+[K("SQLBolt (bài tương tác)","https://sqlbolt.com/")],
+[K("MDN: HTTP là gì","https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"),K("REST API cơ bản","https://restfulapi.net/")],
+[K("Dự án Task Tracker CLI","https://roadmap.sh/projects/task-tracker")]],
+2:[[K("FastAPI Tutorial","https://fastapi.tiangolo.com/tutorial/"),K("Pydantic Models","https://docs.pydantic.dev/latest/concepts/models/")],
+[K("FastAPI + SQL","https://fastapi.tiangolo.com/tutorial/sql-databases/"),K("SQLAlchemy Tutorial","https://docs.sqlalchemy.org/en/20/tutorial/")],
+[K("FastAPI Security (JWT)","https://fastapi.tiangolo.com/tutorial/security/")],
+[K("MDN Learn Web Dev","https://developer.mozilla.org/en-US/docs/Learn_web_development"),K("React Learn","https://react.dev/learn"),K("Streamlit Get Started","https://docs.streamlit.io/get-started")],
+[K("MDN: Using Fetch","https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch")],
+[K("Swagger tự sinh của FastAPI","https://fastapi.tiangolo.com/tutorial/first-steps/"),K("Postman cơ bản","https://learning.postman.com/docs/getting-started/introduction/")],
+[K("Ý tưởng dự án backend","https://roadmap.sh/backend/project-ideas")]],
+3:[[K("pytest Getting Started","https://docs.pytest.org/en/stable/getting-started.html"),K("Test FastAPI","https://fastapi.tiangolo.com/tutorial/testing/")],
+[K("FastAPI: ứng dụng lớn","https://fastapi.tiangolo.com/tutorial/bigger-applications/"),K("Design Patterns","https://refactoring.guru/design-patterns")],
+[K("Docker Get Started","https://docs.docker.com/get-started/"),K("FastAPI + Docker","https://fastapi.tiangolo.com/deployment/docker/")],
+[K("GitHub Actions Quickstart","https://docs.github.com/en/actions/quickstart")],
+[K("Deploy FastAPI lên Render","https://render.com/docs/deploy-fastapi")],
+[K("Python Logging HOWTO","https://docs.python.org/3/howto/logging.html")],
+[K("Hướng dẫn code review của Google","https://google.github.io/eng-practices/review/")]],
+4:[[K("Claude API: bắt đầu","https://docs.claude.com/en/api/getting-started"),K("Streaming","https://docs.claude.com/en/docs/build-with-claude/streaming")],
+[K("Prompt Engineering (Claude)","https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"),K("Prompt Engineering Guide","https://www.promptingguide.ai/")],
+[K("Tool use (ép đầu ra JSON)","https://docs.claude.com/en/docs/build-with-claude/tool-use/overview"),K("Pydantic validate","https://docs.pydantic.dev/latest/concepts/models/")],
+[K("FastAPI First Steps","https://fastapi.tiangolo.com/tutorial/first-steps/"),K("StreamingResponse","https://fastapi.tiangolo.com/advanced/custom-response/")],
+[K("Messages API: nhiều lượt hội thoại","https://docs.claude.com/en/docs/build-with-claude/working-with-messages")],
+[K("scikit-learn Getting Started","https://scikit-learn.org/stable/getting_started.html"),K("Lưu/nạp mô hình","https://scikit-learn.org/stable/model_persistence.html")],
+[K("Transformers pipeline","https://huggingface.co/docs/transformers/pipeline_tutorial")],
+[K("Anthropic Cookbook (mẫu code)","https://github.com/anthropics/anthropic-cookbook")]],
+5:[[K("Embeddings (Claude docs)","https://docs.claude.com/en/docs/build-with-claude/embeddings"),K("Chroma Docs","https://docs.trychroma.com/"),K("pgvector","https://github.com/pgvector/pgvector")],
+[K("RAG (Prompt Guide)","https://www.promptingguide.ai/techniques/rag"),K("Cookbook RAG","https://github.com/anthropics/anthropic-cookbook")],
+[K("Tool use overview","https://docs.claude.com/en/docs/build-with-claude/tool-use/overview")],
+[K("Building Effective Agents","https://www.anthropic.com/engineering/building-effective-agents")],
+[K("Viết bộ test đánh giá","https://docs.claude.com/en/docs/test-and-evaluate/develop-tests")],
+[K("Ragas Docs","https://docs.ragas.io/")],
+[K("OWASP Top 10 cho LLM","https://owasp.org/www-project-top-10-for-large-language-model-applications/"),K("Giảm jailbreak","https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks")],
+[K("Streamlit: xây chatbot","https://docs.streamlit.io/develop/tutorials/chat-and-llm-apps/build-conversational-apps")]],
+6:[[K("How to Read a Paper","https://blizzard.cs.uwaterloo.ca/keshav/home/Papers/data/07/paper-reading.pdf")],
+[K("Zotero Quick Start","https://www.zotero.org/support/quick_start_guide"),K("Semantic Scholar","https://www.semanticscholar.org/"),K("arXiv cs.CL","https://arxiv.org/list/cs.CL/recent")],
+[K("Cách đặt câu hỏi nghiên cứu","https://www.scribbr.com/research-process/research-questions/")],
+[K("Papers with Code (xem baseline)","https://paperswithcode.com/")],
+[K("W&B Quickstart (ghi lại thí nghiệm)","https://docs.wandb.ai/quickstart")],
+[K("Ablation là gì","https://en.wikipedia.org/wiki/Ablation_(artificial_intelligence)")],
+[K("Học LaTeX trong 30 phút","https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes")],
+[K("Zenodo (công khai dữ liệu)","https://zenodo.org/"),K("Tìm hội nghị","https://conf.researchr.org/")]]
+};
+const IDEAS=[
+["Chatbot tra cứu quy chế/giáo trình","Hỏi đáp trên tài liệu của trường. Nghiên cứu: so sánh cách chia đoạn, mô hình embedding, có/không rerank.",["RAG","Tiếng Việt","Dễ vào"]],
+["Trợ lý học lập trình","Ứng dụng giải thích lỗi và gợi ý hướng làm, không đưa đáp án. Nghiên cứu: gợi ý kiểu nào giúp sinh viên học tốt hơn.",["Giáo dục","Khảo sát","Trung bình"]],
+["Phân loại và tóm tắt phản hồi khách hàng","Web nhận feedback, tự gắn nhãn cảm xúc/chủ đề. Nghiên cứu: LLM prompt so với mô hình fine-tune nhỏ.",["NLP","So sánh","Dễ vào"]],
+["Trích xuất thông tin từ hóa đơn/CV","Upload file, ra JSON có cấu trúc. Nghiên cứu: độ chính xác theo loại tài liệu và cách prompt.",["Structured output","OCR","Trung bình"]],
+["Agent hỗ trợ vận hành ứng dụng","Agent đọc log, tra CSDL, đề xuất cách xử lý. Nghiên cứu: tỷ lệ chẩn đoán đúng và an toàn khi gọi công cụ.",["Agent","Tool calling","Khó vừa"]],
+["Công cụ review code tự động","Bot comment vào pull request. Nghiên cứu: mức hữu ích theo đánh giá của lập trình viên.",["Code review","GitHub","Khó vừa"]]
+];
+const GL=[["API","Cổng để phần mềm này gọi phần mềm khác qua giao thức chuẩn (thường là HTTP + JSON)."],["Backend / Frontend","Phần chạy ở máy chủ xử lý dữ liệu, và phần giao diện người dùng nhìn thấy."],["CRUD","Create, Read, Update, Delete: bốn thao tác cơ bản với dữ liệu."],["Docker","Đóng gói ứng dụng cùng môi trường chạy để chạy giống nhau ở mọi máy."],["CI/CD","Tự động kiểm tra và triển khai code mỗi khi có thay đổi."],["LLM","Mô hình ngôn ngữ lớn, sinh văn bản theo ngữ cảnh đầu vào (prompt)."],["Prompt","Nội dung hướng dẫn gửi cho LLM, gồm vai trò, yêu cầu, ví dụ, định dạng."],["Token","Đơn vị văn bản mà LLM xử lý; số token quyết định chi phí và giới hạn độ dài."],["Embedding","Vector số biểu diễn ý nghĩa của văn bản để tìm nội dung gần nghĩa."],["RAG","Truy xuất tài liệu liên quan rồi đưa vào prompt để LLM trả lời đúng theo dữ liệu của bạn."],["Agent","Hệ thống để LLM tự quyết định gọi công cụ nào, theo vòng lặp, để hoàn thành tác vụ."],["Hallucination","LLM sinh ra nội dung nghe hợp lý nhưng sai."],["Prompt injection","Tấn công chèn chỉ dẫn độc hại vào dữ liệu để điều khiển LLM làm sai."],["Baseline","Phương pháp đối chứng để so sánh. Không có baseline thì kết quả không có ý nghĩa."],["Ablation","Bỏ lần lượt từng thành phần để xem thành phần nào thật sự đóng góp."],["Reproducibility","Người khác chạy lại và thu được kết quả tương tự."]];
+
+const $=s=>document.querySelector(s);
+let st={},filter="all";
+try{st=JSON.parse(localStorage.getItem("nckh-prog2")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("nckh-prog2",JSON.stringify(st))}catch(e){}};
+
+$("#flow").innerHTML=FLOW.map((f,i)=>`<div class="card step"><h3><b>${i+1}</b>${f[0]}</h3><p>${f[1]}</p></div>`).join("");
+$("#ideas").innerHTML=IDEAS.map(d=>`<div class="card idea"><h3>${d[0]}</h3><p>${d[1]}</p>${d[2].map(c=>`<span class="chip">${c}</span>`).join("")}</div>`).join("");
+
+const tabs=[["all","Tất cả"],["se","Phần mềm"],["ai","AI trong ứng dụng"],["rs","NCKH"]];
+$("#tabs").innerHTML=tabs.map(t=>`<button data-f="${t[0]}" class="${t[0]===filter?"on":""}">${t[1]}</button>`).join("");
+$("#tabs").onclick=e=>{const f=e.target.dataset.f;if(!f)return;filter=f;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));render()};
+
+function render(){
+ const open=[...document.querySelectorAll(".ph[open]")].map(d=>d.dataset.n);
+ $("#phases").innerHTML=P.filter(p=>filter==="all"||p.k===filter).map(p=>{
+  const done=p.tasks.filter((_,i)=>st[p.n+"-"+i]).length;
+  return `<details class="card ph" data-n="${p.n}" ${open.includes(String(p.n))||(!open.length&&p.n===1)?"open":""}>
+  <summary><div class="num">${p.n}</div><div><h3>${p.t}<span class="tag ${p.k}">${{rs:"NCKH",se:"Phần mềm",ai:"AI"}[p.k]}</span></h3><small>${p.w}</small></div><span class="pc">${done}/${p.tasks.length}</span></summary>
+  <div class="body"><div class="goal">🎯 <b>Mục tiêu:</b> ${p.g}</div>
+  ${p.tasks.map((t,i)=>`<div class="task ${st[p.n+"-"+i]?"done":""}"><input type="checkbox" id="c${p.n}-${i}" data-k="${p.n}-${i}" ${st[p.n+"-"+i]?"checked":""}><div><label for="c${p.n}-${i}"><span>${t}</span></label><div class="tl">${((LK[p.n]||[])[i]||[]).map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">📖 ${r[0]} ↗</a>`).join("")}</div></div></div>`).join("")}
+  <div class="out" style="margin-top:14px"><b>Tài liệu tổng hợp của giai đoạn:</b></div><div class="res">${p.res.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]} ↗</a>`).join("")}</div>
+  <div class="out">📦 <b>Sản phẩm đầu ra:</b> ${p.out}</div></div></details>`}).join("");
+ prog();
+}
+function prog(){
+ const tot=P.reduce((a,p)=>a+p.tasks.length,0),d=Object.values(st).filter(Boolean).length,pc=Math.round(d/tot*100);
+ $("#pt").textContent=pc+"%";$("#pb").style.width=pc+"%";$("#pn").textContent=d+"/"+tot+" việc đã xong";
+}
+$("#phases").addEventListener("change",e=>{
+ const k=e.target.dataset.k;if(!k)return;st[k]=e.target.checked;save();
+ e.target.closest(".task").classList.toggle("done",e.target.checked);
+ const ph=e.target.closest(".ph"),n=+ph.dataset.n,p=P.find(x=>x.n===n);
+ ph.querySelector(".pc").textContent=p.tasks.filter((_,i)=>st[n+"-"+i]).length+"/"+p.tasks.length;prog();
+});
+$("#reset").onclick=()=>{st={};save();render()};
+
+function gl(q=""){q=q.toLowerCase();$("#gl").innerHTML=GL.filter(g=>(g[0]+g[1]).toLowerCase().includes(q)).map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join("")||"<dd>Không tìm thấy thuật ngữ.</dd>"}
+$("#q").oninput=e=>gl(e.target.value);
+$("#theme").onclick=()=>{const r=document.documentElement,dark=getComputedStyle(r).colorScheme==="dark";r.dataset.theme=dark?"light":"dark"};
+gl();render();
+</script>
+</body>
+</html>
