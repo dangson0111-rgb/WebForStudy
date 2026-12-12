@@ -527,8 +527,8 @@ async linkS(){const c=await pickLink();if(!c)return 1;const R=lnk({link:c});if(!
 const o={id:uid(),name:R.s.name,year:r[0],term:r[1],link:{m:c.m,s:c.s},modules:[],exams:[],practice:[]};m.subjects.push(o);sel.s=o.id;Y='all';T='all';flash('Đã liên kết môn “'+o.name+'” từ ngành '+R.m.name)},
 async addTpl(){const n=await ask('Tên môn học (tạo từ mẫu: Module 1 → 10, có sẵn liên kết lý thuyết và bài tập)','Tên môn học');if(!n)return;const r=await pickTerm({year:Y==='all'?0:Y,term:T==='all'?0:T});if(!r)return;if(fzTarget(r[0],r[1]))return 1;
 const m=M(),f=m.files=m.files||{},L=(t,u)=>{const id=uid();f[id]={name:t,url:u,size:0,type:'link'};return id},PH='https://drive.google.com/';
-const mods=[];for(let i=1;i<=10;i++)mods.push({id:uid(),name:'Module '+i,done:false,theory:[L('Lý thuyết Module '+i+' — sửa liên kết thật',PH)],ex:[L('Bài tập Module '+i+' — sửa liên kết thật',PH)]});
-const o={id:uid(),name:n,year:r[0],term:r[1],modules:mods,exams:[L('Đề thi — sửa liên kết thật',PH)],practice:[L('Đề luyện — sửa liên kết thật',PH)]};
+const mods=[];for(let i=1;i<=10;i++)mods.push({id:uid(),name:'Module '+i,done:false,theory:[L('Lý thuyết Module '+i+' ',PH)],ex:[L('Bài tập Module '+i+' ',PH)]});
+const o={id:uid(),name:n,year:r[0],term:r[1],modules:mods,exams:[L('Đề thi — sửa liên kết thật',PH)],practice:[L('Đề luyện',PH)]};
 m.subjects.push(o);sel.s=o.id;Y='all';T='all';mods.forEach(x=>touch(m.id,x.id));touch(m.id,'S_'+o.id);flash('Đã tạo môn từ mẫu (10 module). Bấm ✎ cạnh từng liên kết để thay bằng link thật')},
 async cpTerm(){const s0=Su(),r=await pickCopy({y:s0?s0.year||0:0,t:s0?s0.term||0:0,sub:!!s0});if(!r)return 1;if(fzTarget(r.ty,r.tt))return 1;const m=M(),f=m.files=m.files||{};
 const src=r.sub&&s0?[s0]:m.subjects.filter(x=>(x.year||0)===r.sy&&(x.term||0)===r.st);
@@ -562,7 +562,9 @@ async delM(){if(!await ask(`Xóa ngành “${M().name}” cùng toàn bộ môn 
 async addS(){const n=await ask('Tên môn học mới');if(!n)return;const r=await pickTerm({year:Y==='all'?0:Y,term:T==='all'?0:T});if(!r)return;if(fzTarget(r[0],r[1]))return 1;const o={id:uid(),name:n,year:r[0],term:r[1],modules:[],exams:[],practice:[]};M().subjects.push(o);sel.s=o.id;Y='all';T='all'},
 async renS(){const n=await ask('Đổi tên môn học',Su().name);if(n)Su().name=n},
 async delS(){const u=usedIn(Su().id).length;if(!await ask(Su().link?`Bỏ liên kết môn “${Su().name}” khỏi ngành này? (môn gốc không bị ảnh hưởng)`:`Xóa môn “${Su().name}” cùng toàn bộ file?${u?' Môn này đang được liên kết ở '+u+' môn của ngành khác — các liên kết đó sẽ mất nội dung.':''}`,0,Su().link?'Bỏ liên kết':'Xóa',false))return;await drop(Su());M().subjects=M().subjects.filter(x=>x!==Su());sel.s=(M().subjects[0]||{}).id||null},
-async addMo(){const n=await ask('Tên module mới (vd: Module 5: Đệ quy)');if(n)Su().modules.push({id:uid(),name:n,done:false,theory:[],ex:[]})},
+async addMo(){const s=Su(),f=M().files=M().files||{},PH='https://drive.google.com/',L=t=>{const id=uid();f[id]={name:t,url:PH,size:0,type:'link'};return id};
+const n=s.modules.reduce((a,x)=>{const k=/^Module\s*(\d+)/i.exec(x.name||'');return k?Math.max(a,+k[1]):a},0)||s.modules.length;const k=n+1;
+s.modules.push({id:uid(),name:'Module '+k,done:false,theory:[L('Lý thuyết Module '+k)],ex:[L('Bài tập Module '+k)]})},
 async renMo(e){const o=Su().modules.find(x=>x.id===e.id),n=await ask('Đổi tên module',o.name);if(n)o.name=n},
 async delMo(e){const o=Su().modules.find(x=>x.id===e.id);if(!await ask(`Xóa module “${o.name}” cùng file bên trong?`,0,'Xóa',false))return;await drop(o);Su().modules=Su().modules.filter(x=>x!==o)},
 tog(e){P.done[e.id]=!P.done[e.id];if(!P.done[e.id])delete P.done[e.id];saveP();return 1},
